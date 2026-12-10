@@ -466,7 +466,8 @@
                 const formData = new FormData();
                 formData.append('campaign_id', campaignId);
                 formData.append('image_data', finalDataUrl);
-                formData.append('<?= csrf_token() ?>', '<?= csrf_hash() ?>');
+                const csrfHash = window.__twibbonCsrfHash || '<?= csrf_hash() ?>';
+                formData.append('<?= csrf_token() ?>', csrfHash);
 
                 const isSiswaContext = <?= json_encode((isset($isSiswa) && $isSiswa) || strpos(current_url(), 'siswa') !== false) ?>;
                 const syncUrl = isSiswaContext ? '<?= base_url('siswa/twibbon/process') ?>' : '<?= base_url('twibbon/process') ?>';
@@ -476,11 +477,14 @@
                     body: formData,
                     headers: {
                         'X-Requested-With': 'XMLHttpRequest',
-                        '<?= csrf_header() ?>': '<?= csrf_hash() ?>'
+                        '<?= csrf_header() ?>': csrfHash
                     }
                 })
                 .then(res => res.json())
                 .then(data => {
+                    if (data.csrf_hash) {
+                        window.__twibbonCsrfHash = data.csrf_hash;
+                    }
                     if ((data.status === 'success' || data.success) && (data.download_url || data.image_url)) {
                         const finalUrl = data.download_url || data.image_url;
                         currentDownloadUrl = finalUrl;

@@ -77,12 +77,7 @@ class Filters extends BaseFilters
      */
     public array $globals = [
         'before' => [
-            'csrf' => [
-                'except' => [
-                    'twibbon/process',
-                    'siswa/twibbon/process',
-                ],
-            ],
+            'csrf',
         ],
         'after'  => [],
     ];

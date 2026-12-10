@@ -235,14 +235,6 @@ $no     = 0;
                             <!-- Aksi -->
                             <td class="py-3.5 px-5 text-center whitespace-nowrap">
                                 <div class="inline-flex items-center gap-1">
-                                    <form action="<?= base_url('impersonate/start-pindahan/' . $s['id_pindahan']) ?>" method="POST" class="inline m-0 p-0">
-                                        <?= csrf_field() ?>
-                                        <button type="submit"
-                                            class="p-1.5 rounded-lg text-gray-500 hover:text-orange-600 hover:bg-orange-50 dark:hover:bg-orange-500/15 transition-colors focus:outline-none"
-                                            title="Login sebagai Siswa Pindahan (Menyamar)">
-                                            <span class="material-symbols-outlined text-base">switch_account</span>
-                                        </button>
-                                    </form>
                                     <a href="<?= base_url('verifikator/pindahan/detail/' . $s['id_pindahan']) ?>"
                                         class="p-1.5 rounded-lg text-gray-500 hover:text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-500/15 transition-colors"
                                         title="Detail &amp; Verifikasi">

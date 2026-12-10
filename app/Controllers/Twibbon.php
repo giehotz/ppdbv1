@@ -152,7 +152,8 @@ class Twibbon extends BaseController
 
             return $this->response->setJSON([
                 'status'       => 'success',
-                'download_url' => base_url('uploads/twibbon/results/' . $outputName)
+                'download_url' => base_url('uploads/twibbon/results/' . $outputName),
+                'csrf_hash'    => csrf_hash(),
             ]);
         }
 
@@ -244,7 +245,8 @@ class Twibbon extends BaseController
 
             return $this->response->setJSON([
                 'status'       => 'success',
-                'download_url' => base_url('uploads/twibbon/results/' . $outputName)
+                'download_url' => base_url('uploads/twibbon/results/' . $outputName),
+                'csrf_hash'    => csrf_hash(),
             ]);
         } else {
             return $this->response->setJSON([

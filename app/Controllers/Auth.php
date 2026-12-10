@@ -128,7 +128,7 @@ class Auth extends BaseController
                 return redirect()->to('/admin/dashboard')->withCookies();
             } else {
                 $this->incrementAttempt($throttleKey, self::LOGIN_LOCKOUT_MINUTES);
-                $session->setFlashdata('msg', 'Password Salah');
+                $session->setFlashdata('msg', 'Login gagal. Periksa kembali identitas dan password Anda.');
                 return redirect()->to('/login');
             }
         }
@@ -165,7 +165,7 @@ class Auth extends BaseController
                 return redirect()->to('/siswa/dashboard');
             } else {
                 $this->incrementAttempt($throttleKey, self::LOGIN_LOCKOUT_MINUTES);
-                $session->setFlashdata('msg', 'Password Salah');
+                $session->setFlashdata('msg', 'Login gagal. Periksa kembali identitas dan password Anda.');
                 return redirect()->to('/login');
             }
         }
@@ -202,13 +202,13 @@ class Auth extends BaseController
                 return redirect()->to('/siswa/pindahan/dashboard');
             } else {
                 $this->incrementAttempt($throttleKey, self::LOGIN_LOCKOUT_MINUTES);
-                $session->setFlashdata('msg', 'Password Salah');
+                $session->setFlashdata('msg', 'Login gagal. Periksa kembali identitas dan password Anda.');
                 return redirect()->to('/login');
             }
         }
 
         $this->incrementAttempt($throttleKey, self::LOGIN_LOCKOUT_MINUTES);
-        $session->setFlashdata('msg', 'Username/Email/NISN/NIK tidak ditemukan');
+        $session->setFlashdata('msg', 'Login gagal. Periksa kembali identitas dan password Anda.');
         return redirect()->to('/login');
     }
 

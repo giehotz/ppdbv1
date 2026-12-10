@@ -125,8 +125,9 @@
                                 </button>
 
                                 <!-- Login Siswa (Impersonate) -->
-                                <form action="<?= base_url('impersonate/start-pindahan/' . $s['id_pindahan']) ?>" method="POST" class="inline m-0 p-0">
+                                <form action="<?= base_url('impersonate/start-pindahan/' . $s['id_pindahan']) ?>" method="POST" class="inline m-0 p-0" onsubmit="const r = prompt('Masukkan alasan impersonate siswa:'); if (!r || !r.trim()) return false; this.querySelector('[name=alasan]').value = r.trim();">
                                     <?= csrf_field() ?>
+                                    <input type="hidden" name="alasan" value="">
                                     <button type="submit"
                                         class="flex h-7 w-7 items-center justify-center rounded-lg text-amber-600 hover:bg-amber-50 hover:text-amber-700 dark:text-amber-400 dark:hover:bg-amber-500/15 transition-colors focus:outline-none"
                                         title="Login sebagai Siswa (Impersonate)">
