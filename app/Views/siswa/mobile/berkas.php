@@ -42,7 +42,7 @@
                 <?php if ($isUploaded): ?>
                     <!-- Uploaded File Card -->
                     <?php 
-                    $fileUrl = base_url('uploads/berkas/' . rawurlencode($siswa['nisn']) . '/' . rawurlencode($uploadedBerkas[$jenis]['nama_file']));
+                    $fileUrl = base_url('files/berkas/' . rawurlencode($siswa['nisn']) . '/' . rawurlencode($uploadedBerkas[$jenis]['nama_file']));
                     $ext = strtolower(pathinfo($uploadedBerkas[$jenis]['nama_file'], PATHINFO_EXTENSION));
                     $isPdf = ($ext === 'pdf');
                     ?>

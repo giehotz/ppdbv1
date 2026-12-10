@@ -162,7 +162,7 @@ $docIcons = [
                         <div class="flex flex-col gap-2">
                             <div class="flex items-center gap-2">
                                 <?php
-                                $fileUrl = base_url('uploads/berkas/' . $siswa['nisn'] . '/' . $berkasItem['nama_file']);
+                                $fileUrl = base_url('files/berkas/' . $siswa['nisn'] . '/' . $berkasItem['nama_file']);
                                 $isPdf = ($ext === 'pdf') ? 'true' : 'false';
                                 ?>
 

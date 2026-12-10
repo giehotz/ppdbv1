@@ -148,7 +148,7 @@
                                                 if (!empty($b['path_file'])) {
                                                     $fileUrl = base_url($b['path_file']);
                                                 } else {
-                                                    $fileUrl = base_url('uploads/berkas/' . ($student['nisn'] ?? '') . '/' . $b['nama_file']);
+                                                    $fileUrl = base_url('files/berkas/' . ($student['nisn'] ?? '') . '/' . $b['nama_file']);
                                                 }
                                             ?>
                                                 <tr class="hover:bg-gray-50/50 dark:hover:bg-white/[0.02] transition-colors">

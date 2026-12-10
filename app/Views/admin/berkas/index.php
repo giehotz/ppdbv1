@@ -182,7 +182,7 @@ Manajemen Berkas
                                                             if (!empty($b['path_file'])) {
                                                                 $previewUrl = base_url($b['path_file']);
                                                             } else {
-                                                                $previewUrl = base_url('uploads/berkas/' . ($student['nisn'] ?? '') . '/' . $b['nama_file']);
+                                                                $previewUrl = base_url('files/berkas/' . ($student['nisn'] ?? '') . '/' . $b['nama_file']);
                                                             }
                                                             $ext = strtolower(pathinfo($b['nama_file'], PATHINFO_EXTENSION));
                                                             ?>

@@ -388,7 +388,7 @@
                 <?php if (!empty($siswa['foto_berkas'])): ?>
                     <img src="<?= base_url(esc($siswa['foto_berkas'])) ?>" alt="Pas Foto Siswa">
                 <?php elseif (!empty($siswa['foto'])): ?>
-                    <img src="<?= base_url('uploads/berkas/' . esc($siswa['nisn']) . '/' . esc($siswa['foto'])) ?>" alt="Foto Database">
+                    <img src="<?= base_url('files/berkas/' . esc($siswa['nisn']) . '/' . esc($siswa['foto'])) ?>" alt="Foto Database">
                 <?php else: ?>
                     <img src="https://ui-avatars.com/api/?name=<?= urlencode($siswa['nama_lengkap'] ?? 'S') ?>&background=1e3a8a&color=fff&size=128" alt="Placeholder">
                 <?php endif; ?>

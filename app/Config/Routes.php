@@ -20,6 +20,10 @@ $routes->get('/auth/register', 'Auth::register');
 $routes->post('/auth/doRegister', 'Auth::doRegister');
 $routes->post('/auth/forgot-password', 'Auth::submitForgotPassword');
 
+// Protected Upload File Serving (requires login & role/ownership check)
+$routes->get('files/berkas/(:segment)/(:any)', 'FileServe::berkas/$1/$2', ['filter' => 'auth']);
+$routes->get('files/bukti-pembayaran/(:any)', 'FileServe::buktiPembayaran/$1', ['filter' => 'auth']);
+
 // Verification QR code route
 $routes->get('/verify/(:any)', 'Verify::index/$1');
 

@@ -142,7 +142,7 @@ $docIcons = [
                                 <span class="material-symbols-outlined text-base">visibility</span>
                             </a>
                         <?php elseif (!empty($berkasItem['nama_file'])): ?>
-                            <a href="<?= base_url('uploads/berkas/' . rawurlencode($nisnP) . '/' . rawurlencode($berkasItem['nama_file'])) ?>" target="_blank" rel="noopener" class="inline-flex items-center justify-center h-9 w-9 rounded-xl border border-gray-200 bg-white text-gray-700 hover:bg-gray-50 hover:text-brand-600 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300 transition-colors shadow-sm" title="Lihat">
+                            <a href="<?= base_url('files/berkas/' . rawurlencode($nisnP) . '/' . rawurlencode($berkasItem['nama_file'])) ?>" target="_blank" rel="noopener" class="inline-flex items-center justify-center h-9 w-9 rounded-xl border border-gray-200 bg-white text-gray-700 hover:bg-gray-50 hover:text-brand-600 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300 transition-colors shadow-sm" title="Lihat">
                                 <span class="material-symbols-outlined text-base">visibility</span>
                             </a>
                         <?php endif; ?>

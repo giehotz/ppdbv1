@@ -1308,7 +1308,8 @@ Calon Siswa
             document.getElementById('qdStatusVerifBadge').innerHTML = stBadge;
 
             // Biodata details
-            document.getElementById('qdNisnNik').textContent = `${s.nisn || '-'} / ${s.nik || '-'}`;
+            const maskNik = v => v && v.length > 8 ? v.slice(0, 4) + '*'.repeat(v.length - 8) + v.slice(-4) : (v || '-');
+            document.getElementById('qdNisnNik').textContent = `${s.nisn || '-'} / ${maskNik(s.nik)}`;
             document.getElementById('qdJk').textContent = s.jk === 'L' ? 'Laki-laki' : 'Perempuan';
             document.getElementById('qdTTL').textContent = `${s.tempat_lahir || '-'}, ${s.tgl_lahir || '-'}`;
             document.getElementById('qdSekolah').textContent = s.nama_sekolah || '-';
@@ -1356,7 +1357,7 @@ Calon Siswa
             if (b && b.length > 0) {
                 b.forEach(file => {
                     const isImg = file.path_file && file.path_file.match(/\.(jpg|jpeg|png|webp)$/i);
-                    const fileUrl = '<?= base_url('uploads/berkas') ?>/' + file.path_file;
+                    const fileUrl = '<?= base_url('files/berkas') ?>/' + String(file.path_file || '').replace(/^uploads\/berkas\//, '');
                     const item = document.createElement('div');
                     item.className = 'flex items-center justify-between p-2 rounded-lg bg-gray-50 dark:bg-gray-800/40 text-[11px] border border-gray-100 dark:border-gray-800';
                     item.innerHTML = `

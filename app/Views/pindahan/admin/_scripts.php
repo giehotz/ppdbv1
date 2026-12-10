@@ -367,7 +367,7 @@
             const qdPhotoEl = document.getElementById('qdPhoto');
             let fotoUrl = s.foto_url;
             if (!fotoUrl && s.foto && s.nisn) {
-                fotoUrl = '<?= base_url('uploads/berkas') ?>/' + s.nisn + '/' + s.foto;
+                fotoUrl = '<?= base_url('files/berkas') ?>/' + s.nisn + '/' + s.foto;
             }
             qdPhotoEl.onerror = function() {
                 this.onerror = null;

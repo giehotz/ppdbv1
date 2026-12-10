@@ -55,7 +55,7 @@
                                 <div class="flex items-center gap-2 flex-wrap sm:flex-nowrap">
                                     <?php 
                                     $ext = strtolower(pathinfo($uploadedBerkas[$jenis]['nama_file'], PATHINFO_EXTENSION));
-                                    $fileUrl = base_url('uploads/berkas/' . rawurlencode($siswa['nisn']) . '/' . rawurlencode($uploadedBerkas[$jenis]['nama_file']));
+                                    $fileUrl = base_url('files/berkas/' . rawurlencode($siswa['nisn']) . '/' . rawurlencode($uploadedBerkas[$jenis]['nama_file']));
                                     ?>
                                     
                                     <!-- File badge -->

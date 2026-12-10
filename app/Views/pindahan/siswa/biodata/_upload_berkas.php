@@ -59,7 +59,7 @@
                                     <?php
                                     $nisnPindahan = $pindahan['nisn'] ?? '';
                                     $ext = strtolower(pathinfo($uploadedBerkas[$jenis]['nama_file'], PATHINFO_EXTENSION));
-                                    $fileUrl = base_url('uploads/berkas/' . rawurlencode($nisnPindahan) . '/' . rawurlencode($uploadedBerkas[$jenis]['nama_file']));
+                                    $fileUrl = base_url('files/berkas/' . rawurlencode($nisnPindahan) . '/' . rawurlencode($uploadedBerkas[$jenis]['nama_file']));
                                     ?>
                                     <div class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-100 dark:border-gray-700 text-xs text-gray-600 dark:text-gray-300 font-mono">
                                         <span class="material-symbols-outlined text-sm text-gray-400">description</span>

@@ -75,7 +75,7 @@
                 </div>
                 <div>
                     <span class="text-gray-400 dark:text-gray-500 uppercase tracking-wider font-semibold block text-[10px] mb-1">NIK (KTP/KIA)</span>
-                    <span class="font-mono text-gray-800 dark:text-gray-200 block"><?= esc($siswa['nik'] ?? '' ?: '-') ?></span>
+                    <span class="font-mono text-gray-800 dark:text-gray-200 block"><?= esc(mask_nik($siswa['nik'] ?? '')) ?></span>
                 </div>
                 <div>
                     <span class="text-gray-400 dark:text-gray-500 uppercase tracking-wider font-semibold block text-[10px] mb-1">Jenis Kelamin</span>
@@ -186,7 +186,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                         <div><span class="text-gray-400 block text-[10px] uppercase">Nama Ayah</span><span class="font-bold text-gray-800 dark:text-gray-200"><?= esc($siswa['nama_ayah'] ?? '' ?: '-') ?></span></div>
                         <div><span class="text-gray-400 block text-[10px] uppercase">Status</span><span class="font-medium text-gray-800 dark:text-gray-200"><?= esc($siswa['status_ayah'] ?? '' ?: '-') ?></span></div>
-                        <div><span class="text-gray-400 block text-[10px] uppercase">NIK Ayah</span><span class="font-mono text-gray-800 dark:text-gray-200"><?= esc($siswa['nik_ayah'] ?? '' ?: '-') ?></span></div>
+                        <div><span class="text-gray-400 block text-[10px] uppercase">NIK Ayah</span><span class="font-mono text-gray-800 dark:text-gray-200"><?= esc(mask_nik($siswa['nik_ayah'] ?? '')) ?></span></div>
                         <div><span class="text-gray-400 block text-[10px] uppercase">Pendidikan</span><span class="text-gray-800 dark:text-gray-200"><?= esc($siswa['pdd_ayah'] ?? '' ?: '-') ?></span></div>
                         <div><span class="text-gray-400 block text-[10px] uppercase">Pekerjaan</span><span class="text-gray-800 dark:text-gray-200"><?= esc($siswa['pekerjaan_ayah'] ?? '' ?: '-') ?></span></div>
                         <div><span class="text-gray-400 block text-[10px] uppercase">Penghasilan</span><span class="font-semibold text-emerald-600 dark:text-emerald-400"><?= esc($siswa['penghasilan_ayah'] ?? '' ?: '-') ?></span></div>
@@ -202,7 +202,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                         <div><span class="text-gray-400 block text-[10px] uppercase">Nama Ibu</span><span class="font-bold text-gray-800 dark:text-gray-200"><?= esc($siswa['nama_ibu'] ?? '' ?: '-') ?></span></div>
                         <div><span class="text-gray-400 block text-[10px] uppercase">Status</span><span class="font-medium text-gray-800 dark:text-gray-200"><?= esc($siswa['status_ibu'] ?? '' ?: '-') ?></span></div>
-                        <div><span class="text-gray-400 block text-[10px] uppercase">NIK Ibu</span><span class="font-mono text-gray-800 dark:text-gray-200"><?= esc($siswa['nik_ibu'] ?? '' ?: '-') ?></span></div>
+                        <div><span class="text-gray-400 block text-[10px] uppercase">NIK Ibu</span><span class="font-mono text-gray-800 dark:text-gray-200"><?= esc(mask_nik($siswa['nik_ibu'] ?? '')) ?></span></div>
                         <div><span class="text-gray-400 block text-[10px] uppercase">Pendidikan</span><span class="text-gray-800 dark:text-gray-200"><?= esc($siswa['pdd_ibu'] ?? '' ?: '-') ?></span></div>
                         <div><span class="text-gray-400 block text-[10px] uppercase">Pekerjaan</span><span class="text-gray-800 dark:text-gray-200"><?= esc($siswa['pekerjaan_ibu'] ?? '' ?: '-') ?></span></div>
                         <div><span class="text-gray-400 block text-[10px] uppercase">Penghasilan</span><span class="font-semibold text-emerald-600 dark:text-emerald-400"><?= esc($siswa['penghasilan_ibu'] ?? '' ?: '-') ?></span></div>

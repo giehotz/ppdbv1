@@ -233,8 +233,8 @@ Pembiayaan - <?= esc($siswa['nama_lengkap']) ?>
                                     <div class="flex flex-wrap gap-2 mb-2">
                                         <?php foreach ($bukti as $idx => $file): ?>
                                             <div class="relative group">
-                                                <a href="<?= base_url('uploads/bukti_pembayaran/' . $file) ?>" target="_blank" class="block w-16 h-16 rounded-xl overflow-hidden border border-gray-200 dark:border-gray-700 hover:border-brand-500 shadow-theme-xs transition">
-                                                    <img src="<?= base_url('uploads/bukti_pembayaran/' . $file) ?>" alt="Bukti" class="w-full h-full object-cover">
+                                                <a href="<?= base_url('files/bukti-pembayaran/' . $file) ?>" target="_blank" class="block w-16 h-16 rounded-xl overflow-hidden border border-gray-200 dark:border-gray-700 hover:border-brand-500 shadow-theme-xs transition">
+                                                    <img src="<?= base_url('files/bukti-pembayaran/' . $file) ?>" alt="Bukti" class="w-full h-full object-cover">
                                                 </a>
                                                 <form action="<?= base_url('admin/pembiayaan/siswa/' . $siswa['id_siswa'] . '/hapus-bukti') ?>" method="post" class="absolute -top-1.5 -right-1.5 hidden group-hover:block" onsubmit="return confirm('Hapus file bukti ini?')">
                                                     <?= csrf_field() ?>
