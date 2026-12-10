@@ -387,12 +387,13 @@ class Auth extends BaseController
             return redirect()->to('/login');
         }
 
-        $nama = $this->request->getPost('nama');
-        $nik  = $this->request->getPost('nik');
+        $nama = trim((string) $this->request->getPost('nama'));
+        $nik  = trim((string) $this->request->getPost('nik'));
+        $noHp = trim((string) $this->request->getPost('no_hp'));
 
-        if (empty($nama) || empty($nik)) {
+        if ($nama === '' || $nik === '' || $noHp === '') {
             $this->incrementAttempt($throttleKey, self::FORGOT_LOCKOUT_MINUTES);
-            $session->setFlashdata('msg', 'Nama dan NIK wajib diisi.');
+            $session->setFlashdata('msg', 'Nama, NIK, dan Nomor HP terdaftar wajib diisi.');
             return redirect()->to('/login');
         }
 
@@ -400,16 +401,19 @@ class Auth extends BaseController
         $siswaModel = new \App\Models\SiswaModel();
         $siswa = $siswaModel->where('nik', $nik)->first();
 
-        if (!$siswa) {
-            $this->incrementAttempt($throttleKey, self::FORGOT_LOCKOUT_MINUTES);
-            $session->setFlashdata('msg', 'Data tidak ditemukan. Pastikan Nama dan NIK yang Anda masukkan sesuai dengan data pendaftaran.');
-            return redirect()->to('/login');
-        }
+        $inputPhone = self::normalizePhone($noHp);
+        $storedPhones = array_filter([
+            self::normalizePhone((string) ($siswa['no_hp_siswa'] ?? '')),
+            self::normalizePhone((string) ($siswa['no_hp_ortu'] ?? '')),
+        ]);
 
-        // Validasi pencocokan nama dengan database (case-insensitive)
-        if (strtolower(trim($nama)) !== strtolower(trim($siswa['nama_lengkap']))) {
+        $namaCocok = $siswa && strtolower($nama) === strtolower(trim((string) $siswa['nama_lengkap']));
+        $hpCocok   = $inputPhone !== '' && in_array($inputPhone, $storedPhones, true);
+
+        // Pesan gagal diseragamkan agar tidak membocorkan kecocokan parsial NIK/Nama/HP
+        if (!$namaCocok || !$hpCocok) {
             $this->incrementAttempt($throttleKey, self::FORGOT_LOCKOUT_MINUTES);
-            $session->setFlashdata('msg', 'Nama dan NIK tidak cocok dengan data yang terdaftar. Permintaan ditolak oleh sistem.');
+            $session->setFlashdata('msg', 'Data tidak cocok dengan catatan pendaftaran. Pastikan Nama, NIK, dan Nomor HP terdaftar sudah benar.');
             return redirect()->to('/login');
         }
 
@@ -447,5 +451,20 @@ class Auth extends BaseController
             'nik'  => $nik,
             'wa_admin_number' => $waAdminNumber,
         ]);
+    }
+
+    /**
+     * Normalisasi nomor HP (+62 / 62 / 0 / spasi / tanda hubung) menjadi format 08...
+     */
+    public static function normalizePhone(string $phone): string
+    {
+        $digits = preg_replace('/\D+/', '', $phone) ?? '';
+        if ($digits === '') {
+            return '';
+        }
+        if (str_starts_with($digits, '62')) {
+            return '0' . substr($digits, 2);
+        }
+        return $digits;
     }
 }

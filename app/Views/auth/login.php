@@ -123,7 +123,7 @@
                         </div>
 
                         <p class="text-xs text-gray-500 dark:text-gray-400 mb-5 leading-relaxed">
-                            Masukkan nama lengkap dan NIK sesuai data pendaftaran. Panitia/Admin akan memverifikasi permohonan Anda sebelum mereset password.
+                            Masukkan nama lengkap, NIK, dan nomor HP yang terdaftar saat pendaftaran. Panitia/Admin akan memverifikasi permohonan Anda sebelum mereset password.
                         </p>
 
                         <div class="space-y-4">
@@ -134,6 +134,10 @@
                             <div>
                                 <label class="block text-gray-700 dark:text-gray-300 text-xs font-bold uppercase tracking-wider mb-1.5" for="fw-nik">NIK (16 Digit Angka)</label>
                                 <input type="text" id="fw-nik" name="nik" class="w-full px-4 py-2.5 bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white text-sm focus:outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 transition-all placeholder:text-gray-400 font-mono" placeholder="Contoh: 1806xxxxxxxxxxxx" maxlength="16" pattern="[0-9]{16}" title="NIK harus berupa 16 digit angka" required>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 dark:text-gray-300 text-xs font-bold uppercase tracking-wider mb-1.5" for="fw-no-hp">Nomor HP Terdaftar (Siswa / Orang Tua)</label>
+                                <input type="text" id="fw-no-hp" name="no_hp" class="w-full px-4 py-2.5 bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white text-sm focus:outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 transition-all placeholder:text-gray-400 font-mono" placeholder="Contoh: 0812xxxxxxxx" required>
                             </div>
                         </div>
                     </div>
