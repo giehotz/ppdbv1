@@ -1,68 +1,155 @@
-# CodeIgniter 4 Application Starter
+# PPDB / SPMB MIN 2 Tanggamus
 
-## What is CodeIgniter?
+Aplikasi Penerimaan Peserta Didik Baru (PPDB) / Sistem Penerimaan Murid Baru (SPMB) untuk MIN 2 Tanggamus. Aplikasi ini mengelola seluruh proses penerimaan secara online, mulai dari pendaftaran, verifikasi berkas, daftar ulang, pembiayaan, sampai pengumuman kelulusan.
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+- **Website produksi:** https://ppdb.min2tanggamus.sch.id
+- **Repository:** https://github.com/giehotz/ppdbv1
+- **Framework:** CodeIgniter 4.5.5
+- **Bahasa:** PHP ^8.1
 
-This repository holds a composer-installable app starter.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+## Fitur utama
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+- Landing page publik dengan 3 varian template dan cache 5 menit
+- Pendaftaran siswa baru dan pendaftaran siswa pindahan (modul terpisah)
+- Pengisian biodata siswa dan orang tua/wali
+- Upload dan verifikasi berkas pendaftaran
+- Verifikasi oleh verifikator dan pengelolaan data oleh admin
+- Daftar ulang siswa yang dinyatakan lulus
+- Pembiayaan: tagihan, pembayaran, dan kuitansi dalam format PDF
+- Pengumuman kelulusan
+- Cetak kartu pendaftaran dan formulir dengan QR code
+- Fitur twibbon untuk siswa
+- Pesan antara pengguna dan panitia
+- Log aktivitas, termasuk login, logout, dan impersonate
+- Export data ke Excel dan PDF
+- Pengaturan kartu, kop surat, printer, QR code, dan tanda tangan
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+## Peran pengguna
 
-## Installation & updates
+| Peran | Akses utama |
+| --- | --- |
+| Admin | Kelola semua data, pengguna, pembiayaan, pengaturan, dan laporan |
+| Verifikator | Verifikasi pendaftaran dan berkas siswa |
+| Siswa | Daftar, isi biodata, upload berkas, daftar ulang, dan bayar tagihan |
+| Siswa Pindahan | Daftar melalui jalur pindahan dengan alur tersendiri |
 
-`composer create-project codeigniter4/appstarter` then `composer update` whenever
-there is a new release of the framework.
+Setiap peran dilindungi filter route tersendiri: `AdminFilter`, `VerifikatorFilter`, `SiswaFilter`, dan `PindahanFilter`.
 
-When updating, check the release notes to see if there are any changes you might need to apply
-to your `app` folder. The affected files can be copied or merged from
-`vendor/codeigniter4/framework/app`.
+## Teknologi yang digunakan
 
-## Setup
+| Bagian | Teknologi |
+| --- | --- |
+| Backend | CodeIgniter 4.5.5, PHP ^8.1 |
+| Database | MySQL |
+| Frontend | Tailwind CSS 4, shadcn |
+| Editor | CKEditor 4.25 |
+| PDF | Dompdf ^3.1 |
+| Excel | PhpSpreadsheet ^5.4 |
+| QR Code | Endroid QR Code ^5.1 |
 
-Copy `env` to `.env` and tailor for your app, specifically the baseURL
-and any database settings.
+## Syarat sistem
 
-## Important Change with index.php
+- PHP 8.1 atau lebih baru, dengan ekstensi `intl`, `mbstring`, `json`, `mysqlnd`, `curl`, `gd`, dan `zip`
+- Composer 2
+- MySQL 8 atau MariaDB yang setara
+- Node.js dan npm (untuk build Tailwind CSS)
+- Web server Apache atau Nginx, atau `php spark serve` untuk pengembangan lokal
 
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
+## Instalasi
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+### 1. Clone repository
 
-**Please** read the user guide for a better explanation of how CI4 works!
+```bash
+git clone https://github.com/giehotz/ppdbv1.git
+cd ppdbv1
+```
 
-## Repository Management
+### 2. Install dependensi PHP
 
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
+```bash
+composer install
+```
 
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
+### 3. Siapkan file environment
 
-## Server Requirements
+```bash
+cp env.example .env
+```
 
-PHP version 8.1 or higher is required, with the following extensions installed:
+Edit `.env` dan sesuaikan nilai berikut. Jangan memakai nilai contoh di server produksi:
 
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
+```ini
+CI_ENVIRONMENT = development
 
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - If you are still using PHP 7.4 or 8.0, you should upgrade immediately.
-> - The end of life date for PHP 8.1 will be December 31, 2025.
+app.baseURL = 'http://localhost:8080/'
+app.forceGlobalSecureRequests = false
 
-Additionally, make sure that the following extensions are enabled in your PHP:
+database.default.hostname = localhost
+database.default.database = nama_database_anda
+database.default.username = user_database_anda
+database.default.password = password_database_anda
+database.default.DBDriver = MySQLi
+database.default.port = 3306
+```
 
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+### 4. Buat database dan jalankan migration
+
+```bash
+php spark migrate
+```
+
+### 5. Jalankan seeder awal
+
+```bash
+php spark db:seed DatabaseSeeder
+```
+
+Seeder akun admin awal tersedia di `app/Database/Seeds/TblUserSeeder.php` (username default: `admin`). Segera ganti password admin setelah login pertama.
+
+### 6. Build aset frontend
+
+```bash
+npm install
+npm run build
+```
+
+### 7. Atur izin folder writable dan jalankan aplikasi
+
+```bash
+chmod -R 775 writable
+php spark serve
+```
+
+Buka `http://localhost:8080` di browser. Untuk produksi, arahkan document root web server ke folder `public/`.
+
+## Pengujian
+
+```bash
+vendor/bin/phpunit
+```
+
+Test Playwright biodata:
+
+```bash
+npm run test:biodata
+```
+
+## Deploy ke produksi
+
+1. Tarik kode terbaru (`git pull`)
+2. `composer install --no-dev --optimize-autoloader`
+3. `php spark migrate`
+4. `npm install && npm run build`
+5. Pastikan `.env` di server memakai `CI_ENVIRONMENT = production`, `app.baseURL = 'https://ppdb.min2tanggamus.sch.id/'`, dan kredensial database produksi
+6. Pastikan HTTPS aktif dan document root mengarah ke `public/`
+7. Pastikan folder `writable/` dan `public/uploads/` dapat ditulis web server namun tidak mengeksekusi script
+
+## Catatan pengembangan
+
+- Jangan commit file `.env`, folder `vendor/`, dan isi `public/uploads/`.
+- Data siswa bersifat sensitif (NIK, NISN, nomor KK, KIP/PKH, foto, dan berkas).
+- Lakukan backup database dan folder upload sebelum menjalankan migration di server produksi.
+
+## Lisensi
+
+Proyek internal MIN 2 Tanggamus. Penggunaan dan distribusi di luar keperluan madrasah memerlukan izin dari pengelola.
