@@ -121,6 +121,16 @@ class Mobile extends BaseController
         ]);
     }
 
+    public function unlockRequest()
+    {
+        $service = new \App\Services\UnlockRequestService();
+
+        return view('verifikator_mobile/unlock_request', [
+            'activeTab' => 'profil',
+            'requests'  => $service->getPendingRequests(),
+        ]);
+    }
+
     public function profil()
     {
         $siswaModel = new SiswaModel();

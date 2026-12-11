@@ -24,7 +24,8 @@ $routes->post('/auth/forgot-password', 'Auth::submitForgotPassword');
 $routes->get('files/berkas/(:segment)/(:any)', 'FileServe::berkas/$1/$2', ['filter' => 'auth']);
 $routes->get('files/bukti-pembayaran/(:any)', 'FileServe::buktiPembayaran/$1', ['filter' => 'auth']);
 
-// Verification QR code route
+// Verification QR code routes
+$routes->get('/verify/kuitansi/(:segment)', 'Verify::kuitansi/$1');
 $routes->get('/verify/(:any)', 'Verify::index/$1');
 
 // Impersonate Routes (Protected with auth filter & POST method to prevent CSRF)

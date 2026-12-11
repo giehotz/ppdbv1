@@ -16,6 +16,10 @@ class UnlockRequest extends BaseController
 
     public function index()
     {
+        if (session()->get('verifikator_view_mode') !== 'desktop' && $this->request->getUserAgent()->isMobile()) {
+            return redirect()->to('/verifikator/mobile/unlockrequest');
+        }
+
         $data = [
             'requests' => $this->service->getPendingRequests()
         ];

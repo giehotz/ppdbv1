@@ -68,6 +68,7 @@ $routes->group('verifikator', ['filter' => ['verifikator', 'csrf']], function ($
         $routes->get('berkas', 'Verifikator\Mobile::berkas');
         $routes->get('siswa', 'Verifikator\Mobile::siswa');
         $routes->get('siswa/create', 'Verifikator\Mobile::siswaCreate');
+        $routes->get('unlockrequest', 'Verifikator\Mobile::unlockRequest');
         $routes->get('profil', 'Verifikator\Mobile::profil');
     });
 });

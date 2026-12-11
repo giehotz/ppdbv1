@@ -21,7 +21,7 @@ $inisial = mb_strtoupper(mb_substr(trim($nama), 0, 1));
             <h1 class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white"><?= esc($nama) ?> 👋</h1>
         </div>
         <div class="flex items-center gap-2.5">
-            <a href="<?= base_url('verifikator/unlockrequest') ?>" class="relative flex h-10 w-10 items-center justify-center rounded-full bg-white border border-slate-200 text-slate-600 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300 shadow-xs" title="Antrean Buka Kunci">
+            <a href="<?= base_url('verifikator/mobile/unlockrequest') ?>" class="relative flex h-10 w-10 items-center justify-center rounded-full bg-white border border-slate-200 text-slate-600 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300 shadow-xs" title="Antrean Buka Kunci">
                 <span class="material-symbols-outlined text-[20px]">notifications</span>
                 <?php if (!empty($pendingUnlockCount)) : ?>
                     <span class="absolute top-2 right-2 h-2 w-2 rounded-full bg-red-500 ring-2 ring-white dark:ring-gray-800"></span>
@@ -126,7 +126,7 @@ $inisial = mb_strtoupper(mb_substr(trim($nama), 0, 1));
                 <span class="text-[11px] font-semibold text-slate-700 dark:text-gray-200">Berkas</span>
             </a>
 
-            <a href="<?= base_url('verifikator/unlockrequest') ?>" class="relative flex flex-col items-center justify-center rounded-2xl bg-white py-3 px-2 border border-slate-100 dark:bg-gray-800 dark:border-gray-700/80 active:scale-95 transition-transform">
+            <a href="<?= base_url('verifikator/mobile/unlockrequest') ?>" class="relative flex flex-col items-center justify-center rounded-2xl bg-white py-3 px-2 border border-slate-100 dark:bg-gray-800 dark:border-gray-700/80 active:scale-95 transition-transform">
                 <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400 mb-1.5">
                     <span class="material-symbols-outlined text-[20px]">lock_open</span>
                 </div>

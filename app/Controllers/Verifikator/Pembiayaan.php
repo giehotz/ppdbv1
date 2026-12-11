@@ -509,22 +509,24 @@ class Pembiayaan extends BaseController
 
     public function kuitansi($siswaId)
     {
-        $siswa       = $this->siswaModel->find($siswaId);
+        $siswa = $this->siswaModel->find($siswaId);
         if (!$siswa) {
             session()->setFlashdata('error', 'Data siswa tidak ditemukan.');
             return redirect()->to('/verifikator/pembiayaan');
         }
 
-        // Delegate PDF creation to the PdfGenerator helper method.
-        $pdf = new PdfGenerator();
-        try {
-            $pdf->generateKuitansiForSiswa($siswaId, false);
-        } catch (\InvalidArgumentException $e) {
-            session()->setFlashdata('error', $e->getMessage());
-            return redirect()->to('/verifikator/pembiayaan');
-        } catch (\RuntimeException $e) {
-            session()->setFlashdata('error', $e->getMessage());
+        if (!$this->tagihanModel->isAllLunas((int) $siswaId)) {
+            session()->setFlashdata('error', 'Kuitansi hanya bisa dicetak setelah semua tagihan lunas.');
             return redirect()->back();
         }
+
+        return view('verifikator/pembiayaan/kuitansi_pdf', [
+            'siswa'        => $siswa,
+            'tagihan'      => $this->tagihanModel->getTagihanBySiswa((int) $siswaId),
+            'totalTagihan' => $this->tagihanModel->getTotalTagihan((int) $siswaId),
+            'totalLunas'   => $this->tagihanModel->getTotalLunas((int) $siswaId),
+            'riwayatBayar' => $this->pembayaranModel->getRiwayatBySiswa((int) $siswaId),
+            'web'          => (new \App\Models\TblWebModel())->first() ?? [],
+        ]);
     }
 }

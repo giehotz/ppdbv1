@@ -40,7 +40,7 @@ $inisial = mb_strtoupper(mb_substr(trim($nama), 0, 1));
 
 <!-- Menu List -->
 <div class="px-5 pt-5 space-y-2.5">
-    <a href="<?= base_url('verifikator/unlockrequest') ?>" class="flex items-center justify-between rounded-2xl bg-white px-4 py-3.5 border border-slate-100 dark:bg-gray-800 dark:border-gray-700/80">
+    <a href="<?= base_url('verifikator/mobile/unlockrequest') ?>" class="flex items-center justify-between rounded-2xl bg-white px-4 py-3.5 border border-slate-100 dark:bg-gray-800 dark:border-gray-700/80">
         <div class="flex items-center gap-3">
             <span class="material-symbols-outlined text-amber-500 text-[20px]">lock_open</span>
             <span class="text-xs font-bold text-slate-800 dark:text-gray-100">Antrean Buka Kunci</span>

@@ -19,6 +19,7 @@
                 'verifikator/berkas': '<?= base_url('verifikator/mobile/berkas') ?>',
                 'verifikator/siswa': '<?= base_url('verifikator/mobile/siswa') ?>',
                 'verifikator/siswa/create': '<?= base_url('verifikator/mobile/siswa/create') ?>',
+                'verifikator/unlockrequest': '<?= base_url('verifikator/mobile/unlockrequest') ?>',
                 'verifikator/profile': '<?= base_url('verifikator/mobile/profil') ?>'
             };
             var path = '<?= trim(uri_string(), '/') ?>';

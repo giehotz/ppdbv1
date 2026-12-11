@@ -11,7 +11,7 @@ final class VerifikatorMobileTest extends CIUnitTestCase
 
     public function testMobileRoutesRedirectWhenUnauthenticated(): void
     {
-        foreach (['verifikator/mobile', 'verifikator/mobile/berkas', 'verifikator/mobile/siswa', 'verifikator/mobile/siswa/create', 'verifikator/mobile/profil'] as $uri) {
+        foreach (['verifikator/mobile', 'verifikator/mobile/berkas', 'verifikator/mobile/siswa', 'verifikator/mobile/siswa/create', 'verifikator/mobile/unlockrequest', 'verifikator/mobile/profil'] as $uri) {
             $result = $this->get($uri);
             $result->assertRedirect();
         }
@@ -21,7 +21,7 @@ final class VerifikatorMobileTest extends CIUnitTestCase
     {
         $this->assertTrue(class_exists(\App\Controllers\Verifikator\Mobile::class));
         $this->assertFileExists(APPPATH . 'Views/layouts/verifikator_mobile.php');
-        foreach (['beranda', 'berkas', 'siswa', 'siswa_create', 'profil'] as $view) {
+        foreach (['beranda', 'berkas', 'siswa', 'siswa_create', 'unlock_request', 'profil'] as $view) {
             $this->assertFileExists(APPPATH . "Views/verifikator_mobile/{$view}.php");
         }
     }
