@@ -9,6 +9,7 @@ use App\Models\BerkasModel;
 use App\Models\TagihanSiswaModel;
 use App\Models\FaqModel;
 use App\Models\DaftarUlangModel;
+use App\Models\PengumumanModel;
 
 class Dashboard extends BaseController
 {
@@ -68,9 +69,16 @@ class Dashboard extends BaseController
             $daftarUlang = $daftarUlangModel->getBySiswa($idSiswa);
         }
 
-        // 6. FAQs for Helpdesk
+        // 6. FAQs & Pengumuman Terbaru
         $faqModel = new FaqModel();
         $faqs = $faqModel->orderBy('id', 'ASC')->findAll(6);
+
+        $pengumumanModel = new PengumumanModel();
+        $pengumumanTerbaru = $pengumumanModel
+            ->where('is_active', 1)
+            ->orderBy('publish_date', 'DESC')
+            ->orderBy('created_at', 'DESC')
+            ->findAll(3);
 
         // 7. Milestone Stepper Steps (Dinamis dari Pengaturan Admin)
         $tampilPembiayaan = !isset($web['tampil_pembiayaan_siswa']) || $web['tampil_pembiayaan_siswa'] == 1;
@@ -374,6 +382,8 @@ class Dashboard extends BaseController
             'web'                  => $web,
             'berkasCount'          => $berkasCount,
             'berkasRequiredCount'  => $berkasRequiredCount,
+            'berkasList'           => $berkasList,
+            'pengumumanTerbaru'    => $pengumumanTerbaru,
             'totalTagihan'         => $totalTagihan,
             'totalLunas'           => $totalLunas,
             'statusLunas'          => $statusLunas,
