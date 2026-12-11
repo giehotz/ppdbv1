@@ -354,8 +354,9 @@ Calon Siswa
                                             </div>
 
                                             <div class="py-1">
-                                                <form action="<?= base_url('impersonate/start/' . $s['id_siswa']) ?>" method="POST" class="m-0 p-0">
+                                                <form action="<?= base_url('impersonate/start/' . $s['id_siswa']) ?>" method="POST" class="m-0 p-0" onsubmit="const r = prompt('Masukkan alasan impersonate siswa:'); if (!r || !r.trim()) return false; this.querySelector('[name=alasan]').value = r.trim();">
                                                     <?= csrf_field() ?>
+                                                    <input type="hidden" name="alasan" value="">
                                                     <button type="submit"
                                                         class="w-full flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-xs font-medium text-amber-600 hover:bg-amber-50 dark:text-amber-400 dark:hover:bg-amber-950/30 transition-colors text-left">
                                                         <i class="fas fa-user-secret text-amber-500 w-4 text-center"></i>
@@ -678,8 +679,9 @@ Calon Siswa
                     <a id="qdCetakKartu" href="#" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800 text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-50 transition-colors">
                         <i class="fas fa-id-card text-[11px] text-purple-500"></i> Kartu
                     </a>
-                    <form id="qdImpersonateForm" action="" method="POST" class="inline m-0 p-0">
+                    <form id="qdImpersonateForm" action="" method="POST" class="inline m-0 p-0" onsubmit="const r = prompt('Masukkan alasan impersonate siswa:'); if (!r || !r.trim()) return false; this.querySelector('[name=alasan]').value = r.trim();">
                         <?= csrf_field() ?>
+                        <input type="hidden" name="alasan" value="">
                         <button type="submit" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-700 dark:border-amber-900/50 dark:bg-amber-950/40 dark:text-amber-300 text-xs font-semibold shadow-xs transition-colors" title="Login sebagai Siswa (Impersonate)">
                             <i class="fas fa-user-secret text-[11px] text-amber-600"></i>
                             <span>Login Siswa</span>

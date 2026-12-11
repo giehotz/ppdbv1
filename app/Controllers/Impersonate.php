@@ -11,10 +11,16 @@ class Impersonate extends BaseController
     {
         $session = session();
         
-        // 1. Validasi: Hanya Admin / Verifikator yang boleh melakukan impersonate
+        // 1. Validasi: Hanya Admin yang boleh melakukan impersonate
         $userType = $session->get('user_type') ?? $session->get('level') ?? $session->get('role');
-        if (!in_array($userType, ['admin', 'verifikator'])) {
-            return redirect()->to('/login')->with('error', 'Akses ditolak.');
+        if ($userType !== 'admin') {
+            return redirect()->to('/login')->with('error', 'Akses ditolak. Hanya Admin yang dapat melakukan impersonate.');
+        }
+
+        // 2. Validasi: Wajib mengisi alasan impersonate
+        $alasan = trim((string) $this->request->getPost('alasan'));
+        if ($alasan === '') {
+            return redirect()->back()->with('error', 'Alasan impersonate wajib diisi.');
         }
 
         // 2. Validasi: Jangan impersonate jika sudah dalam mode impersonate
@@ -57,7 +63,10 @@ class Impersonate extends BaseController
             'user_type'      => 'siswa'
         ]);
         
-        catat_log('Impersonate', 'Menyamar sebagai calon siswa: ' . $siswa['nama_lengkap'] . ' (ID: ' . $siswa['id_siswa'] . ')');
+        $adminUsername = (string) ($session->get('impersonator_username') ?? '-');
+        $session->regenerate(true);
+
+        catat_log('Impersonate', 'Admin ' . $adminUsername . ' menyamar sebagai calon siswa: ' . $siswa['nama_lengkap'] . ' (ID: ' . $siswa['id_siswa'] . ') | Alasan: ' . $alasan);
 
         return redirect()->to('/siswa/dashboard')->with('success', 'Berhasil masuk sebagai ' . $siswa['nama_lengkap']);
     }
@@ -66,10 +75,16 @@ class Impersonate extends BaseController
     {
         $session = session();
 
-        // 1. Validasi: Hanya Admin / Verifikator yang boleh melakukan impersonate
+        // 1. Validasi: Hanya Admin yang boleh melakukan impersonate
         $userType = $session->get('user_type') ?? $session->get('level') ?? $session->get('role');
-        if (!in_array($userType, ['admin', 'verifikator'])) {
-            return redirect()->to('/login')->with('error', 'Akses ditolak.');
+        if ($userType !== 'admin') {
+            return redirect()->to('/login')->with('error', 'Akses ditolak. Hanya Admin yang dapat melakukan impersonate.');
+        }
+
+        // 2. Validasi: Wajib mengisi alasan impersonate
+        $alasan = trim((string) $this->request->getPost('alasan'));
+        if ($alasan === '') {
+            return redirect()->back()->with('error', 'Alasan impersonate wajib diisi.');
         }
 
         // 2. Validasi: Jangan impersonate jika sudah dalam mode impersonate
@@ -113,7 +128,10 @@ class Impersonate extends BaseController
             'user_type'      => 'siswa_pindahan'
         ]);
 
-        catat_log('Impersonate', 'Menyamar sebagai siswa pindahan: ' . $pindahan['nama_lengkap'] . ' (ID: ' . $pindahan['id_pindahan'] . ')');
+        $adminUsername = (string) ($session->get('impersonator_username') ?? '-');
+        $session->regenerate(true);
+
+        catat_log('Impersonate', 'Admin ' . $adminUsername . ' menyamar sebagai siswa pindahan: ' . $pindahan['nama_lengkap'] . ' (ID: ' . $pindahan['id_pindahan'] . ') | Alasan: ' . $alasan);
 
         return redirect()->to('/siswa/pindahan/dashboard')->with('success', 'Berhasil masuk sebagai ' . $pindahan['nama_lengkap']);
     }
@@ -156,6 +174,8 @@ class Impersonate extends BaseController
             'impersonator_foto',
             'impersonator_user_type'
         ]);
+
+        $session->regenerate(true);
 
         catat_log('Impersonate Exit', 'Berhenti menyamar dan kembali ke akun asli');
 
