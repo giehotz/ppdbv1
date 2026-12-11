@@ -4,6 +4,119 @@
 <head>
     <?php $page_title = 'Registrasi'; ?>
     <?= view('partials/_auth_head', ['page_title' => $page_title]) ?>
+    <style>
+        /* Floating Label + Placeholder (.fl-field):
+         * - State A (kosong, blur): label 15px di tengah, placeholder opacity 0
+         * - State B (fokus, kosong): label naik 11.5px oranye #f97316, border 2.2px #f97316, placeholder opacity 1
+         * - State C/D (terisi/autofill): label tetap naik (:not(:placeholder-shown) / :-webkit-autofill); oranye hanya saat :focus
+         * - State E (dikosongkan + blur): label turun kembali ke tengah */
+        .fl-field {
+            position: relative;
+        }
+        .fl-field .fl-icon {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            font-size: 18px;
+            pointer-events: none;
+            z-index: 2;
+            transition: color 0.15s ease-out;
+        }
+        .fl-field input {
+            width: 100%;
+            height: 56px;
+            box-sizing: border-box;
+            padding: 22px 12px 8px 42px;
+            border: 1.5px solid #d1d5db;
+            border-radius: 8px;
+            background-color: #ffffff;
+            color: #111827;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.15s ease-out, border-width 0.15s ease-out;
+        }
+        .fl-field--pw input {
+            padding-right: 44px;
+        }
+        .fl-field input::placeholder {
+            color: #9ca3af;
+            opacity: 0;
+            transition: opacity 0.15s ease-out;
+        }
+        .fl-field input:focus::placeholder {
+            opacity: 1;
+        }
+        .fl-field input:focus {
+            border-color: #f97316;
+            border-width: 2.2px;
+        }
+        .fl-field label {
+            position: absolute;
+            left: 42px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 15px;
+            color: #6b7280;
+            background-color: transparent;
+            padding: 0;
+            pointer-events: none;
+            z-index: 2;
+            line-height: 1;
+            transition:
+                top 0.24s cubic-bezier(0, 0, 0.2, 1),
+                left 0.24s cubic-bezier(0, 0, 0.2, 1),
+                transform 0.24s cubic-bezier(0, 0, 0.2, 1),
+                font-size 0.24s cubic-bezier(0, 0, 0.2, 1),
+                color 0.24s cubic-bezier(0, 0, 0.2, 1),
+                background-color 0.24s cubic-bezier(0, 0, 0.2, 1);
+        }
+        .fl-field input:focus ~ label,
+        .fl-field input:not(:placeholder-shown) ~ label,
+        .fl-field input:-webkit-autofill ~ label {
+            top: 0;
+            left: 10px;
+            transform: translateY(-50%);
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 0 4px;
+            background-color: #ffffff;
+        }
+        .fl-field input:focus ~ label {
+            color: #f97316;
+        }
+        .fl-field input:focus ~ .fl-icon {
+            color: #f97316;
+        }
+        .fl-field input:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            background-color: #f9fafb;
+        }
+        .fl-field input:disabled ~ label {
+            opacity: 0.6;
+        }
+        .fl-field.is-error input {
+            border-color: #ef4444;
+        }
+        .fl-field.is-error label {
+            color: #ef4444;
+        }
+        html.dark .fl-field input {
+            background-color: #111827;
+            border-color: #374151;
+            color: #f9fafb;
+        }
+        html.dark .fl-field input:focus {
+            border-color: #f97316;
+        }
+        html.dark .fl-field input:focus ~ label,
+        html.dark .fl-field input:not(:placeholder-shown) ~ label,
+        html.dark .fl-field input:-webkit-autofill ~ label {
+            background-color: #111827;
+        }
+    </style>
 </head>
 
 <body class="bg-gray-50 dark:bg-gray-950 min-h-screen flex items-center justify-center relative overflow-x-hidden selection:bg-brand-500/20 selection:text-brand-600 px-4 py-10">
@@ -59,7 +172,7 @@
         <?php endif; ?>
 
         <!-- Register Form -->
-        <form action="<?= base_url('auth/doRegister') ?>" method="post" class="space-y-4" autocomplete="on">
+        <form action="<?= base_url('auth/doRegister') ?>" method="post" class="space-y-4" autocomplete="off">
             <?= csrf_field() ?>
 
             <!-- Pilihan Jenis Pendaftaran -->
@@ -105,15 +218,12 @@
 
             <!-- NISN -->
             <div>
-                <label class="block text-gray-700 dark:text-gray-300 text-xs font-bold uppercase tracking-wider mb-2" for="nisn">
-                    NISN (Nomor Induk Siswa Nasional) <span class="text-red-500">*</span>
-                </label>
-                <div class="relative">
-                    <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-lg pointer-events-none">badge</span>
-                    <input type="text" id="nisn" name="nisn" value="<?= old('nisn') ?>" required maxlength="10" inputmode="numeric" pattern="[0-9]{10}" placeholder="10 digit nomor NISN"
-                           class="w-full pl-11 pr-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-gray-50/60 dark:bg-gray-800/60 text-gray-900 dark:text-white text-sm font-mono focus:outline-none focus:border-brand-300 focus:ring-4 focus:ring-brand-500/10 transition-all placeholder:text-gray-400 shadow-theme-xs">
+                <div class="fl-field">
+                    <input type="text" id="nisn" name="nisn" value="<?= old('nisn') ?>" required maxlength="10" inputmode="numeric" pattern="[0-9]{10}" autocomplete="off" placeholder="contoh: 0071234567" class="font-mono">
+                    <label for="nisn">NISN <span class="text-red-500">*</span></label>
+                    <span class="material-symbols-outlined fl-icon">badge</span>
                 </div>
-                <div class="flex items-center justify-between mt-2">
+                <div class="flex items-center justify-between mt-1.5">
                     <p class="text-[11px] text-gray-400">NISN berupa 10 digit angka valid.</p>
                     <a href="https://nisn.data.kemendikdasmen.go.id/" target="_blank" rel="noopener noreferrer"
                        class="inline-flex items-center gap-1 text-xs text-brand-600 dark:text-brand-400 hover:underline font-semibold">
@@ -124,70 +234,45 @@
             </div>
 
             <!-- Nama Lengkap -->
-            <div>
-                <label class="block text-gray-700 dark:text-gray-300 text-xs font-bold uppercase tracking-wider mb-2" for="nama_lengkap">
-                    Nama Lengkap Siswa <span class="text-red-500">*</span>
-                </label>
-                <div class="relative">
-                    <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-lg pointer-events-none">person</span>
-                    <input type="text" id="nama_lengkap" name="nama_lengkap" value="<?= old('nama_lengkap') ?>" required placeholder="Sesuai akta kelahiran / ijazah"
-                           class="w-full pl-11 pr-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-gray-50/60 dark:bg-gray-800/60 text-gray-900 dark:text-white text-sm focus:outline-none focus:border-brand-300 focus:ring-4 focus:ring-brand-500/10 transition-all placeholder:text-gray-400 shadow-theme-xs">
-                </div>
+            <div class="fl-field">
+                <input type="text" id="nama_lengkap" name="nama_lengkap" value="<?= old('nama_lengkap') ?>" required autocomplete="off" placeholder="contoh: Budi Santoso">
+                <label for="nama_lengkap">Nama Lengkap <span class="text-red-500">*</span></label>
+                <span class="material-symbols-outlined fl-icon">person</span>
             </div>
 
             <!-- Email & No HP Grid -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                    <label class="block text-gray-700 dark:text-gray-300 text-xs font-bold uppercase tracking-wider mb-2" for="email">
-                        Email Aktif <span class="text-red-500">*</span>
-                    </label>
-                    <div class="relative">
-                        <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-lg pointer-events-none">mail</span>
-                        <input type="email" id="email" name="email" value="<?= old('email') ?>" required placeholder="contoh@gmail.com"
-                               class="w-full pl-11 pr-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-gray-50/60 dark:bg-gray-800/60 text-gray-900 dark:text-white text-sm focus:outline-none focus:border-brand-300 focus:ring-4 focus:ring-brand-500/10 transition-all placeholder:text-gray-400 shadow-theme-xs">
-                    </div>
+                <div class="fl-field">
+                    <input type="email" id="email" name="email" value="<?= old('email') ?>" required autocomplete="off" placeholder="contoh: budi@gmail.com">
+                    <label for="email">Email Aktif <span class="text-red-500">*</span></label>
+                    <span class="material-symbols-outlined fl-icon">mail</span>
                 </div>
 
-                <div>
-                    <label class="block text-gray-700 dark:text-gray-300 text-xs font-bold uppercase tracking-wider mb-2" for="no_hp">
-                        No. HP / WhatsApp <span class="text-red-500">*</span>
-                    </label>
-                    <div class="relative">
-                        <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-lg pointer-events-none">call</span>
-                        <input type="tel" id="no_hp" name="no_hp" value="<?= old('no_hp') ?>" required inputmode="numeric" placeholder="08xxxxxxxxxx"
-                               class="w-full pl-11 pr-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-gray-50/60 dark:bg-gray-800/60 text-gray-900 dark:text-white text-sm font-mono focus:outline-none focus:border-brand-300 focus:ring-4 focus:ring-brand-500/10 transition-all placeholder:text-gray-400 shadow-theme-xs">
-                    </div>
+                <div class="fl-field">
+                    <input type="tel" id="no_hp" name="no_hp" value="<?= old('no_hp') ?>" required inputmode="numeric" autocomplete="off" placeholder="contoh: 081234567890" class="font-mono">
+                    <label for="no_hp">No. HP / WhatsApp <span class="text-red-500">*</span></label>
+                    <span class="material-symbols-outlined fl-icon">call</span>
                 </div>
             </div>
 
             <!-- Password & Confirm Password Grid -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                    <label class="block text-gray-700 dark:text-gray-300 text-xs font-bold uppercase tracking-wider mb-2" for="password">
-                        Password <span class="text-red-500">*</span>
-                    </label>
-                    <div class="relative">
-                        <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-lg pointer-events-none">lock</span>
-                        <input type="password" id="password" name="password" required minlength="6" placeholder="Min. 6 karakter"
-                               class="w-full pl-11 pr-12 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-gray-50/60 dark:bg-gray-800/60 text-gray-900 dark:text-white text-sm focus:outline-none focus:border-brand-300 focus:ring-4 focus:ring-brand-500/10 transition-all placeholder:text-gray-400 shadow-theme-xs">
-                        <button type="button" onclick="togglePassword('password', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 p-1 flex items-center justify-center transition-colors focus:outline-none" title="Lihat Password">
-                            <span class="material-symbols-outlined text-lg">visibility_off</span>
-                        </button>
-                    </div>
+                <div class="fl-field fl-field--pw">
+                    <input type="password" id="password" name="password" required minlength="6" autocomplete="new-password" placeholder="minimal 6 karakter">
+                    <label for="password">Password <span class="text-red-500">*</span></label>
+                    <span class="material-symbols-outlined fl-icon">lock</span>
+                    <button type="button" onclick="togglePassword('password', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 p-1 flex items-center justify-center transition-colors focus:outline-none z-10" title="Lihat Password">
+                        <span class="material-symbols-outlined text-lg">visibility_off</span>
+                    </button>
                 </div>
 
-                <div>
-                    <label class="block text-gray-700 dark:text-gray-300 text-xs font-bold uppercase tracking-wider mb-2" for="confirm_password">
-                        Ulangi Password <span class="text-red-500">*</span>
-                    </label>
-                    <div class="relative">
-                        <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-lg pointer-events-none">lock_reset</span>
-                        <input type="password" id="confirm_password" name="confirm_password" required minlength="6" placeholder="Ulangi password"
-                               class="w-full pl-11 pr-12 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-gray-50/60 dark:bg-gray-800/60 text-gray-900 dark:text-white text-sm focus:outline-none focus:border-brand-300 focus:ring-4 focus:ring-brand-500/10 transition-all placeholder:text-gray-400 shadow-theme-xs">
-                        <button type="button" onclick="togglePassword('confirm_password', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 p-1 flex items-center justify-center transition-colors focus:outline-none" title="Lihat Password">
-                            <span class="material-symbols-outlined text-lg">visibility_off</span>
-                        </button>
-                    </div>
+                <div class="fl-field fl-field--pw">
+                    <input type="password" id="confirm_password" name="confirm_password" required minlength="6" autocomplete="new-password" placeholder="ketik ulang password">
+                    <label for="confirm_password">Konfirmasi Password <span class="text-red-500">*</span></label>
+                    <span class="material-symbols-outlined fl-icon">lock_reset</span>
+                    <button type="button" onclick="togglePassword('confirm_password', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 p-1 flex items-center justify-center transition-colors focus:outline-none z-10" title="Lihat Password">
+                        <span class="material-symbols-outlined text-lg">visibility_off</span>
+                    </button>
                 </div>
             </div>
 
