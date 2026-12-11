@@ -25,7 +25,7 @@ $inisial = mb_substr(trim($pesan['nama_pengirim'] ?? 'P'), 0, 1);
         <!-- Sender info -->
         <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 min-w-0">
-                <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-brand-400 font-bold text-xs shrink-0">
+                <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400 font-bold text-xs shrink-0">
                     <?= esc($inisial) ?>
                 </div>
                 <div class="min-w-0">

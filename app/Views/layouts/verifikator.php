@@ -6,6 +6,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>
         (function() {
+            var params = new URLSearchParams(window.location.search);
+            if (params.get('view') === 'desktop') {
+                try {
+                    sessionStorage.setItem('verifikator_force_desktop', '1');
+                    sessionStorage.removeItem('verifikator_force_mobile');
+                } catch (e) {}
+                return;
+            }
+            var map = {
+                'verifikator/dashboard': '<?= base_url('verifikator/mobile') ?>',
+                'verifikator/berkas': '<?= base_url('verifikator/mobile/berkas') ?>',
+                'verifikator/siswa': '<?= base_url('verifikator/mobile/siswa') ?>',
+                'verifikator/siswa/create': '<?= base_url('verifikator/mobile/siswa/create') ?>',
+                'verifikator/profile': '<?= base_url('verifikator/mobile/profil') ?>'
+            };
+            var path = '<?= trim(uri_string(), '/') ?>';
+            var target = map[path];
+            if (!target) return;
+            try {
+                if (sessionStorage.getItem('verifikator_force_desktop') !== '1' && window.innerWidth < 768) {
+                    window.location.replace(target);
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <script>
+        (function() {
             try {
                 if (localStorage.getItem('darkMode') === 'true') {
                     document.documentElement.classList.add('dark');
@@ -105,6 +132,7 @@
     $sidebarMenus = [
         'Dashboard' => [
             ['label' => 'Dashboard',          'icon' => 'tachometer-alt', 'url' => 'verifikator/dashboard'],
+            ['label' => 'Mode Mobile',        'icon' => 'mobile-alt',     'url' => 'verifikator/mobile?view=mobile'],
         ],
         'Verifikasi Data' => [
             ['label' => 'Data Siswa',         'icon' => 'users',          'url' => 'verifikator/siswa'],

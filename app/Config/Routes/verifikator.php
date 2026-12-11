@@ -61,4 +61,13 @@ $routes->group('verifikator', ['filter' => ['verifikator', 'csrf']], function ($
     $routes->post('pesan/store', 'Verifikator\Pesan::store');
     $routes->get('pesan/detail/(:num)', 'Verifikator\Pesan::detail/$1');
     $routes->post('pesan/delete/(:num)', 'Verifikator\Pesan::delete/$1');
+
+    // Mobile Dashboard Module
+    $routes->group('mobile', static function ($routes) {
+        $routes->get('/', 'Verifikator\Mobile::index');
+        $routes->get('berkas', 'Verifikator\Mobile::berkas');
+        $routes->get('siswa', 'Verifikator\Mobile::siswa');
+        $routes->get('siswa/create', 'Verifikator\Mobile::siswaCreate');
+        $routes->get('profil', 'Verifikator\Mobile::profil');
+    });
 });

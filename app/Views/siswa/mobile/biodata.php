@@ -90,7 +90,7 @@ $tabMeta = [
                 <button type="button" onclick="showTab('<?= $tab['id'] ?>')" id="tab-<?= $tab['id'] ?>"
                     class="tab-button inline-flex items-center gap-1 rounded-xl px-3 py-2 text-[11px] transition-all duration-200 shrink-0 whitespace-nowrap
                     <?= $i === 0
-                        ? 'font-bold bg-brand-500 text-white shadow-md shadow-brand-500/25 dark:bg-brand-500 dark:text-white'
+                        ? 'font-bold bg-emerald-500 text-white shadow-md shadow-emerald-500/25 dark:bg-emerald-500 dark:text-white'
                         : 'font-semibold text-gray-500 hover:text-gray-700 hover:bg-gray-100 dark:text-gray-400 dark:hover:text-gray-200 dark:hover:bg-gray-800' ?>">
                     <span class="material-symbols-outlined" style="font-size:16px"><?= $tab['icon'] ?></span>
                     <span><?= $tab['label'] ?></span>
@@ -132,7 +132,7 @@ $tabMeta = [
             </button>
 
             <button type="button" id="btnNext" onclick="navigateTab('next')"
-                class="flex-1 inline-flex items-center justify-center gap-1 h-10 rounded-xl bg-brand-500 hover:bg-brand-600 active:scale-[0.97] text-xs font-bold text-white shadow-sm shadow-brand-500/20 transition-all duration-150">
+                class="flex-1 inline-flex items-center justify-center gap-1 h-10 rounded-xl bg-emerald-500 hover:bg-emerald-600 active:scale-[0.97] text-xs font-bold text-white shadow-sm shadow-emerald-500/20 transition-all duration-150">
                 <span>Selanjutnya</span>
                 <span class="material-symbols-outlined text-base">arrow_forward</span>
             </button>
@@ -279,13 +279,13 @@ $tabMeta = [
 
         // Apply mobile-specific active styling (filled pill)
         const allBtns = document.querySelectorAll('#mobileTabsNav .tab-button');
-        const activeClasses = ['bg-brand-500', 'text-white', 'shadow-md', 'shadow-brand-500/25', 'font-bold', 'dark:bg-brand-500', 'dark:text-white'];
+        const activeClasses = ['bg-emerald-500', 'text-white', 'shadow-md', 'shadow-emerald-500/25', 'font-bold', 'dark:bg-emerald-500', 'dark:text-white'];
         const inactiveClasses = ['text-gray-500', 'hover:text-gray-700', 'hover:bg-gray-100', 'dark:text-gray-400', 'dark:hover:text-gray-200', 'dark:hover:bg-gray-800', 'font-semibold'];
 
         allBtns.forEach(btn => {
             btn.classList.remove(...activeClasses,
-                'bg-white', 'text-brand-600', 'shadow-theme-xs', 'border', 'border-brand-200',
-                'dark:bg-brand-500/15', 'dark:text-brand-400', 'dark:border-brand-500/30');
+                'bg-white', 'text-emerald-600', 'shadow-theme-xs', 'border', 'border-emerald-200',
+                'dark:bg-emerald-500/15', 'dark:text-emerald-400', 'dark:border-emerald-500/30');
             btn.classList.add(...inactiveClasses);
         });
 

@@ -112,7 +112,7 @@
                 <!-- Box Alasan Mundur -->
                 <div id="m-box-alasan" class="<?= $statusCur === 'mengundurkan_diri' ? '' : 'hidden' ?> pt-2">
                     <label class="block text-[11px] font-bold text-gray-700 mb-1">Alasan Mengundurkan Diri <span class="text-red-500">*</span></label>
-                    <textarea name="alasan_mundur" rows="2" placeholder="Tuliskan alasan pengunduran diri..." class="w-full rounded-xl border border-gray-200 p-2.5 text-xs focus:outline-none focus:border-brand-500"><?= esc($daftarUlang['alasan_mundur'] ?? '') ?></textarea>
+                    <textarea name="alasan_mundur" rows="2" placeholder="Tuliskan alasan pengunduran diri..." class="w-full rounded-xl border border-gray-200 p-2.5 text-xs focus:outline-none focus:border-emerald-500"><?= esc($daftarUlang['alasan_mundur'] ?? '') ?></textarea>
                 </div>
             </div>
 
@@ -134,7 +134,7 @@
                                 <?php if (($field['type'] ?? '') === 'select'): 
                                     $opts = array_map('trim', explode(',', $field['options'] ?? ''));
                                 ?>
-                                    <select name="<?= esc($fid) ?>" <?= $isReq ? 'required' : '' ?> class="w-full rounded-xl border border-gray-200 bg-white p-2.5 text-xs focus:outline-none focus:border-brand-500">
+                                    <select name="<?= esc($fid) ?>" <?= $isReq ? 'required' : '' ?> class="w-full rounded-xl border border-gray-200 bg-white p-2.5 text-xs focus:outline-none focus:border-emerald-500">
                                         <option value="">-- Pilih Ukuran --</option>
                                         <?php foreach ($opts as $opt): if ($opt === '') continue; ?>
                                             <option value="<?= esc($opt) ?>" <?= $curVal === $opt ? 'selected' : '' ?>><?= esc($opt) ?></option>
@@ -142,14 +142,14 @@
                                     </select>
                                 <?php else: ?>
                                     <input type="text" name="<?= esc($fid) ?>" value="<?= esc($curVal) ?>" <?= $isReq ? 'required' : '' ?> placeholder="Masukkan <?= esc($field['label']) ?>..."
-                                           class="w-full rounded-xl border border-gray-200 p-2.5 text-xs focus:outline-none focus:border-brand-500">
+                                           class="w-full rounded-xl border border-gray-200 p-2.5 text-xs focus:outline-none focus:border-emerald-500">
                                 <?php endif; ?>
                             </div>
                         <?php endforeach; ?>
 
                         <div>
                             <label class="block text-[11px] font-bold text-gray-700 mb-1">Catatan Tambahan (Opsional)</label>
-                            <input type="text" name="catatan" value="<?= esc($daftarUlang['catatan'] ?? '') ?>" placeholder="Contoh: Lengan panjang ekstra 3 cm" class="w-full rounded-xl border border-gray-200 p-2.5 text-xs focus:outline-none focus:border-brand-500">
+                            <input type="text" name="catatan" value="<?= esc($daftarUlang['catatan'] ?? '') ?>" placeholder="Contoh: Lengan panjang ekstra 3 cm" class="w-full rounded-xl border border-gray-200 p-2.5 text-xs focus:outline-none focus:border-emerald-500">
                         </div>
                     </div>
                 </div>
@@ -159,7 +159,7 @@
 
         <!-- Submit Button -->
         <?php if (empty($isClosed)): ?>
-            <button type="submit" class="w-full rounded-xl bg-brand-600 hover:bg-brand-700 py-3 text-xs font-bold text-white shadow-sm transition-all active:scale-[0.98]">
+            <button type="submit" class="w-full rounded-xl bg-emerald-600 hover:bg-emerald-700 py-3 text-xs font-bold text-white shadow-sm transition-all active:scale-[0.98]">
                 Simpan Konfirmasi Daftar Ulang
             </button>
         <?php else: ?>

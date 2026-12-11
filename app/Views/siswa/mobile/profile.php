@@ -4,20 +4,27 @@
 <?= $this->section('page_title') ?>Profil Calon Siswa<?= $this->endSection() ?>
 
 <?= $this->section('content') ?>
+<?php
+$nisn = $siswa['nisn'] ?? session()->get('nisn');
+$hasFoto = !empty($fotoPath);
+$avatarUrl = null;
+if ($hasFoto) {
+    $avatarUrl = file_exists(FCPATH . $fotoPath)
+        ? base_url($fotoPath)
+        : base_url('files/berkas/' . rawurlencode((string) $nisn) . '/' . rawurlencode(basename((string) $fotoPath)));
+}
+$inisial = mb_strtoupper(mb_substr(trim($siswa['nama_lengkap'] ?? 'S'), 0, 1)) ?: 'S';
+$pct = min(100, max(0, (int) ($completionPercentage ?? 0)));
+$circumference = 2 * M_PI * 24;
+$dashOffset = $circumference * (1 - ($pct / 100));
+$statusVerif = $siswa['status_verifikasi'] ?? 'Menunggu';
+?>
 
-<div class="space-y-5 pb-6">
-    
-    <!-- Profile Card (TailAdmin Mobile) -->
-    <div class="rounded-[1.25rem] border border-gray-100 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-white/[0.03] text-center space-y-4">
-        <?php
-        $nisn = $siswa['nisn'] ?? session()->get('nisn');
-        $hasFoto = !empty($fotoPath) && file_exists(FCPATH . $fotoPath);
-        $avatarUrl = $hasFoto ? base_url($fotoPath) : null;
-        $inisial = mb_substr(trim($siswa['nama_lengkap'] ?? 'S'), 0, 1);
-        ?>
-
-        <div class="relative inline-block mx-auto">
-            <div class="h-24 w-24 rounded-full overflow-hidden bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-brand-400 flex items-center justify-center font-bold text-3xl border-2 border-brand-100 dark:border-brand-500/30 shadow-sm">
+<div class="space-y-4 pb-6">
+    <!-- Profile Header (Finora Style) -->
+    <div class="flex items-center gap-4 rounded-2xl bg-white p-4 border border-slate-100 shadow-xs">
+        <div class="relative shrink-0">
+            <div class="h-16 w-16 rounded-full overflow-hidden bg-emerald-50 text-emerald-700 flex items-center justify-center font-extrabold text-2xl border-2 border-emerald-200">
                 <?php if ($avatarUrl): ?>
                     <img src="<?= $avatarUrl ?>" alt="Foto" class="h-full w-full object-cover">
                 <?php else: ?>
@@ -25,54 +32,46 @@
                 <?php endif; ?>
             </div>
             <button onclick="document.getElementById('foto-input').click()"
-                class="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-xl bg-brand-500 text-white shadow-theme-xs"
+                style="background-color:#059669;"
+                class="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full text-white shadow-sm border-2 border-white"
                 title="<?= !empty($isFromBerkas) ? 'Unggah Foto Profil Khusus' : 'Ganti Foto' ?>">
                 <span class="material-symbols-outlined text-sm">photo_camera</span>
             </button>
         </div>
 
-        <?php if (!empty($isFromBerkas)): ?>
-            <div>
-                <span class="inline-flex items-center gap-1 text-[10px] font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/50 px-2.5 py-0.5 rounded-full" title="Foto ini diambil otomatis dari Pas Foto yang diunggah di menu Berkas">
-                    <span class="material-symbols-outlined text-xs text-emerald-600">verified</span>
-                    <span>Foto dari Berkas</span>
-                </span>
-            </div>
-        <?php endif; ?>
-
-        <div>
-            <h3 class="text-base font-bold text-gray-900 dark:text-white"><?= esc($siswa['nama_lengkap']) ?></h3>
-            <p class="text-[11px] font-mono text-gray-400 mt-1">NISN: <?= esc($siswa['nisn'] ?? '-') ?></p>
+        <div class="min-w-0 flex-1">
+            <h3 class="text-base font-extrabold text-slate-900 truncate"><?= esc($siswa['nama_lengkap']) ?></h3>
+            <p class="text-[11px] font-mono text-slate-500 mt-0.5">NISN: <?= esc($nisn ?? '-') ?></p>
+            <p class="text-[11px] font-mono text-emerald-700 font-bold"><?= esc($siswa['no_pendaftaran'] ?? '-') ?></p>
         </div>
+    </div>
 
-        <div class="grid grid-cols-2 gap-3 pt-2 text-left">
-            <div class="rounded-xl border border-gray-100 bg-gray-50/70 p-3 dark:border-gray-800 dark:bg-gray-850/40">
-                <span class="text-[9px] font-bold uppercase tracking-wider text-gray-400 block mb-0.5">No. Pendaftaran</span>
-                <span class="text-xs font-bold font-mono text-brand-600 dark:text-brand-400"><?= esc($siswa['no_pendaftaran'] ?? '-') ?></span>
-            </div>
-
-            <div class="rounded-xl border border-gray-100 bg-gray-50/70 p-3 dark:border-gray-800 dark:bg-gray-850/40">
-                <span class="text-[9px] font-bold uppercase tracking-wider text-gray-400 block mb-0.5">Status Verifikasi</span>
-                <?php
-                $statusVerif = $siswa['status_verifikasi'] ?? 'Menunggu';
-                if ($statusVerif === 'Terverifikasi') {
-                    $color = 'text-emerald-600 dark:text-emerald-400';
-                } elseif ($statusVerif === 'Ditolak') {
-                    $color = 'text-red-600 dark:text-red-400';
-                } else {
-                    $color = 'text-amber-600 dark:text-amber-400';
-                }
-                ?>
-                <span class="text-xs font-bold <?= $color ?>"><?= esc($statusVerif) ?></span>
-            </div>
-        </div>
-
-        <?php if (empty($isFromBerkas) && $hasFoto): ?>
-            <button onclick="confirmDelete()" class="inline-flex items-center gap-1 text-[10px] font-semibold text-red-600 hover:text-red-700 pt-1">
-                <span class="material-symbols-outlined text-xs">delete</span>
-                <span>Hapus Foto Profil</span>
+    <?php if (empty($isFromBerkas) && $hasFoto): ?>
+        <div class="text-right -mt-2">
+            <button onclick="confirmDelete()" class="inline-flex items-center gap-1 text-[11px] font-semibold text-red-600">
+                <span class="material-symbols-outlined text-xs">delete</span> Hapus Foto Profil
             </button>
-        <?php endif; ?>
+        </div>
+    <?php endif; ?>
+
+    <!-- Emerald Health/Progress Card (Finora "Your Financial Health" Style) -->
+    <div class="sm-hero rounded-2xl p-4 text-white shadow-md flex items-center justify-between gap-3">
+        <div class="min-w-0">
+            <p class="text-[11px] text-emerald-100 font-medium">Kelengkapan Data Pendaftaran</p>
+            <h4 class="text-lg font-extrabold mt-0.5"><?= esc($statusVerif) ?></h4>
+            <p class="text-[11px] text-emerald-100 mt-1">
+                <?= $pct >= 100 ? 'Data lengkap dan siap diverifikasi!' : 'Lengkapi biodata &amp; berkas Anda.' ?>
+            </p>
+        </div>
+        <div class="relative h-16 w-16 shrink-0 flex items-center justify-center">
+            <svg class="h-16 w-16 -rotate-90" viewBox="0 0 60 60">
+                <circle cx="30" cy="30" r="24" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="5" />
+                <circle cx="30" cy="30" r="24" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"
+                    stroke-dasharray="<?= number_format($circumference, 2, '.', '') ?>"
+                    stroke-dashoffset="<?= number_format($dashOffset, 2, '.', '') ?>" />
+            </svg>
+            <span class="absolute text-xs font-extrabold text-white"><?= $pct ?>%</span>
+        </div>
     </div>
 
     <!-- Hidden photo upload forms -->
@@ -84,45 +83,54 @@
         <?= csrf_field() ?>
     </form>
 
-    <!-- Settings Navigation -->
-    <div class="rounded-[1.25rem] border border-gray-100 bg-white p-3 shadow-sm dark:border-gray-800 dark:bg-white/[0.03] space-y-1">
-        <div class="px-3 py-2 flex items-center justify-between">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-gray-800 dark:text-white">
-                Pengaturan Akun
-            </h4>
-        </div>
-
-        <a href="<?= base_url('siswa/ubah-password') ?>"
-           class="flex items-center justify-between p-3 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-800/40 transition-colors">
+    <!-- Menu List -->
+    <div class="space-y-2">
+        <a href="<?= base_url('siswa/biodata') ?>" class="flex items-center justify-between rounded-2xl bg-white px-4 py-3.5 border border-slate-100 shadow-xs">
             <div class="flex items-center gap-3">
-                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600 border border-brand-100">
-                    <span class="material-symbols-outlined text-[20px]">lock_reset</span>
-                </div>
-                <div>
-                    <h5 class="text-xs font-bold text-gray-900 dark:text-white">Ubah Password</h5>
-                    <p class="text-[10px] text-gray-500">Ganti kata sandi akun pendaftaran</p>
-                </div>
+                <span class="material-symbols-outlined text-emerald-600 text-[20px]">edit_note</span>
+                <span class="text-xs font-bold text-slate-800">Biodata Diri &amp; Orang Tua</span>
             </div>
-            <span class="material-symbols-outlined text-base text-gray-400">chevron_right</span>
+            <span class="material-symbols-outlined text-slate-400 text-lg">chevron_right</span>
         </a>
 
-        <div class="mx-3 border-t border-gray-50 dark:border-gray-800"></div>
-
-        <a href="<?= base_url('siswa/biodata') ?>"
-           class="flex items-center justify-between p-3 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-800/40 transition-colors">
+        <a href="<?= base_url('siswa/daftar-ulang') ?>" class="flex items-center justify-between rounded-2xl bg-white px-4 py-3.5 border border-slate-100 shadow-xs">
             <div class="flex items-center gap-3">
-                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600 border border-emerald-100">
-                    <span class="material-symbols-outlined text-[20px]">edit_note</span>
-                </div>
-                <div>
-                    <h5 class="text-xs font-bold text-gray-900 dark:text-white">Formulir Biodata</h5>
-                    <p class="text-[10px] text-gray-500">Lengkapi data pribadi dan orang tua</p>
-                </div>
+                <span class="material-symbols-outlined text-emerald-600 text-[20px]">assignment_turned_in</span>
+                <span class="text-xs font-bold text-slate-800">Daftar Ulang &amp; Pembiayaan</span>
             </div>
-            <span class="material-symbols-outlined text-base text-gray-400">chevron_right</span>
+            <span class="material-symbols-outlined text-slate-400 text-lg">chevron_right</span>
+        </a>
+
+        <a href="<?= base_url('siswa/pengumuman') ?>" class="flex items-center justify-between rounded-2xl bg-white px-4 py-3.5 border border-slate-100 shadow-xs">
+            <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-emerald-600 text-[20px]">campaign</span>
+                <span class="text-xs font-bold text-slate-800">Pengumuman &amp; Jadwal</span>
+            </div>
+            <span class="material-symbols-outlined text-slate-400 text-lg">chevron_right</span>
+        </a>
+
+        <a href="<?= base_url('siswa/twibbon') ?>" class="flex items-center justify-between rounded-2xl bg-white px-4 py-3.5 border border-slate-100 shadow-xs">
+            <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-emerald-600 text-[20px]">photo_frame</span>
+                <span class="text-xs font-bold text-slate-800">Twibbon PPDB</span>
+            </div>
+            <span class="material-symbols-outlined text-slate-400 text-lg">chevron_right</span>
+        </a>
+
+        <a href="<?= base_url('siswa/ubah-password') ?>" class="flex items-center justify-between rounded-2xl bg-white px-4 py-3.5 border border-slate-100 shadow-xs">
+            <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-emerald-600 text-[20px]">lock_reset</span>
+                <span class="text-xs font-bold text-slate-800">Ubah Password</span>
+            </div>
+            <span class="material-symbols-outlined text-slate-400 text-lg">chevron_right</span>
+        </a>
+
+        <a href="<?= base_url('logout') ?>" onclick="return confirm('Apakah Anda yakin ingin keluar?')"
+           class="flex items-center justify-center gap-2 rounded-2xl bg-red-50 px-4 py-3.5 border border-red-200 text-xs font-bold text-red-600">
+            <span class="material-symbols-outlined text-[18px]">logout</span>
+            <span>Keluar (Logout)</span>
         </a>
     </div>
-
 </div>
 
 <script>
@@ -137,5 +145,4 @@ function confirmDelete() {
     }
 }
 </script>
-
 <?= $this->endSection() ?>

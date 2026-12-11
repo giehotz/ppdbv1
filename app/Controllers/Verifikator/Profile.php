@@ -19,6 +19,10 @@ class Profile extends BaseController
 
     public function index()
     {
+        if (session()->get('verifikator_view_mode') !== 'desktop' && $this->request->getUserAgent()->isMobile()) {
+            return redirect()->to('/verifikator/mobile/profil');
+        }
+
         $id_user = session()->get('id_user');
         if (!$id_user) {
             return redirect()->to('/login')->with('msg', 'Silakan login terlebih dahulu.');

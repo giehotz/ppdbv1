@@ -51,18 +51,25 @@
 
         /* Header Glass */
         .header-glass {
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(245, 251, 248, 0.92);
             backdrop-filter: blur(20px) saturate(180%);
             -webkit-backdrop-filter: blur(20px) saturate(180%);
-            border-bottom: 1px solid rgba(0,0,0,0.05);
+            border-bottom: 1px solid rgba(5, 150, 105, 0.08);
         }
+
+        /* Finora Emerald Tokens */
+        .sm-bg { background-color: #F5FBF8; }
+        .sm-hero { background: linear-gradient(135deg, #064E3B 0%, #059669 100%); }
+        .sm-primary-bg { background-color: #059669; color: #FFFFFF; }
+        .sm-primary-text { color: #059669; }
 
         /* Bottom Tab Bar */
         .tab-bar {
             background: rgba(255, 255, 255, 0.96);
             backdrop-filter: blur(20px) saturate(180%);
             -webkit-backdrop-filter: blur(20px) saturate(180%);
-            border-top: 1px solid rgba(0, 0, 0, 0.08);
+            border-top: 1px solid rgba(15, 23, 42, 0.06);
+            box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.04);
         }
         .tab-item {
             position: relative;
@@ -73,7 +80,7 @@
             transition: all 0.2s ease;
         }
         .tab-item.active {
-            color: #465fff;
+            color: #059669 !important;
         }
         .tab-item.active .tab-icon-wrap {
             transform: scale(1.1);
@@ -87,7 +94,7 @@
             width: 24px;
             height: 3px;
             border-radius: 9999px;
-            background: #465fff;
+            background: #059669;
             transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
         .tab-item.active::before {
@@ -101,12 +108,12 @@
     <?= $this->renderSection('head') ?>
     <?= $this->renderSection('styles') ?>
 </head>
-<body class="bg-gray-100/70 text-gray-800 antialiased overflow-hidden">
+<body class="sm-bg text-slate-900 antialiased overflow-hidden">
 
-    <div class="flex flex-col h-screen">
+    <div class="flex flex-col h-screen max-w-md mx-auto sm-bg relative">
 
-        <!-- ===== HEADER (TailAdmin Mobile - No Hamburger) ===== -->
-        <header class="header-glass text-gray-900 safe-top sticky top-0 z-20 shadow-sm">
+        <!-- ===== HEADER (Finora Mobile) ===== -->
+        <header class="header-glass text-slate-900 safe-top sticky top-0 z-20">
             <div class="flex items-center justify-between px-4 h-14">
                 <?php 
                 $isRootDashboard = (uri_string() === 'siswa/dashboard' || uri_string() === 'siswa' || uri_string() === '');
@@ -119,29 +126,29 @@
                         if (!empty($schoolLogo)): ?>
                             <img src="<?= base_url('uploads/logo/' . esc($schoolLogo, 'url')) ?>" alt="Logo" class="h-8 w-8 object-contain">
                         <?php else: ?>
-                            <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-500 text-white font-bold text-sm shadow-sm">
+                            <div class="flex h-8 w-8 items-center justify-center rounded-xl sm-primary-bg font-bold text-sm shadow-sm">
                                 <span class="material-symbols-outlined text-lg">school</span>
                             </div>
                         <?php endif; ?>
                         <div>
-                            <h1 class="text-xs font-extrabold tracking-tight text-gray-900"><?= esc($app_alias ?? 'PPDB') ?></h1>
-                            <span class="text-[9px] text-gray-500 block -mt-0.5">Portal Calon Siswa</span>
+                            <h1 class="text-xs font-extrabold tracking-tight text-slate-900"><?= esc($app_alias ?? 'PPDB') ?></h1>
+                            <span class="text-[9px] text-emerald-700 font-medium block -mt-0.5">Portal Calon Siswa</span>
                         </div>
                     </div>
                 <?php else: ?>
                     <button onclick="window.location.href='<?= base_url('siswa/dashboard') ?>'" 
-                            class="flex h-9 w-9 items-center justify-center rounded-xl bg-gray-100 text-gray-600 hover:bg-gray-200 active:scale-95 transition-all border border-gray-200/50" 
+                            class="flex h-9 w-9 items-center justify-center rounded-full bg-white text-slate-700 hover:bg-emerald-50 active:scale-95 transition-all border border-slate-200/70 shadow-xs" 
                             aria-label="Kembali ke Beranda" title="Kembali ke Dashboard">
                         <span class="material-symbols-outlined text-xl">arrow_back</span>
                     </button>
                     
-                    <h1 class="text-sm font-bold truncate max-w-[200px] text-center tracking-tight text-gray-900">
+                    <h1 class="text-sm font-bold truncate max-w-[200px] text-center tracking-tight text-slate-900">
                         <?= $this->renderSection('page_title') ?>
                     </h1>
                 <?php endif; ?>
 
                 <button onclick="if(confirm('Apakah Anda yakin ingin keluar?')) window.location.href='<?= base_url('logout') ?>'" 
-                        class="flex h-9 w-9 items-center justify-center rounded-xl bg-gray-100 text-gray-500 hover:text-red-600 hover:bg-red-50 active:scale-95 transition-all border border-gray-200/50" 
+                        class="flex h-9 w-9 items-center justify-center rounded-full bg-white text-slate-500 hover:text-red-600 hover:bg-red-50 active:scale-95 transition-all border border-slate-200/70 shadow-xs" 
                         aria-label="Keluar" title="Keluar">
                     <span class="material-symbols-outlined text-xl">logout</span>
                 </button>
@@ -167,14 +174,14 @@
         <?php endif; ?>
 
         <!-- ===== CONTENT ===== -->
-        <main class="flex-1 overflow-y-auto hide-scrollbar p-4 bg-gray-100/60">
+        <main class="flex-1 overflow-y-auto hide-scrollbar p-4 sm-bg">
             <div class="pb-safe">
                 <?= $this->renderSection('content') ?>
             </div>
         </main>
 
-        <!-- ===== BOTTOM TAB BAR (TailAdmin Mobile) ===== -->
-        <nav class="tab-bar fixed bottom-0 left-0 right-0 z-20 safe-bottom shadow-theme-sm">
+        <!-- ===== BOTTOM TAB BAR (Finora Mobile) ===== -->
+        <nav class="tab-bar fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-20 safe-bottom">
             <div class="flex items-center h-[4.25rem] px-2">
                 <?php
                 $currentUri = uri_string();

@@ -10,6 +10,19 @@ class Dashboard extends BaseController
 {
     public function index()
     {
+        $viewPref = $this->request->getGet('view');
+        if ($viewPref === 'desktop') {
+            session()->set('verifikator_view_mode', 'desktop');
+        } elseif ($viewPref === 'mobile') {
+            session()->remove('verifikator_view_mode');
+            return redirect()->to('/verifikator/mobile');
+        } elseif (
+            session()->get('verifikator_view_mode') !== 'desktop'
+            && $this->request->getUserAgent()->isMobile()
+        ) {
+            return redirect()->to('/verifikator/mobile');
+        }
+
         $siswaModel = new SiswaModel();
         $activeYear = $siswaModel->getActiveThPelajaran();
 

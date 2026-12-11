@@ -9,7 +9,7 @@
     <!-- Header Banner -->
     <div class="rounded-2xl border border-gray-200 bg-white p-4 shadow-theme-xs dark:border-gray-800 dark:bg-white/[0.03] flex items-center justify-between">
         <div class="flex items-center gap-3">
-            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-brand-400 shrink-0">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400 shrink-0">
                 <span class="material-symbols-outlined text-xl">inbox</span>
             </div>
             <div>
@@ -28,9 +28,9 @@
                 $inisial = mb_substr(trim($p['nama_pengirim'] ?? 'P'), 0, 1);
                 ?>
                 <a href="<?= base_url('siswa/pesan/detail/' . $p['id_pesan']) ?>"
-                   class="block rounded-2xl border border-gray-200 bg-white p-3.5 shadow-theme-xs transition-all active:scale-[0.98] dark:border-gray-800 dark:bg-white/[0.03] <?= $isUnread ? 'border-brand-300 dark:border-brand-500/40 bg-brand-50/20' : '' ?>">
+                   class="block rounded-2xl border border-gray-200 bg-white p-3.5 shadow-theme-xs transition-all active:scale-[0.98] dark:border-gray-800 dark:bg-white/[0.03] <?= $isUnread ? 'border-emerald-300 dark:border-emerald-500/40 bg-emerald-50/20' : '' ?>">
                     <div class="flex items-start gap-3">
-                        <div class="flex h-9 w-9 items-center justify-center rounded-xl font-bold text-xs shrink-0 <?= $isUnread ? 'bg-brand-500 text-white' : 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300' ?>">
+                        <div class="flex h-9 w-9 items-center justify-center rounded-xl font-bold text-xs shrink-0 <?= $isUnread ? 'bg-emerald-500 text-white' : 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300' ?>">
                             <?= esc($inisial) ?>
                         </div>
 
@@ -43,11 +43,11 @@
                                     </span>
                                 </div>
                                 <?php if ($isUnread): ?>
-                                    <span class="h-2 w-2 rounded-full bg-brand-500 shrink-0"></span>
+                                    <span class="h-2 w-2 rounded-full bg-emerald-500 shrink-0"></span>
                                 <?php endif; ?>
                             </div>
 
-                            <p class="text-xs <?= $isUnread ? 'font-bold text-brand-600 dark:text-brand-400' : 'font-semibold text-gray-800 dark:text-gray-200' ?> truncate">
+                            <p class="text-xs <?= $isUnread ? 'font-bold text-emerald-600 dark:text-emerald-400' : 'font-semibold text-gray-800 dark:text-gray-200' ?> truncate">
                                 <?= esc($p['subjek']) ?>
                             </p>
                             <p class="text-[10px] text-gray-400 truncate mt-0.5">

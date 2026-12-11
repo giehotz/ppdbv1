@@ -16,6 +16,10 @@ class Siswa extends BaseController
 
     public function index()
     {
+        if (session()->get('verifikator_view_mode') !== 'desktop' && $this->request->getUserAgent()->isMobile()) {
+            return redirect()->to('/verifikator/mobile/siswa');
+        }
+
         $search = $this->request->getGet('search');
         $activeTh = $this->siswaModel->getActiveThPelajaran();
         $selectedTh = $this->request->getGet('th_pelajaran') ?? $activeTh;
@@ -122,6 +126,16 @@ class Siswa extends BaseController
 
     public function create()
     {
+        $viewPref = $this->request->getGet('view');
+        if ($viewPref === 'desktop') {
+            session()->set('verifikator_view_mode', 'desktop');
+        } elseif (
+            session()->get('verifikator_view_mode') !== 'desktop'
+            && $this->request->getUserAgent()->isMobile()
+        ) {
+            return redirect()->to('/verifikator/mobile/siswa/create');
+        }
+
         $createdIds = session()->get('verifikator_created_students') ?? [];
         $siswaList = [];
         if (!empty($createdIds)) {

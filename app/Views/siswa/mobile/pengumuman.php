@@ -42,7 +42,7 @@
                     'label' => ucfirst($announcement['tipe']),
                     'icon' => 'campaign',
                     'pill' => 'bg-gray-100 text-gray-700 border-gray-200',
-                    'border' => 'border-l-brand-500',
+                    'border' => 'border-l-emerald-500',
                 ];
                 ?>
                 <div class="rounded-2xl border border-gray-200 bg-white p-4 shadow-theme-xs dark:border-gray-800 dark:bg-white/[0.03] border-l-4 <?= $typeConfig['border'] ?> space-y-2.5">
@@ -67,7 +67,7 @@
                     <?php if (!empty($announcement['lampiran'])): ?>
                         <div class="pt-2">
                             <a href="<?= base_url('uploads/pengumuman/' . $announcement['lampiran']) ?>" target="_blank" rel="noopener"
-                               class="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-600 dark:bg-brand-500/15 dark:text-brand-400 py-2 text-xs font-bold transition-colors">
+                               class="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400 py-2 text-xs font-bold transition-colors">
                                 <span class="material-symbols-outlined text-sm">download</span>
                                 <span>Unduh Lampiran</span>
                             </a>

@@ -3,7 +3,7 @@
  * Modal Riwayat Pembaruan (Changelog)
  * Digunakan pada template admin dan verifikator via layouts/components/footer.php
  */
-$app_version = $app_version ?? 'v1.1.0';
+$app_version = $app_version ?? 'v1.2.0';
 ?>
 <!-- Changelog Modal -->
 <div id="changelogModal" class="fixed inset-0 z-99999 hidden" aria-labelledby="changelogModalTitle" role="dialog" aria-modal="true">
@@ -40,8 +40,38 @@ $app_version = $app_version ?? 'v1.1.0';
                             <i class="fas fa-star text-brand-500 text-[10px]"></i>
                         </span>
                         <div class="flex flex-col sm:flex-row sm:items-center mb-1.5 gap-1 sm:gap-2">
-                            <h4 class="text-xs font-bold text-gray-900 dark:text-white">Versi <?= esc(ltrim($app_version, 'v')) ?></h4>
+                            <h4 class="text-xs font-bold text-gray-900 dark:text-white">Versi 1.2.0</h4>
                             <span class="inline-flex rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400">Terbaru</span>
+                            <span class="text-[11px] text-gray-400 dark:text-gray-500 sm:ml-auto"><i class="far fa-calendar-alt mr-1"></i> Desember 2026</span>
+                        </div>
+                        <p class="mb-2 text-xs text-gray-500 dark:text-gray-400 font-medium">Modul Mobile Verifikator &amp; Desain Ulang Antarmuka Siswa Mobile:</p>
+                        <ul class="space-y-1.5 text-xs text-gray-600 dark:text-gray-300">
+                            <li class="flex items-start gap-1.5">
+                                <span class="rounded bg-emerald-50 px-1.5 py-0.2 text-[10px] font-bold text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400 shrink-0 mt-0.5">Baru</span>
+                                <span>Modul <strong>Verifikator Mobile</strong> (<code>/verifikator/mobile/*</code>) lengkap dengan Beranda, Antrean Berkas, Data Siswa, Registrasi Offline, &amp; Profil.</span>
+                            </li>
+                            <li class="flex items-start gap-1.5">
+                                <span class="rounded bg-indigo-50 px-1.5 py-0.2 text-[10px] font-bold text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400 shrink-0 mt-0.5">Auto</span>
+                                <span>Deteksi otomatis perangkat &amp; resolusi layar (Desktop &harr; Mobile) untuk halaman Verifikator dengan opsi switch manual.</span>
+                            </li>
+                            <li class="flex items-start gap-1.5">
+                                <span class="rounded bg-brand-50 px-1.5 py-0.2 text-[10px] font-bold text-brand-600 dark:bg-brand-500/15 dark:text-brand-400 shrink-0 mt-0.5">UI</span>
+                                <span>Desain ulang antarmuka <strong>Siswa Mobile</strong> bergaya modern <em>Emerald</em> beserta menu Kelulusan &amp; foto profil.</span>
+                            </li>
+                            <li class="flex items-start gap-1.5">
+                                <span class="rounded bg-amber-50 px-1.5 py-0.2 text-[10px] font-bold text-amber-600 dark:bg-amber-500/15 dark:text-amber-400 shrink-0 mt-0.5">Fix</span>
+                                <span>Perbaikan tampilan confetti kelulusan mobile, ikon FAB navbar, &amp; outline Quick Actions.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="relative pl-6">
+                        <span class="absolute -left-3 top-0 flex h-6 w-6 items-center justify-center rounded-full bg-gray-100 ring-4 ring-white dark:bg-gray-800 dark:ring-gray-900">
+                            <i class="fas fa-check text-gray-500 text-[10px]"></i>
+                        </span>
+                        <div class="flex flex-col sm:flex-row sm:items-center mb-1.5 gap-1 sm:gap-2">
+                            <h4 class="text-xs font-bold text-gray-900 dark:text-white">Versi 1.1.0</h4>
                             <span class="text-[11px] text-gray-400 dark:text-gray-500 sm:ml-auto"><i class="far fa-calendar-alt mr-1"></i> September 2026</span>
                         </div>
                         <p class="mb-2 text-xs text-gray-500 dark:text-gray-400 font-medium">Pembaruan keamanan, arsitektur, UI mobile, & pengujian otomatis:</p>

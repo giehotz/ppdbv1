@@ -5,6 +5,10 @@
 
 <?= $this->section('content') ?>
 
+<?php if (isset($web['pengumuman_aktif']) && $web['pengumuman_aktif'] == 1 && ($siswa['status_lulus'] ?? '') === 'Lulus') : ?>
+    <?= $this->include('siswa/kelulusan/confetti_cannon') ?>
+<?php endif; ?>
+
 <div class="space-y-4">
     <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-theme-xs dark:border-gray-800 dark:bg-white/[0.03] text-center">
         
@@ -36,7 +40,7 @@
                         </div>
                         <div class="flex justify-between items-center py-1 border-b border-gray-100 dark:border-gray-800">
                             <span class="text-gray-400">No. Daftar:</span>
-                            <span class="font-mono font-bold text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-500/15 px-2 py-0.5 rounded">
+                            <span class="font-mono font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/15 px-2 py-0.5 rounded">
                                 <?= esc($siswa['no_pendaftaran']) ?>
                             </span>
                         </div>
@@ -107,8 +111,8 @@
                 </p>
 
                 <?php if (!empty($web['tgl_pengumuman']) && $web['tgl_pengumuman'] != '0000-00-00 00:00:00') : ?>
-                    <div class="rounded-xl border border-brand-200 bg-brand-50/60 p-3.5 dark:border-brand-900/40 dark:bg-brand-950/20 text-center">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-brand-700 dark:text-brand-300 block mb-1">Rencana Pengumuman</span>
+                    <div class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-3.5 dark:border-emerald-900/40 dark:bg-emerald-950/20 text-center">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 block mb-1">Rencana Pengumuman</span>
                         <p class="text-sm font-bold font-mono text-gray-900 dark:text-white"><?= date('d F Y', strtotime($web['tgl_pengumuman'])) ?></p>
                         <p class="text-[11px] text-gray-500 dark:text-gray-400">Pukul <?= date('H:i', strtotime($web['tgl_pengumuman'])) ?> WIB</p>
                     </div>
