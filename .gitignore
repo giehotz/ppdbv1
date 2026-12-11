@@ -141,7 +141,6 @@ tests/screenshots/
 tests/*.js
 tests_playwright/
 playwright-report/
-unit/
 #-------------------------
 # Public Uploads (User Files)
 #-------------------------
