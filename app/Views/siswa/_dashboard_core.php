@@ -477,14 +477,19 @@ if (!empty($web['telepon'])) {
 
     <!-- 9. BANTUAN & KONTAK PANITIA -->
     <section class="lg:col-span-4 lg:col-start-9 rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 shadow-theme-xs dark:border-gray-800 dark:bg-white/[0.03]" aria-label="Bantuan Panitia">
-        <p class="text-sm font-bold text-gray-900 dark:text-white">Bingung atau ada kendala?</p>
+        <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-emerald-600 dark:text-emerald-400 text-xl" aria-hidden="true">support_agent</span>
+            <p class="text-sm font-bold text-gray-900 dark:text-white">Bingung atau ada kendala?</p>
+        </div>
         <div class="mt-3 flex flex-wrap items-center gap-2.5">
-            <a href="<?= base_url('siswa/pesan') ?>" class="inline-flex items-center min-h-[44px] px-4 py-2.5 rounded-xl border border-gray-200 text-sm font-semibold text-gray-800 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800">
-                Kirim Pesan Panitia
+            <a href="<?= base_url('siswa/pesan') ?>" class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl border border-gray-200 text-sm font-semibold text-gray-800 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800">
+                <span class="material-symbols-outlined text-base text-gray-600 dark:text-gray-300" aria-hidden="true">mail</span>
+                <span>Kirim Pesan Panitia</span>
             </a>
             <?php if ($cleanWa !== ''): ?>
-                <a href="https://wa.me/<?= esc($cleanWa) ?>" target="_blank" rel="noopener" class="inline-flex items-center min-h-[44px] px-4 py-2.5 rounded-xl bg-emerald-50 text-sm font-semibold text-emerald-800 hover:bg-emerald-100 dark:bg-emerald-500/15 dark:text-emerald-300">
-                    WhatsApp Panitia
+                <a href="https://wa.me/<?= esc($cleanWa) ?>" target="_blank" rel="noopener" class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl bg-emerald-50 text-sm font-semibold text-emerald-800 hover:bg-emerald-100 dark:bg-emerald-500/15 dark:text-emerald-300">
+                    <i class="fab fa-whatsapp text-base text-emerald-600 dark:text-emerald-400" aria-hidden="true"></i>
+                    <span>WhatsApp Panitia</span>
                 </a>
             <?php endif; ?>
         </div>

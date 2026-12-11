@@ -158,85 +158,84 @@ Calon Siswa
     </div>
 
     <!-- Table Section -->
-    <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse">
-            <thead>
-                <tr class="border-b border-gray-100 text-[11px] font-semibold tracking-wider text-gray-400 dark:border-gray-800 dark:text-gray-500 bg-gray-50/40 dark:bg-gray-800/20">
-                    <th class="py-2.5 px-3 text-center w-9">
+    <div tabindex="0" role="region" aria-labelledby="siswa-table-caption" class="overflow-x-auto overflow-y-auto max-h-[70vh] focus-visible:outline-2 focus-visible:outline-brand-500">
+        <table class="w-full min-w-[920px] text-left border-separate border-spacing-0">
+            <caption id="siswa-table-caption" class="sr-only">Daftar Calon Peserta Didik PPDB</caption>
+            <thead class="sticky top-0 z-10 bg-gray-50/95 dark:bg-gray-900/95 backdrop-blur-sm">
+                <tr class="border-b border-gray-200 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:border-gray-800 dark:text-gray-400">
+                    <th scope="col" class="py-3 px-3.5 text-center w-10 border-b border-gray-200 dark:border-gray-800">
                         <input type="checkbox" id="selectAllCheckbox" onchange="toggleSelectAll(this)"
+                               aria-label="Pilih semua siswa di halaman ini"
                                class="h-4 w-4 rounded border-gray-300 text-brand-600 focus:ring-brand-500 cursor-pointer"
                                title="Pilih Semua di Halaman Ini">
                     </th>
-                    <th class="py-2.5 px-3 font-semibold text-gray-500 dark:text-gray-400">Nama</th>
-                    <th class="py-2.5 px-2.5 font-semibold text-gray-500 dark:text-gray-400">No. Telepon</th>
-                    <th class="py-2.5 px-2.5 font-semibold text-gray-500 dark:text-gray-400">Asal Sekolah Sebelumnya</th>
-                    <th class="py-2.5 px-2.5 font-semibold text-gray-500 dark:text-gray-400">Tagihan</th>
-                    <th class="py-2.5 px-2 font-semibold text-gray-500 dark:text-gray-400 text-center w-10">Item</th>
-                    <th class="py-2.5 px-2.5 font-semibold text-gray-500 dark:text-gray-400">
+                    <th scope="col" class="py-3 px-3.5 font-semibold border-b border-gray-200 dark:border-gray-800">Nama Siswa</th>
+                    <th scope="col" class="py-3 px-3 font-semibold border-b border-gray-200 dark:border-gray-800">No. Telepon</th>
+                    <th scope="col" class="py-3 px-3 font-semibold border-b border-gray-200 dark:border-gray-800">Asal Sekolah</th>
+                    <th scope="col" class="py-3 px-3 font-semibold border-b border-gray-200 dark:border-gray-800 text-right">Tagihan</th>
+                    <th scope="col" class="py-3 px-2.5 font-semibold border-b border-gray-200 dark:border-gray-800 text-center w-14">Item</th>
+                    <th scope="col" aria-sort="<?= ($sort ?? 'ASC') == 'ASC' ? 'ascending' : 'descending' ?>" class="py-3 px-3 font-semibold border-b border-gray-200 dark:border-gray-800">
                         <a href="<?= base_url('admin/siswa') ?>?search=<?= esc($search ?? '') ?>&sort=<?= ($sort ?? 'ASC') == 'ASC' ? 'DESC' : 'ASC' ?>&th_pelajaran=<?= urlencode($selectedTh ?? '') ?>&tab=<?= urlencode($currentTab ?? 'all') ?>"
-                           class="inline-flex items-center gap-1 hover:text-brand-500 transition-colors whitespace-nowrap"
-                           title="Urutkan Tanggal">
-                            Tanggal Daftar
+                           class="inline-flex items-center gap-1.5 hover:text-brand-600 dark:hover:text-brand-400 transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-brand-500 rounded"
+                           title="Urutkan Tanggal Daftar">
+                            <span>Tanggal Daftar</span>
                             <?php if(($sort ?? 'ASC') == 'ASC'): ?>
-                                <i class="fas fa-sort-up text-brand-500 mt-1"></i>
+                                <i class="fas fa-sort-up text-brand-500 mt-1" aria-hidden="true"></i>
                             <?php else: ?>
-                                <i class="fas fa-sort-down text-brand-500 mb-1"></i>
+                                <i class="fas fa-sort-down text-brand-500 mb-1" aria-hidden="true"></i>
                             <?php endif; ?>
                         </a>
                     </th>
-                    <th class="py-2.5 px-2.5 font-semibold text-gray-500 dark:text-gray-400">Status</th>
-                    <th class="py-2.5 px-3 font-semibold text-gray-500 dark:text-gray-400 text-right pr-4">Aksi</th>
+                    <th scope="col" class="py-3 px-3 font-semibold border-b border-gray-200 dark:border-gray-800">Status</th>
+                    <th scope="col" class="py-3 px-4 font-semibold border-b border-gray-200 dark:border-gray-800 text-right">Aksi</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-gray-100 text-xs dark:divide-gray-800/60">
+            <tbody class="divide-y divide-gray-100 text-xs sm:text-[13px] dark:divide-gray-800/60">
                 <?php if (!empty($siswa)) : ?>
                     <?php foreach ($siswa as $s) : ?>
                         <?php
-                        // Format phone number cleanly like (+62)8 12 34 56 78
                         $rawHp = !empty($s['no_hp_siswa']) ? $s['no_hp_siswa'] : (!empty($s['no_hp_ortu']) ? $s['no_hp_ortu'] : '');
                         $cleanHp = preg_replace('/[^0-9]/', '', $rawHp);
                         if (!empty($cleanHp)) {
                             if (str_starts_with($cleanHp, '62')) {
-                                $displayHp = '(+62)' . substr($cleanHp, 2, 1) . ' ' . substr($cleanHp, 3, 2) . ' ' . substr($cleanHp, 5, 2) . ' ' . substr($cleanHp, 7);
-                            } elseif (str_starts_with($cleanHp, '0')) {
-                                $displayHp = '(+62)' . substr($cleanHp, 1, 1) . ' ' . substr($cleanHp, 2, 2) . ' ' . substr($cleanHp, 4, 2) . ' ' . substr($cleanHp, 6);
-                            } else {
-                                $displayHp = '(+62) ' . $cleanHp;
+                                $cleanHp = '0' . substr($cleanHp, 2);
                             }
+                            $displayHp = trim(implode('-', str_split($cleanHp, 4)), '-');
                         } else {
                             $displayHp = '-';
                         }
 
                         // Origin / School or City
-                        $originText = !empty($s['nama_sekolah']) ? $s['nama_sekolah'] : (!empty($s['kab']) ? $s['kab'] : 'Indonesia');
+                        $originText = !empty($s['nama_sekolah']) ? $s['nama_sekolah'] : (!empty($s['kab']) ? $s['kab'] : '-');
                         ?>
-                        <tr class="bg-white dark:bg-transparent hover:bg-gray-50/70 dark:hover:bg-white/[0.02] transition-colors" id="row-<?= $s['id_siswa'] ?>">
+                        <tr class="bg-white dark:bg-transparent hover:bg-gray-50/80 dark:hover:bg-white/[0.03] transition-colors" id="row-<?= $s['id_siswa'] ?>">
                             <!-- Checkbox -->
-                            <td class="py-3 px-3 text-center w-9">
+                            <td class="py-3.5 px-3.5 text-center w-10">
                                 <input type="checkbox" class="siswa-checkbox h-4 w-4 rounded border-gray-300 text-brand-600 focus:ring-brand-500 cursor-pointer"
                                        value="<?= $s['id_siswa'] ?>"
                                        data-name="<?= esc($s['nama_lengkap']) ?>"
+                                       aria-label="Pilih <?= esc($s['nama_lengkap']) ?>"
                                        onchange="updateBulkBar()">
                             </td>
 
                             <!-- User (Avatar + Name) -->
-                            <td class="py-3 px-3 whitespace-nowrap">
-                                <div class="flex items-center gap-2.5">
+                            <td class="py-3.5 px-3.5 whitespace-nowrap">
+                                <div class="flex items-center gap-3">
                                     <?php if (!empty($s['foto_url'])): ?>
-                                        <img src="<?= $s['foto_url'] ?>" alt="" class="h-8 w-8 rounded-full object-cover border border-gray-200 dark:border-gray-700 shrink-0" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
-                                        <div class="hidden h-8 w-8 rounded-full bg-blue-50 text-blue-600 dark:bg-blue-900/40 dark:text-blue-300 border border-gray-200 dark:border-gray-700 flex items-center justify-center text-xs shrink-0 font-bold">
+                                        <img src="<?= $s['foto_url'] ?>" alt="" class="h-9 w-9 rounded-full object-cover border border-gray-200 dark:border-gray-700 shrink-0" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                                        <div class="hidden h-9 w-9 rounded-full bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300 border border-brand-200/60 dark:border-brand-700/50 flex items-center justify-center text-xs shrink-0 font-bold">
                                             <?= mb_substr($s['nama_lengkap'], 0, 1) ?>
                                         </div>
                                     <?php else: ?>
-                                        <div class="h-8 w-8 rounded-full bg-blue-50 text-blue-600 dark:bg-blue-900/40 dark:text-blue-300 border border-gray-200 dark:border-gray-700 flex items-center justify-center text-xs shrink-0 font-bold">
+                                        <div class="h-9 w-9 rounded-full bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300 border border-brand-200/60 dark:border-brand-700/50 flex items-center justify-center text-xs shrink-0 font-bold">
                                             <?= mb_substr($s['nama_lengkap'], 0, 1) ?>
                                         </div>
                                     <?php endif; ?>
                                     <div class="min-w-0">
-                                        <a href="javascript:void(0)" onclick="openQuickDetail('<?= $s['id_siswa'] ?>')" class="font-semibold text-gray-900 dark:text-gray-100 hover:text-brand-500 transition-colors truncate block" title="Klik untuk Quick Detail">
+                                        <button type="button" onclick="openQuickDetail('<?= $s['id_siswa'] ?>')" class="font-semibold text-gray-900 dark:text-gray-100 hover:text-brand-600 dark:hover:text-brand-400 transition-colors truncate block text-left focus-visible:outline-2 focus-visible:outline-brand-500 rounded" title="Klik untuk Quick Detail">
                                             <?= esc($s['nama_lengkap']) ?>
-                                        </a>
-                                        <span class="text-[10px] text-gray-400 font-mono block">
+                                        </button>
+                                        <span class="text-[11px] text-gray-500 dark:text-gray-400 font-mono block">
                                             <?= esc($s['no_pendaftaran']) ?>
                                         </span>
                                     </div>
@@ -244,72 +243,71 @@ Calon Siswa
                             </td>
 
                             <!-- Phone Number -->
-                            <td class="py-3 px-2.5 whitespace-nowrap font-normal text-gray-500 dark:text-gray-400">
+                            <td class="py-3.5 px-3 whitespace-nowrap font-normal tabular-nums text-gray-600 dark:text-gray-300">
                                 <?= esc($displayHp) ?>
                             </td>
 
-                            <!-- Country / Origin Flag -->
-                            <td class="py-3 px-2.5 whitespace-nowrap">
-                                <div class="flex items-center gap-1.5 text-gray-800 dark:text-gray-200 font-medium">
-                                    <span class="text-sm shrink-0 leading-none">🇮🇩</span>
-                                    <span class="truncate max-w-[130px]" title="<?= esc($originText) ?>"><?= esc($originText) ?></span>
-                                </div>
+                            <!-- Origin School -->
+                            <td class="py-3.5 px-3 whitespace-nowrap">
+                                <span class="text-gray-800 dark:text-gray-200 font-medium truncate max-w-[160px] block" title="<?= esc($originText) ?>"><?= esc($originText) ?></span>
                             </td>
 
                             <!-- Amount / Tagihan -->
-                            <td class="py-3 px-2.5 whitespace-nowrap">
-                                <span class="font-semibold text-gray-800 dark:text-gray-200">
+                            <td class="py-3.5 px-3 whitespace-nowrap text-right tabular-nums">
+                                <span class="font-semibold text-gray-900 dark:text-gray-100">
                                     Rp <?= number_format($s['total_tagihan'] ?? 0, 0, ',', '.') ?>
                                 </span>
                             </td>
 
                             <!-- Count / Item -->
-                            <td class="py-3 px-2 whitespace-nowrap text-center w-10">
-                                <span class="font-semibold text-gray-700 dark:text-gray-300">
+                            <td class="py-3.5 px-2.5 whitespace-nowrap text-center tabular-nums w-14">
+                                <span class="inline-flex items-center justify-center min-w-[24px] h-6 px-1.5 rounded-md bg-gray-100 dark:bg-gray-800 font-semibold text-gray-700 dark:text-gray-300 text-xs">
                                     <?= (int)($s['jml_tagihan'] ?? 0) ?>
                                 </span>
                             </td>
 
                             <!-- Date -->
-                            <td class="py-3 px-2.5 whitespace-nowrap text-gray-500 dark:text-gray-400">
-                                <?= !empty($s['tgl_siswa']) ? date('F j, Y', strtotime($s['tgl_siswa'])) : '-' ?>
+                            <td class="py-3.5 px-3 whitespace-nowrap tabular-nums text-gray-600 dark:text-gray-400">
+                                <?= !empty($s['tgl_siswa']) ? date('d M Y', strtotime($s['tgl_siswa'])) : '-' ?>
                             </td>
 
                             <!-- Status Pill Badge -->
-                            <td class="py-3 px-2.5 whitespace-nowrap">
+                            <td class="py-3.5 px-3 whitespace-nowrap">
                                 <?php if ($s['status_verifikasi'] == 'Terverifikasi') : ?>
-                                    <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-600 border border-emerald-200/60 dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/20">
-                                        <i class="far fa-circle-check text-xs"></i> Active
+                                    <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 border border-emerald-200/70 dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/20">
+                                        <i class="far fa-circle-check text-xs" aria-hidden="true"></i> Terverifikasi
                                     </span>
                                 <?php elseif ($s['status_verifikasi'] == 'Ditolak') : ?>
-                                    <span class="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-600 border border-rose-200/60 dark:bg-rose-500/10 dark:text-rose-400 dark:border-rose-500/20">
-                                        <i class="far fa-circle-xmark text-xs"></i> Failed
+                                    <span class="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-700 border border-rose-200/70 dark:bg-rose-500/10 dark:text-rose-400 dark:border-rose-500/20">
+                                        <i class="far fa-circle-xmark text-xs" aria-hidden="true"></i> Ditolak
                                     </span>
                                 <?php else : ?>
-                                    <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-600 border border-amber-200/60 dark:bg-amber-500/10 dark:text-amber-400 dark:border-amber-500/20">
-                                        <i class="far fa-clock text-xs"></i> Pending
+                                    <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700 border border-amber-200/70 dark:bg-amber-500/10 dark:text-amber-400 dark:border-amber-500/20">
+                                        <i class="far fa-clock text-xs" aria-hidden="true"></i> Menunggu
                                     </span>
                                 <?php endif; ?>
                             </td>
 
-                            <!-- Action Buttons: [ Invoice ] [ ... ] -->
-                            <td class="py-3 px-3 whitespace-nowrap text-right">
+                            <!-- Action Buttons: [ Tagihan ] [ ... ] -->
+                            <td class="py-3.5 px-4 whitespace-nowrap text-right">
                                 <div class="inline-flex items-center gap-1.5 justify-end">
-                                    <!-- Invoice Button -->
+                                    <!-- Tagihan Button -->
                                     <a href="<?= base_url('admin/pembiayaan/siswa/' . $s['id_siswa']) ?>"
-                                       class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-gray-200 bg-white text-xs font-semibold text-gray-700 hover:bg-gray-50 hover:border-gray-300 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700 shadow-xs transition-colors whitespace-nowrap"
-                                       title="Lihat Tagihan / Invoice">
-                                        <i class="far fa-circle-play text-[11px] text-gray-400"></i>
-                                        <span>Invoice</span>
+                                       class="inline-flex items-center gap-1.5 min-h-[34px] px-2.5 py-1 rounded-lg border border-gray-200 bg-white text-xs font-semibold text-gray-700 hover:bg-gray-50 hover:border-gray-300 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700 shadow-xs transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-brand-500"
+                                       title="Lihat Tagihan / Pembiayaan">
+                                        <i class="fas fa-file-invoice text-[11px] text-gray-500 dark:text-gray-400" aria-hidden="true"></i>
+                                        <span>Tagihan</span>
                                     </a>
 
                                     <!-- More Actions Dropdown (Titik Tiga) -->
                                     <div class="relative inline-block text-left">
                                         <button type="button"
                                             onclick="toggleActionMenu(event, 'actionMenu-<?= $s['id_siswa'] ?>')"
-                                            class="inline-flex items-center justify-center h-7 w-7 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-800 dark:hover:text-gray-200 transition-colors focus:outline-none"
+                                            aria-label="Pilihan aksi lainnya untuk <?= esc($s['nama_lengkap']) ?>"
+                                            aria-haspopup="menu"
+                                            class="inline-flex items-center justify-center h-[34px] w-[34px] rounded-lg border border-transparent text-gray-500 hover:text-gray-800 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-200 transition-colors focus-visible:outline-2 focus-visible:outline-brand-500"
                                             title="Pilihan Aksi Lainnya">
-                                            <i class="fas fa-ellipsis text-xs"></i>
+                                            <i class="fas fa-ellipsis text-xs" aria-hidden="true"></i>
                                         </button>
 
                                         <!-- Dropdown Menu Content -->
