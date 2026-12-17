@@ -49,8 +49,8 @@
         .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        .vm-bg { background-color: #F8F9FE; }
-        html.dark .vm-bg { background-color: #111827; }
+        .vm-bg { background: linear-gradient(180deg, #EEF2FF 0%, #F5F7FF 220px, #F8FAFC 100%); }
+        html.dark .vm-bg { background: linear-gradient(180deg, #1E1B4B 0%, #111827 220px, #0F172A 100%); }
         .vm-active { color: #5B5FEF !important; font-weight: 700; }
         .vm-fab {
             width: 52px;

@@ -53,7 +53,7 @@ $inisial = mb_strtoupper(mb_substr(trim($nama), 0, 1));
         </div>
     </a>
 
-    <a href="<?= base_url('verifikator/pindahan') ?>" class="flex items-center justify-between rounded-2xl bg-white px-4 py-3.5 border border-slate-100 dark:bg-gray-800 dark:border-gray-700/80">
+    <a href="<?= base_url('verifikator/mobile/pindahan') ?>" class="flex items-center justify-between rounded-2xl bg-white px-4 py-3.5 border border-slate-100 dark:bg-gray-800 dark:border-gray-700/80">
         <div class="flex items-center gap-3">
             <span class="material-symbols-outlined text-blue-500 text-[20px]">transfer_within_a_station</span>
             <span class="text-xs font-bold text-slate-800 dark:text-gray-100">Siswa Pindahan</span>
@@ -61,7 +61,7 @@ $inisial = mb_strtoupper(mb_substr(trim($nama), 0, 1));
         <span class="material-symbols-outlined text-slate-400 text-lg">chevron_right</span>
     </a>
 
-    <a href="<?= base_url('verifikator/pembiayaan') ?>" class="flex items-center justify-between rounded-2xl bg-white px-4 py-3.5 border border-slate-100 dark:bg-gray-800 dark:border-gray-700/80">
+    <a href="<?= base_url('verifikator/mobile/pembiayaan') ?>" class="flex items-center justify-between rounded-2xl bg-white px-4 py-3.5 border border-slate-100 dark:bg-gray-800 dark:border-gray-700/80">
         <div class="flex items-center gap-3">
             <span class="material-symbols-outlined text-emerald-500 text-[20px]">payments</span>
             <span class="text-xs font-bold text-slate-800 dark:text-gray-100">Pembiayaan Siswa</span>
@@ -69,7 +69,7 @@ $inisial = mb_strtoupper(mb_substr(trim($nama), 0, 1));
         <span class="material-symbols-outlined text-slate-400 text-lg">chevron_right</span>
     </a>
 
-    <a href="<?= base_url('verifikator/pesan') ?>" class="flex items-center justify-between rounded-2xl bg-white px-4 py-3.5 border border-slate-100 dark:bg-gray-800 dark:border-gray-700/80">
+    <a href="<?= base_url('verifikator/mobile/pesan') ?>" class="flex items-center justify-between rounded-2xl bg-white px-4 py-3.5 border border-slate-100 dark:bg-gray-800 dark:border-gray-700/80">
         <div class="flex items-center gap-3">
             <span class="material-symbols-outlined text-purple-500 text-[20px]">mail</span>
             <span class="text-xs font-bold text-slate-800 dark:text-gray-100">Pesan Pribadi</span>

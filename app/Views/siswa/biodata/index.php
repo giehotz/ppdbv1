@@ -1,6 +1,10 @@
 <?= $this->extend($layout ?? 'layouts/siswa') ?>
 
-<?= $this->section('title') ?>Biodata Siswa<?= $this->endSection() ?>
+<?= $this->section('title') ?>Biodata Siswa<?php if (($layout ?? '') === 'layouts/verifikator_mobile') : ?>
+</div>
+<?php endif; ?>
+
+<?= $this->endSection() ?>
 <?= $this->section('page_title') ?>
 <div class="flex items-center gap-2 w-full">
     <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-brand-400 shrink-0">
@@ -29,9 +33,25 @@
         </div>
     <?php endif; ?>
 </div>
+<?php if (($layout ?? '') === 'layouts/verifikator_mobile') : ?>
+</div>
+<?php endif; ?>
+
 <?= $this->endSection() ?>
 
 <?= $this->section('content') ?>
+<?php if (($layout ?? '') === 'layouts/verifikator_mobile') : ?>
+<header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 dark:bg-gray-800/95 dark:border-gray-700/80 px-4 py-3 mb-3 flex items-center gap-2.5">
+    <a href="<?= esc($mobileBackUrl ?? base_url('verifikator/mobile/siswa')) ?>" aria-label="Kembali" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-600 dark:bg-gray-700 dark:text-gray-300">
+        <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+    </a>
+    <div class="min-w-0">
+        <h1 class="text-sm font-extrabold text-slate-900 dark:text-white truncate">Biodata <?= esc($siswa['nama_lengkap'] ?? 'Siswa') ?></h1>
+        <p class="text-[11px] font-mono text-slate-500 dark:text-gray-400 truncate"><?= esc($siswa['no_pendaftaran'] ?? '-') ?></p>
+    </div>
+</header>
+<div class="px-3">
+<?php endif; ?>
 
 <?php
 // Logic to determine if data is final/locked
@@ -227,12 +247,24 @@ $this->setData([
     </div>
 </div>
 
+<?php if (($layout ?? '') === 'layouts/verifikator_mobile') : ?>
+</div>
+<?php endif; ?>
+
 <?= $this->endSection() ?>
 
 <?= $this->section('head') ?>
 <link rel="stylesheet" href="<?= base_url('css/biodata.css') ?>?v=<?= @filemtime(FCPATH . 'css/biodata.css') ?>">
+<?php if (($layout ?? '') === 'layouts/verifikator_mobile') : ?>
+</div>
+<?php endif; ?>
+
 <?= $this->endSection() ?>
 
 <?= $this->section('scripts') ?>
 <?= $this->include('siswa/biodata/_scripts') ?>
+<?php if (($layout ?? '') === 'layouts/verifikator_mobile') : ?>
+</div>
+<?php endif; ?>
+
 <?= $this->endSection() ?>

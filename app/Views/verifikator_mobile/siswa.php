@@ -38,7 +38,7 @@
                 $barColor = $pct >= 100 ? 'bg-emerald-500' : 'bg-[#5B5FEF]';
                 $pctColor = $pct >= 100 ? 'text-emerald-600 dark:text-emerald-400' : 'text-[#5B5FEF]';
             ?>
-                <a href="<?= base_url('verifikator/siswa/detail/' . $s['id_siswa']) ?>" class="block rounded-2xl bg-white p-4 shadow-[0_3px_12px_rgba(15,23,42,0.03)] border border-slate-100 dark:bg-gray-800 dark:border-gray-700/80 active:scale-[0.99] transition-transform">
+                <a href="<?= base_url('verifikator/mobile/siswa/detail/' . $s['id_siswa']) ?>" class="block rounded-2xl bg-white p-4 shadow-[0_3px_12px_rgba(15,23,42,0.03)] border border-slate-100 dark:bg-gray-800 dark:border-gray-700/80 active:scale-[0.99] transition-transform">
                     <div class="flex items-center gap-3">
                         <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-indigo-50 text-[#5B5FEF] font-bold text-sm dark:bg-indigo-500/15 dark:text-indigo-300">
                             <?= esc($init) ?>

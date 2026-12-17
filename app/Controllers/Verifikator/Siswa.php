@@ -49,6 +49,10 @@ class Siswa extends BaseController
 
     public function detail($id)
     {
+        if (session()->get('verifikator_view_mode') !== 'desktop' && $this->request->getUserAgent()->isMobile()) {
+            return redirect()->to('/verifikator/mobile/siswa/detail/' . $id);
+        }
+
         // Use getStudentDetail() to include verification details (JOIN)
         $student = $this->siswaModel->getStudentDetail($id);
 
@@ -247,6 +251,10 @@ class Siswa extends BaseController
 
     public function biodata($id)
     {
+        if (session()->get('verifikator_view_mode') !== 'desktop' && $this->request->getUserAgent()->isMobile()) {
+            return redirect()->to('/verifikator/mobile/siswa/biodata/' . $id);
+        }
+
         $siswa = $this->siswaModel->find($id);
         if (!$siswa) {
             session()->setFlashdata('error', 'Data siswa tidak ditemukan.');
@@ -366,6 +374,10 @@ class Siswa extends BaseController
 
     public function berkas($id)
     {
+        if (session()->get('verifikator_view_mode') !== 'desktop' && $this->request->getUserAgent()->isMobile()) {
+            return redirect()->to('/verifikator/mobile/siswa/berkas/' . $id);
+        }
+
         $siswa = $this->siswaModel->find($id);
         if (!$siswa) {
             session()->setFlashdata('error', 'Data siswa tidak ditemukan.');
@@ -447,13 +459,13 @@ class Siswa extends BaseController
             $existing = $berkasModel->where('id_siswa', $id)->where('jenis_berkas', $jenisBerkas)->first();
 
             if ($existing) {
-                $oldFilePath = FCPATH . 'uploads/berkas/' . $nisn . '/' . $existing['nama_file'];
+                $oldFilePath = FCPATH . 'uploads/berkas/' . $safeNisn . '/' . $existing['nama_file'];
                 if (file_exists($oldFilePath)) {
                     unlink($oldFilePath);
                 }
                 $berkasModel->update($existing['id_berkas'], [
                     'nama_file' => $fileName,
-                    'path_file' => 'uploads/berkas/' . $nisn . '/' . $fileName,
+                    'path_file' => 'uploads/berkas/' . $safeNisn . '/' . $fileName,
                     'ukuran_file' => $file->getSize(),
                     'updated_at' => date('Y-m-d H:i:s')
                 ]);
@@ -462,7 +474,7 @@ class Siswa extends BaseController
                     'id_siswa' => $id,
                     'jenis_berkas' => $jenisBerkas,
                     'nama_file' => $fileName,
-                    'path_file' => 'uploads/berkas/' . $nisn . '/' . $fileName,
+                    'path_file' => 'uploads/berkas/' . $safeNisn . '/' . $fileName,
                     'ukuran_file' => $file->getSize(),
                     'created_at' => date('Y-m-d H:i:s')
                 ]);

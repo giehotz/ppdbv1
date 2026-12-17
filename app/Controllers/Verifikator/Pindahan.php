@@ -43,6 +43,10 @@ class Pindahan extends BaseController
 
     public function index()
     {
+        if (session()->get('verifikator_view_mode') !== 'desktop' && $this->request->getUserAgent()->isMobile()) {
+            return redirect()->to('/verifikator/mobile/pindahan');
+        }
+
         $search     = $this->request->getGet('search');
         $activeTh   = $this->pindahanModel->getActiveThPelajaran();
         $selectedTh = $this->request->getGet('th_pelajaran') ?? $activeTh;
@@ -76,6 +80,10 @@ class Pindahan extends BaseController
 
     public function create()
     {
+        if (session()->get('verifikator_view_mode') !== 'desktop' && $this->request->getUserAgent()->isMobile()) {
+            return redirect()->to('/verifikator/mobile/pindahan/create');
+        }
+
         $createdIds = session()->get('verifikator_created_pindahan') ?? [];
         $siswaList = [];
         if (!empty($createdIds)) {
@@ -148,6 +156,10 @@ class Pindahan extends BaseController
 
     public function detail($id)
     {
+        if (session()->get('verifikator_view_mode') !== 'desktop' && $this->request->getUserAgent()->isMobile()) {
+            return redirect()->to('/verifikator/mobile/pindahan/detail/' . $id);
+        }
+
         $siswa = $this->pindahanModel->getStudentDetail($id);
         if (!$siswa) {
             session()->setFlashdata('error', 'Data siswa pindahan tidak ditemukan.');
@@ -176,6 +188,10 @@ class Pindahan extends BaseController
 
     public function biodata($id)
     {
+        if (session()->get('verifikator_view_mode') !== 'desktop' && $this->request->getUserAgent()->isMobile()) {
+            return redirect()->to('/verifikator/mobile/pindahan/biodata/' . $id);
+        }
+
         $siswa = $this->pindahanModel->find($id);
         if (!$siswa) {
             session()->setFlashdata('error', 'Data siswa pindahan tidak ditemukan.');
@@ -274,6 +290,10 @@ class Pindahan extends BaseController
 
     public function berkas($id)
     {
+        if (session()->get('verifikator_view_mode') !== 'desktop' && $this->request->getUserAgent()->isMobile()) {
+            return redirect()->to('/verifikator/mobile/pindahan/berkas/' . $id);
+        }
+
         $siswa = $this->pindahanModel->find($id);
         if (!$siswa) {
             session()->setFlashdata('error', 'Data siswa pindahan tidak ditemukan.');

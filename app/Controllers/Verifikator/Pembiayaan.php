@@ -26,6 +26,10 @@ class Pembiayaan extends BaseController
 
     public function index()
     {
+        if (session()->get('verifikator_view_mode') !== 'desktop' && $this->request->getUserAgent()->isMobile()) {
+            return redirect()->to('/verifikator/mobile/pembiayaan');
+        }
+
         $db = \Config\Database::connect();
         $builder = $db->table('tbl_siswa');
         $builder->select('tbl_siswa.id_siswa, tbl_siswa.no_pendaftaran, tbl_siswa.nama_lengkap, tbl_siswa.jk');
@@ -100,6 +104,10 @@ class Pembiayaan extends BaseController
 
     public function detail($siswaId)
     {
+        if (session()->get('verifikator_view_mode') !== 'desktop' && $this->request->getUserAgent()->isMobile()) {
+            return redirect()->to('/verifikator/mobile/pembiayaan/siswa/' . $siswaId);
+        }
+
         $siswa = $this->siswaModel->find($siswaId);
         if (!$siswa) {
             session()->setFlashdata('error', 'Data siswa tidak ditemukan.');

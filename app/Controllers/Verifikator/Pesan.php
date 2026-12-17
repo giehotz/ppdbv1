@@ -19,6 +19,10 @@ class Pesan extends BaseController
 
     public function index()
     {
+        if (session()->get('verifikator_view_mode') !== 'desktop' && $this->request->getUserAgent()->isMobile()) {
+            return redirect()->to('/verifikator/mobile/pesan');
+        }
+
         $id_pengirim = session()->get('id_user');
         
         $data = [
@@ -30,6 +34,10 @@ class Pesan extends BaseController
 
     public function create()
     {
+        if (session()->get('verifikator_view_mode') !== 'desktop' && $this->request->getUserAgent()->isMobile()) {
+            return redirect()->to('/verifikator/mobile/pesan/create');
+        }
+
         $data = [
             'siswaList' => $this->siswaModel->findAll() // For select dropdown
         ];
@@ -74,6 +82,10 @@ class Pesan extends BaseController
 
     public function detail($id)
     {
+        if (session()->get('verifikator_view_mode') !== 'desktop' && $this->request->getUserAgent()->isMobile()) {
+            return redirect()->to('/verifikator/mobile/pesan/detail/' . $id);
+        }
+
         $id_pengirim = session()->get('id_user');
         $pesan = $this->pesanModel->getDetailPesanTerkirim($id, $id_pengirim, 'verifikator');
 

@@ -20,10 +20,26 @@
                 'verifikator/siswa': '<?= base_url('verifikator/mobile/siswa') ?>',
                 'verifikator/siswa/create': '<?= base_url('verifikator/mobile/siswa/create') ?>',
                 'verifikator/unlockrequest': '<?= base_url('verifikator/mobile/unlockrequest') ?>',
+                'verifikator/pembiayaan': '<?= base_url('verifikator/mobile/pembiayaan') ?>',
+                'verifikator/pesan': '<?= base_url('verifikator/mobile/pesan') ?>',
+                'verifikator/pesan/create': '<?= base_url('verifikator/mobile/pesan/create') ?>',
+                'verifikator/pindahan': '<?= base_url('verifikator/mobile/pindahan') ?>',
+                'verifikator/pindahan/create': '<?= base_url('verifikator/mobile/pindahan/create') ?>',
                 'verifikator/profile': '<?= base_url('verifikator/mobile/profil') ?>'
             };
             var path = '<?= trim(uri_string(), '/') ?>';
             var target = map[path];
+            if (!target) {
+                var dynamicRules = [
+                    [/^verifikator\/(pembiayaan\/siswa|siswa\/detail|siswa\/biodata|siswa\/berkas|pesan\/detail|pindahan\/detail|pindahan\/biodata|pindahan\/berkas)\/(\d+)$/, function(m) {
+                        return '<?= base_url('verifikator/mobile') ?>/' + m[1] + '/' + m[2];
+                    }]
+                ];
+                for (var i = 0; i < dynamicRules.length; i++) {
+                    var match = path.match(dynamicRules[i][0]);
+                    if (match) { target = dynamicRules[i][1](match); break; }
+                }
+            }
             if (!target) return;
             try {
                 if (sessionStorage.getItem('verifikator_force_desktop') !== '1' && window.innerWidth < 768) {
