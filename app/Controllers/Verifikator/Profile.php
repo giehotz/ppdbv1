@@ -19,7 +19,9 @@ class Profile extends BaseController
 
     public function index()
     {
-        if (session()->get('verifikator_view_mode') !== 'desktop' && $this->request->getUserAgent()->isMobile()) {
+        if ($this->request->getGet('view') === 'desktop') {
+            session()->set('verifikator_view_mode', 'desktop');
+        } elseif (session()->get('verifikator_view_mode') !== 'desktop' && $this->request->getUserAgent()->isMobile()) {
             return redirect()->to('/verifikator/mobile/profil');
         }
 

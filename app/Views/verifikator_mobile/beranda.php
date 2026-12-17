@@ -30,8 +30,12 @@ $inisial = mb_strtoupper(mb_substr(trim($nama), 0, 1));
                     <span class="absolute top-2 right-2 h-2 w-2 rounded-full bg-rose-400 ring-2 ring-indigo-600"></span>
                 <?php endif; ?>
             </a>
-            <a href="<?= base_url('verifikator/mobile/profil') ?>" class="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#4F46E5] font-extrabold text-sm shadow-md ring-2 ring-white/40 active:scale-95 transition">
-                <?= esc($inisial) ?>
+            <a href="<?= base_url('verifikator/mobile/profil') ?>" class="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-white text-[#4F46E5] font-extrabold text-sm shadow-md ring-2 ring-white/40 active:scale-95 transition">
+                <?php if (!empty($avatarUrl)) : ?>
+                    <img src="<?= $avatarUrl ?>" alt="<?= esc($nama) ?>" class="h-full w-full object-cover">
+                <?php else : ?>
+                    <?= esc($inisial) ?>
+                <?php endif; ?>
             </a>
         </div>
     </div>

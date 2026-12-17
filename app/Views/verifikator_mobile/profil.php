@@ -12,10 +12,23 @@ $inisial = mb_strtoupper(mb_substr(trim($nama), 0, 1));
 <!-- Dark Header (Sesuai Referensi Gambar) -->
 <div style="background-color:#0F172A;" class="px-5 pt-7 pb-6 text-white rounded-b-3xl shadow-md">
     <div class="flex items-center justify-between mb-4">
-        <div style="background-color:#5B5FEF;" class="flex h-14 w-14 items-center justify-center rounded-full text-xl font-extrabold text-white shadow-lg">
-            <?= esc($inisial) ?>
+        <div class="relative">
+            <div style="background-color:#5B5FEF;" class="flex h-14 w-14 items-center justify-center overflow-hidden rounded-full text-xl font-extrabold text-white shadow-lg ring-2 ring-white/25">
+                <?php if (!empty($avatarUrl)) : ?>
+                    <img src="<?= $avatarUrl ?>" alt="<?= esc($nama) ?>" class="h-full w-full object-cover">
+                <?php else : ?>
+                    <?= esc($inisial) ?>
+                <?php endif; ?>
+            </div>
+            <form action="<?= base_url('verifikator/profile/updateFoto') ?>" method="post" enctype="multipart/form-data">
+                <?= csrf_field() ?>
+                <label class="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#4F46E5] shadow cursor-pointer active:scale-95 transition" title="Ganti Foto Profil">
+                    <span class="material-symbols-outlined text-[14px]">photo_camera</span>
+                    <input type="file" name="foto" accept="image/png,image/jpeg,image/jpg,image/webp" class="hidden" onchange="this.form.submit()">
+                </label>
+            </form>
         </div>
-        <a href="<?= base_url('verifikator/profile') ?>" class="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20" title="Pengaturan Profil">
+        <a href="<?= base_url('verifikator/profile?view=desktop') ?>" onclick="try{sessionStorage.setItem('verifikator_force_desktop','1')}catch(e){}" class="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20" title="Pengaturan Profil (Desktop)">
             <span class="material-symbols-outlined text-[20px]">settings</span>
         </a>
     </div>

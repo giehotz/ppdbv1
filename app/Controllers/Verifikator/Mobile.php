@@ -17,6 +17,7 @@ use App\Models\TagihanSiswaModel;
 use App\Models\TahunPelajaranModel;
 use App\Models\TblWebModel;
 use App\Models\UnlockRequestModel;
+use App\Models\UserModel;
 use App\Services\PindahanService;
 use Config\PindahanConfig;
 
@@ -40,6 +41,7 @@ class Mobile extends BaseController
 
         return view('verifikator_mobile/beranda', [
             'activeTab'           => 'beranda',
+            'avatarUrl'           => $this->resolveAvatarUrl(),
             'total_pendaftar'     => $totalPendaftar,
             'menunggu_verifikasi' => $menunggu,
             'terverifikasi'       => $terverifikasi,
@@ -479,6 +481,24 @@ class Mobile extends BaseController
         ]);
     }
 
+    private function resolveAvatarUrl(): ?string
+    {
+        $foto = session()->get('foto');
+        if (empty($foto) && ($userId = session()->get('id_user'))) {
+            $user = (new UserModel())->find($userId);
+            $foto = $user['foto'] ?? null;
+            if (!empty($foto)) {
+                session()->set('foto', $foto);
+            }
+        }
+
+        if (!empty($foto) && is_file(FCPATH . 'uploads/profile/' . $foto)) {
+            return base_url('uploads/profile/' . esc($foto, 'url')) . '?v=' . @filemtime(FCPATH . 'uploads/profile/' . $foto);
+        }
+
+        return null;
+    }
+
     public function profil()
     {
         $siswaModel = new SiswaModel();
@@ -494,6 +514,7 @@ class Mobile extends BaseController
 
         return view('verifikator_mobile/profil', [
             'activeTab'          => 'profil',
+            'avatarUrl'          => $this->resolveAvatarUrl(),
             'menunggu'           => $menunggu,
             'terverifikasi'      => $terverifikasi,
             'pendingUnlockCount' => $unlockModel->getPendingCount(),
