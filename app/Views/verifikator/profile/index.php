@@ -126,102 +126,57 @@ Profil Saya
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <!-- Nama Lengkap -->
-                <div>
-                    <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                        Nama Lengkap <span class="text-red-500">*</span>
-                    </label>
-                    <div class="relative">
-                        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-gray-400 dark:text-gray-500">
-                            <span class="material-symbols-outlined text-lg">person</span>
-                        </span>
-                        <input type="text" name="nama_lengkap" value="<?= old('nama_lengkap', $user['nama_lengkap'] ?? '') ?>" required
-                               placeholder="Nama lengkap pengguna"
-                               class="w-full rounded-xl border border-gray-300 bg-white pl-10 pr-4 py-2.5 text-sm text-gray-800 shadow-theme-xs placeholder:text-gray-400 focus:border-brand-300 focus:ring-3 focus:ring-brand-500/10 dark:border-gray-700 dark:bg-gray-900 dark:text-white dark:placeholder:text-gray-500 outline-none transition-all">
-                    </div>
+                <div class="fl-field">
+                    <input type="text" id="vp_nama_lengkap" name="nama_lengkap" value="<?= old('nama_lengkap', $user['nama_lengkap'] ?? '') ?>" required placeholder="contoh: Budi Santoso">
+                    <label for="vp_nama_lengkap">Nama Lengkap <span class="text-red-500">*</span></label>
+                    <span class="material-symbols-outlined fl-icon">person</span>
                 </div>
 
                 <!-- Username Login -->
                 <div>
-                    <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                        Username Login <span class="text-red-500">*</span>
-                    </label>
-                    <div class="relative">
-                        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-gray-400 dark:text-gray-500 font-semibold text-sm">@</span>
-                        <input type="text" name="username" value="<?= old('username', $user['username'] ?? '') ?>" required
-                               placeholder="username_login"
-                               class="w-full rounded-xl border border-gray-300 bg-white pl-9 pr-4 py-2.5 text-sm text-gray-800 shadow-theme-xs placeholder:text-gray-400 focus:border-brand-300 focus:ring-3 focus:ring-brand-500/10 dark:border-gray-700 dark:bg-gray-900 dark:text-white dark:placeholder:text-gray-500 outline-none transition-all">
+                    <div class="fl-field">
+                        <input type="text" id="vp_username" name="username" value="<?= old('username', $user['username'] ?? '') ?>" required placeholder="contoh: verifikator01">
+                        <label for="vp_username">Username Login <span class="text-red-500">*</span></label>
+                        <span class="fl-icon" style="font-weight:700;font-size:15px;">@</span>
                     </div>
                     <p class="mt-1 text-[11px] text-gray-400">Hanya boleh berisi huruf dan angka tanpa spasi.</p>
                 </div>
 
                 <!-- Email -->
-                <div>
-                    <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                        Alamat Email
-                    </label>
-                    <div class="relative">
-                        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-gray-400 dark:text-gray-500">
-                            <span class="material-symbols-outlined text-lg">mail</span>
-                        </span>
-                        <input type="email" name="email" value="<?= old('email', $user['email'] ?? '') ?>"
-                               placeholder="nama@email.com"
-                               class="w-full rounded-xl border border-gray-300 bg-white pl-10 pr-4 py-2.5 text-sm text-gray-800 shadow-theme-xs placeholder:text-gray-400 focus:border-brand-300 focus:ring-3 focus:ring-brand-500/10 dark:border-gray-700 dark:bg-gray-900 dark:text-white dark:placeholder:text-gray-500 outline-none transition-all">
-                    </div>
+                <div class="fl-field">
+                    <input type="email" id="vp_email" name="email" value="<?= old('email', $user['email'] ?? '') ?>" placeholder="contoh: nama@email.com">
+                    <label for="vp_email">Alamat Email</label>
+                    <span class="material-symbols-outlined fl-icon">mail</span>
                 </div>
 
                 <!-- No Telepon -->
-                <div>
-                    <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                        Nomor HP / WhatsApp
-                    </label>
-                    <div class="relative">
-                        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-gray-400 dark:text-gray-500">
-                            <span class="material-symbols-outlined text-lg">call</span>
-                        </span>
-                        <input type="text" name="telp" value="<?= old('telp', $user['telp'] ?? '') ?>"
-                               placeholder="0812-3456-7890"
-                               class="w-full rounded-xl border border-gray-300 bg-white pl-10 pr-4 py-2.5 text-sm text-gray-800 shadow-theme-xs placeholder:text-gray-400 focus:border-brand-300 focus:ring-3 focus:ring-brand-500/10 dark:border-gray-700 dark:bg-gray-900 dark:text-white dark:placeholder:text-gray-500 outline-none transition-all">
-                    </div>
+                <div class="fl-field">
+                    <input type="text" id="vp_telp" name="telp" value="<?= old('telp', $user['telp'] ?? '') ?>" placeholder="contoh: 081234567890" class="font-mono">
+                    <label for="vp_telp">Nomor HP / WhatsApp</label>
+                    <span class="material-symbols-outlined fl-icon">call</span>
                 </div>
 
                 <!-- Alamat -->
-                <div class="md:col-span-2">
-                    <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                        Alamat Tempat Tinggal
-                    </label>
-                    <div class="relative">
-                        <textarea name="alamat" rows="3" placeholder="Alamat lengkap tempat tinggal..."
-                                  class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-800 shadow-theme-xs placeholder:text-gray-400 focus:border-brand-300 focus:ring-3 focus:ring-brand-500/10 dark:border-gray-700 dark:bg-gray-900 dark:text-white dark:placeholder:text-gray-500 outline-none transition-all"><?= old('alamat', $user['alamat'] ?? '') ?></textarea>
-                    </div>
+                <div class="md:col-span-2 fl-field">
+                    <textarea id="vp_alamat" name="alamat" rows="3" placeholder="contoh: Jl. Merdeka No. 10, Tanggamus"><?= old('alamat', $user['alamat'] ?? '') ?></textarea>
+                    <label for="vp_alamat">Alamat Tempat Tinggal</label>
                 </div>
 
                 <!-- Peran / Level -->
                 <div>
-                    <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                        Peran / Hak Akses (Level)
-                    </label>
-                    <div class="relative">
-                        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-gray-400 dark:text-gray-500">
-                            <span class="material-symbols-outlined text-lg">shield</span>
-                        </span>
-                        <input type="text" value="<?= ucfirst(esc($user['level'] ?? 'Verifikator')) ?>" readonly disabled
-                               class="w-full rounded-xl border border-gray-200 bg-gray-50/80 pl-10 pr-4 py-2.5 text-sm font-semibold text-gray-600 dark:border-gray-800 dark:bg-gray-900/50 dark:text-gray-400 cursor-not-allowed">
+                    <div class="fl-field">
+                        <input type="text" id="vp_level" value="<?= ucfirst(esc($user['level'] ?? 'Verifikator')) ?>" readonly disabled placeholder=" ">
+                        <label for="vp_level">Peran / Hak Akses (Level)</label>
+                        <span class="material-symbols-outlined fl-icon">shield</span>
                     </div>
                     <p class="mt-1 text-[11px] text-gray-400">Hak akses dikonfigurasi melalui menu Pengguna.</p>
                 </div>
 
                 <!-- ID Pengguna -->
-                <div>
-                    <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                        ID Pengguna
-                    </label>
-                    <div class="relative">
-                        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-gray-400 dark:text-gray-500">
-                            <span class="material-symbols-outlined text-lg">tag</span>
-                        </span>
-                        <input type="text" value="#<?= esc($user['id_user'] ?? '1') ?>" readonly disabled
-                               class="w-full rounded-xl border border-gray-200 bg-gray-50/80 pl-10 pr-4 py-2.5 text-sm font-mono text-gray-600 dark:border-gray-800 dark:bg-gray-900/50 dark:text-gray-400 cursor-not-allowed">
-                    </div>
+                <div class="fl-field">
+                    <input type="text" id="vp_id_user" value="#<?= esc($user['id_user'] ?? '1') ?>" readonly disabled placeholder=" " class="font-mono">
+                    <label for="vp_id_user">ID Pengguna</label>
+                    <span class="material-symbols-outlined fl-icon">tag</span>
                 </div>
             </div>
 
@@ -254,53 +209,34 @@ Profil Saya
             <?= csrf_field() ?>
 
             <div class="space-y-5">
-                <div>
-                    <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                        Kata Sandi Saat Ini <span class="text-red-500">*</span>
-                    </label>
-                    <div class="relative">
-                        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-gray-400 dark:text-gray-500">
-                            <span class="material-symbols-outlined text-lg">lock</span>
-                        </span>
-                        <input type="password" name="password_lama" id="pass_lama" required placeholder="Masukkan password saat ini"
-                               class="w-full rounded-xl border border-gray-300 bg-white pl-10 pr-11 py-2.5 text-sm text-gray-800 shadow-theme-xs placeholder:text-gray-400 focus:border-brand-300 focus:ring-3 focus:ring-brand-500/10 dark:border-gray-700 dark:bg-gray-900 dark:text-white dark:placeholder:text-gray-500 outline-none transition-all">
-                        <button type="button" onclick="togglePasswordVisibility('pass_lama', this)" class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
-                            <span class="material-symbols-outlined text-lg">visibility</span>
-                        </button>
-                    </div>
+                <div class="fl-field fl-field--pw">
+                    <input type="password" name="password_lama" id="pass_lama" required autocomplete="current-password" placeholder="masukkan password saat ini">
+                    <label for="pass_lama">Kata Sandi Saat Ini <span class="text-red-500">*</span></label>
+                    <span class="material-symbols-outlined fl-icon">lock</span>
+                    <button type="button" onclick="togglePasswordVisibility('pass_lama', this)" class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 z-10">
+                        <span class="material-symbols-outlined text-lg">visibility</span>
+                    </button>
                 </div>
 
                 <div>
-                    <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                        Kata Sandi Baru <span class="text-red-500">*</span>
-                    </label>
-                    <div class="relative">
-                        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-gray-400 dark:text-gray-500">
-                            <span class="material-symbols-outlined text-lg">key</span>
-                        </span>
-                        <input type="password" name="password_baru" id="pass_baru" required placeholder="Minimal 6 karakter" minlength="6"
-                               class="w-full rounded-xl border border-gray-300 bg-white pl-10 pr-11 py-2.5 text-sm text-gray-800 shadow-theme-xs placeholder:text-gray-400 focus:border-brand-300 focus:ring-3 focus:ring-brand-500/10 dark:border-gray-700 dark:bg-gray-900 dark:text-white dark:placeholder:text-gray-500 outline-none transition-all">
-                        <button type="button" onclick="togglePasswordVisibility('pass_baru', this)" class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
+                    <div class="fl-field fl-field--pw">
+                        <input type="password" name="password_baru" id="pass_baru" required autocomplete="new-password" placeholder="minimal 6 karakter" minlength="6">
+                        <label for="pass_baru">Kata Sandi Baru <span class="text-red-500">*</span></label>
+                        <span class="material-symbols-outlined fl-icon">key</span>
+                        <button type="button" onclick="togglePasswordVisibility('pass_baru', this)" class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 z-10">
                             <span class="material-symbols-outlined text-lg">visibility</span>
                         </button>
                     </div>
                     <p class="mt-1 text-[11px] text-gray-400">Minimal 6 karakter, kombinasikan huruf, angka, dan simbol.</p>
                 </div>
 
-                <div>
-                    <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                        Konfirmasi Kata Sandi Baru <span class="text-red-500">*</span>
-                    </label>
-                    <div class="relative">
-                        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-gray-400 dark:text-gray-500">
-                            <span class="material-symbols-outlined text-lg">check_circle</span>
-                        </span>
-                        <input type="password" name="konfirmasi_password" id="pass_konfirmasi" required placeholder="Ketik ulang password baru" minlength="6"
-                               class="w-full rounded-xl border border-gray-300 bg-white pl-10 pr-11 py-2.5 text-sm text-gray-800 shadow-theme-xs placeholder:text-gray-400 focus:border-brand-300 focus:ring-3 focus:ring-brand-500/10 dark:border-gray-700 dark:bg-gray-900 dark:text-white dark:placeholder:text-gray-500 outline-none transition-all">
-                        <button type="button" onclick="togglePasswordVisibility('pass_konfirmasi', this)" class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
-                            <span class="material-symbols-outlined text-lg">visibility</span>
-                        </button>
-                    </div>
+                <div class="fl-field fl-field--pw">
+                    <input type="password" name="konfirmasi_password" id="pass_konfirmasi" required autocomplete="new-password" placeholder="ketik ulang password baru" minlength="6">
+                    <label for="pass_konfirmasi">Konfirmasi Kata Sandi Baru <span class="text-red-500">*</span></label>
+                    <span class="material-symbols-outlined fl-icon">check_circle</span>
+                    <button type="button" onclick="togglePasswordVisibility('pass_konfirmasi', this)" class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 z-10">
+                        <span class="material-symbols-outlined text-lg">visibility</span>
+                    </button>
                 </div>
             </div>
 

@@ -126,24 +126,20 @@ Tambah Kampanye Twibbon
 
                     <div class="space-y-4">
                         <div>
-                            <label for="title" class="mb-2 block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300">
-                                Judul Kampanye <span class="text-red-500">*</span>
-                            </label>
-                            <input type="text" name="title" id="title" required
-                                   value="<?= old('title') ?>" placeholder="Contoh: Twibbon Sukseskan PPDB 2026/2027"
-                                   class="w-full rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-sm text-gray-900 dark:text-white px-4 py-2.5 shadow-theme-xs focus:border-brand-300 focus:ring-brand-500 outline-none">
+                            <div class="fl-field fl-field--no-icon <?= isset($errors['title']) ? 'is-error' : '' ?>">
+                                <input type="text" name="title" id="title" required
+                                       value="<?= old('title') ?>" placeholder="contoh: Twibbon Sukseskan PPDB 2026/2027">
+                                <label for="title">Judul Kampanye <span class="text-red-500">*</span></label>
+                            </div>
                             <?php if (isset($errors['title'])): ?>
                                 <p class="text-red-500 text-xs mt-1.5"><?= $errors['title'] ?></p>
                             <?php endif; ?>
                         </div>
 
-                        <div>
-                            <label for="description" class="mb-2 block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300">
-                                Deskripsi Kampanye
-                            </label>
+                        <div class="fl-field">
                             <textarea name="description" id="description" rows="4"
-                                      placeholder="Tuliskan deskripsi singkat atau instruksi pemasangan twibbon..."
-                                      class="w-full rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-sm text-gray-900 dark:text-white px-4 py-2.5 shadow-theme-xs focus:border-brand-300 focus:ring-brand-500 outline-none leading-relaxed"><?= old('description') ?></textarea>
+                                      placeholder="contoh: Unggah foto terbaikmu dengan bingkai resmi PPDB..."><?= old('description') ?></textarea>
+                            <label for="description">Deskripsi Kampanye</label>
                         </div>
                     </div>
                 </div>

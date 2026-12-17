@@ -43,21 +43,16 @@
                         Konten Pengumuman
                     </h4>
 
-                    <div>
-                        <label class="mb-2 block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300">
-                            Judul Pengumuman <span class="text-red-500">*</span>
-                        </label>
-                        <input type="text" name="judul" value="<?= isset($pengumuman) ? esc($pengumuman['judul']) : '' ?>" required
-                               placeholder="Contoh: Jadwal Pelaksanaan Ujian Masuk & Verifikasi Berkas"
-                               class="w-full rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-sm text-gray-900 dark:text-white px-4 py-2.5 shadow-theme-xs focus:border-brand-300 focus:ring-brand-500 outline-none">
+                    <div class="fl-field fl-field--no-icon">
+                        <input type="text" id="pg_judul" name="judul" value="<?= isset($pengumuman) ? esc($pengumuman['judul']) : '' ?>" required
+                               placeholder="contoh: Jadwal Pelaksanaan Ujian Masuk">
+                        <label for="pg_judul">Judul Pengumuman <span class="text-red-500">*</span></label>
                     </div>
 
-                    <div>
-                        <label class="mb-2 block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300">
-                            Isi Pengumuman <span class="text-red-500">*</span>
-                        </label>
+                    <div class="fl-field">
                         <textarea name="isi_pengumuman" id="isi_pengumuman" rows="8" required
-                                  class="w-full rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-sm text-gray-900 dark:text-white px-4 py-2.5 shadow-theme-xs outline-none"><?= isset($pengumuman) ? esc($pengumuman['isi_pengumuman']) : '' ?></textarea>
+                                  placeholder="contoh: Diberitahukan kepada seluruh calon siswa..."><?= isset($pengumuman) ? esc($pengumuman['isi_pengumuman']) : '' ?></textarea>
+                        <label for="isi_pengumuman">Isi Pengumuman <span class="text-red-500">*</span></label>
                     </div>
                 </div>
 

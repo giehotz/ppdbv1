@@ -29,48 +29,36 @@
     <form action="<?= base_url('verifikator/siswa/store') ?>" method="post" class="rounded-2xl bg-white p-4 shadow-sm border border-slate-100 dark:bg-gray-800 dark:border-gray-700/80 space-y-3.5">
         <?= csrf_field() ?>
 
-        <div>
-            <label for="nisn" class="block text-xs font-semibold text-slate-700 dark:text-gray-300 mb-1">NISN (10 Digit) <span class="text-red-500">*</span></label>
-            <input type="text" name="nisn" id="nisn" required value="<?= old('nisn') ?>" maxlength="10" minlength="10" pattern="[0-9]{10}" inputmode="numeric"
-                oninput="this.value = this.value.replace(/[^0-9]/g, '')"
-                class="w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-900 dark:border-gray-700 dark:bg-gray-900 dark:text-white focus:border-indigo-500 focus:outline-none font-mono"
-                placeholder="Contoh: 0071234567">
+        <div class="fl-field fl-field--no-icon">
+            <input type="text" name="nisn" id="nisn" required value="<?= old('nisn') ?>" maxlength="10" minlength="10" pattern="[0-9]{10}" inputmode="numeric" autocomplete="off"
+                oninput="this.value = this.value.replace(/[^0-9]/g, '')" class="font-mono" placeholder="contoh: 0071234567">
+            <label for="nisn">NISN (10 Digit) <span class="text-red-500">*</span></label>
         </div>
 
-        <div>
-            <label for="nama_lengkap" class="block text-xs font-semibold text-slate-700 dark:text-gray-300 mb-1">Nama Lengkap <span class="text-red-500">*</span></label>
-            <input type="text" name="nama_lengkap" id="nama_lengkap" required minlength="3" value="<?= old('nama_lengkap') ?>"
-                class="w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-900 dark:border-gray-700 dark:bg-gray-900 dark:text-white focus:border-indigo-500 focus:outline-none"
-                placeholder="Sesuai Akte / KK">
+        <div class="fl-field fl-field--no-icon">
+            <input type="text" name="nama_lengkap" id="nama_lengkap" required minlength="3" value="<?= old('nama_lengkap') ?>" autocomplete="off" placeholder="contoh: Budi Santoso">
+            <label for="nama_lengkap">Nama Lengkap <span class="text-red-500">*</span></label>
         </div>
 
-        <div>
-            <label for="email" class="block text-xs font-semibold text-slate-700 dark:text-gray-300 mb-1">Email Aktif <span class="text-red-500">*</span></label>
-            <input type="email" name="email" id="email" required value="<?= old('email') ?>"
-                class="w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-900 dark:border-gray-700 dark:bg-gray-900 dark:text-white focus:border-indigo-500 focus:outline-none"
-                placeholder="contoh@email.com">
+        <div class="fl-field fl-field--no-icon">
+            <input type="email" name="email" id="email" required value="<?= old('email') ?>" autocomplete="off" placeholder="contoh: budi@email.com">
+            <label for="email">Email Aktif <span class="text-red-500">*</span></label>
         </div>
 
-        <div>
-            <label for="no_hp" class="block text-xs font-semibold text-slate-700 dark:text-gray-300 mb-1">No. WhatsApp / HP <span class="text-red-500">*</span></label>
-            <input type="tel" name="no_hp" id="no_hp" required maxlength="16" inputmode="numeric" value="<?= old('no_hp') ?>"
-                oninput="this.value = this.value.replace(/[^0-9]/g, '')"
-                class="w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-900 dark:border-gray-700 dark:bg-gray-900 dark:text-white focus:border-indigo-500 focus:outline-none font-mono"
-                placeholder="081234567890">
+        <div class="fl-field fl-field--no-icon">
+            <input type="tel" name="no_hp" id="no_hp" required maxlength="16" inputmode="numeric" value="<?= old('no_hp') ?>" autocomplete="off"
+                oninput="this.value = this.value.replace(/[^0-9]/g, '')" class="font-mono" placeholder="contoh: 081234567890">
+            <label for="no_hp">No. WhatsApp / HP <span class="text-red-500">*</span></label>
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
-            <div>
-                <label for="password" class="block text-xs font-semibold text-slate-700 dark:text-gray-300 mb-1">Password <span class="text-red-500">*</span></label>
-                <input type="password" name="password" id="password" required minlength="6"
-                    class="w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-900 dark:border-gray-700 dark:bg-gray-900 dark:text-white focus:border-indigo-500 focus:outline-none"
-                    placeholder="Min. 6 karakter">
+            <div class="fl-field fl-field--no-icon">
+                <input type="password" name="password" id="password" required minlength="6" autocomplete="new-password" placeholder="min. 6 karakter">
+                <label for="password">Password <span class="text-red-500">*</span></label>
             </div>
-            <div>
-                <label for="confirm_password" class="block text-xs font-semibold text-slate-700 dark:text-gray-300 mb-1">Konfirmasi <span class="text-red-500">*</span></label>
-                <input type="password" name="confirm_password" id="confirm_password" required minlength="6"
-                    class="w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-900 dark:border-gray-700 dark:bg-gray-900 dark:text-white focus:border-indigo-500 focus:outline-none"
-                    placeholder="Ulangi">
+            <div class="fl-field fl-field--no-icon">
+                <input type="password" name="confirm_password" id="confirm_password" required minlength="6" autocomplete="new-password" placeholder="ulangi password">
+                <label for="confirm_password">Konfirmasi <span class="text-red-500">*</span></label>
             </div>
         </div>
 

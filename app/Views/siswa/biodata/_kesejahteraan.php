@@ -40,14 +40,10 @@
                 <h5 class="text-sm font-bold text-gray-900 dark:text-white">Kartu Indonesia Pintar (KIP)</h5>
                 <p class="text-[11px] text-gray-500 dark:text-gray-400 leading-relaxed">Kartu bantuan pendidikan Program Indonesia Pintar untuk siswa dari Kementerian Pendidikan &amp; Kebudayaan.</p>
             </div>
-            <div>
-                <label class="mb-2 block text-xs font-bold text-gray-700 dark:text-gray-300">
-                    No. Kartu KIP
-                </label>
-                <div class="input-icon-wrapper">
-                    <span class="input-icon material-symbols-outlined">badge</span>
-                    <input type="text" name="no_kip" value="<?= esc($siswa['no_kip'] ?? '', 'attr') ?>" class="form-input-control border border-gray-300 dark:border-gray-600 font-mono" placeholder="Kosongkan jika tidak ada">
-                </div>
+            <div class="fl-field">
+                <input type="text" id="ks_no_kip" name="no_kip" value="<?= esc($siswa['no_kip'] ?? '', 'attr') ?>" class="font-mono" placeholder="kosongkan jika tidak ada">
+                <label for="ks_no_kip">No. Kartu KIP</label>
+                <span class="material-symbols-outlined fl-icon">badge</span>
             </div>
         </div>
 
@@ -63,14 +59,10 @@
                 <h5 class="text-sm font-bold text-gray-900 dark:text-white">Program Keluarga Harapan (PKH)</h5>
                 <p class="text-[11px] text-gray-500 dark:text-gray-400 leading-relaxed">Program pemberian bantuan sosial bersyarat kepada keluarga yang terdaftar dalam DTKS Kemensos.</p>
             </div>
-            <div>
-                <label class="mb-2 block text-xs font-bold text-gray-700 dark:text-gray-300">
-                    No. Kartu / Kepesertaan PKH
-                </label>
-                <div class="input-icon-wrapper">
-                    <span class="input-icon material-symbols-outlined">credit_card</span>
-                    <input type="text" name="no_pkh" value="<?= esc($siswa['no_pkh'] ?? '', 'attr') ?>" class="form-input-control border border-gray-300 dark:border-gray-600 font-mono" placeholder="Kosongkan jika tidak ada">
-                </div>
+            <div class="fl-field">
+                <input type="text" id="ks_no_pkh" name="no_pkh" value="<?= esc($siswa['no_pkh'] ?? '', 'attr') ?>" class="font-mono" placeholder="kosongkan jika tidak ada">
+                <label for="ks_no_pkh">No. Kartu / Kepesertaan PKH</label>
+                <span class="material-symbols-outlined fl-icon">credit_card</span>
             </div>
         </div>
 
@@ -86,14 +78,10 @@
                 <h5 class="text-sm font-bold text-gray-900 dark:text-white">Kartu Keluarga Sejahtera (KKS)</h5>
                 <p class="text-[11px] text-gray-500 dark:text-gray-400 leading-relaxed">Kartu identitas bagi penyandang masalah kesejahteraan sosial / penerima program sembako bantuan sosial.</p>
             </div>
-            <div>
-                <label class="mb-2 block text-xs font-bold text-gray-700 dark:text-gray-300">
-                    No. Kartu KKS
-                </label>
-                <div class="input-icon-wrapper">
-                    <span class="input-icon material-symbols-outlined">card_membership</span>
-                    <input type="text" name="no_kks" value="<?= esc($siswa['no_kks'] ?? '', 'attr') ?>" class="form-input-control border border-gray-300 dark:border-gray-600 font-mono" placeholder="Kosongkan jika tidak ada">
-                </div>
+            <div class="fl-field">
+                <input type="text" id="ks_no_kks" name="no_kks" value="<?= esc($siswa['no_kks'] ?? '', 'attr') ?>" class="font-mono" placeholder="kosongkan jika tidak ada">
+                <label for="ks_no_kks">No. Kartu KKS</label>
+                <span class="material-symbols-outlined fl-icon">card_membership</span>
             </div>
         </div>
     </div>

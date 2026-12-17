@@ -97,22 +97,16 @@
             </select>
         </div>
 
-        <div>
-            <label for="subjek" class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5">
-                Subjek Pesan <span class="text-red-500">*</span>
-            </label>
-            <input type="text" name="subjek" id="subjek" value="<?= old('subjek') ?>" 
-                class="w-full h-10 px-3.5 rounded-xl border border-gray-200 bg-gray-50/50 text-xs text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-white focus:border-brand-500 focus:bg-white focus:outline-none" 
-                placeholder="Contoh: Pemberitahuan Perbaikan Scan Berkas KK" required>
+        <div class="fl-field fl-field--no-icon">
+            <input type="text" name="subjek" id="subjek" value="<?= old('subjek') ?>"
+                placeholder="contoh: Perbaikan Scan Berkas KK" required>
+            <label for="subjek">Subjek Pesan <span class="text-red-500">*</span></label>
         </div>
 
-        <div>
-            <label for="isi_pesan" class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5">
-                Isi Pesan <span class="text-red-500">*</span>
-            </label>
-            <textarea name="isi_pesan" id="isi_pesan" rows="6" 
-                class="w-full p-3.5 rounded-xl border border-gray-200 bg-gray-50/50 text-xs text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-white focus:border-brand-500 focus:bg-white focus:outline-none leading-relaxed placeholder:text-gray-400" 
-                placeholder="Tuliskan isi pesan atau arahan verifikasi dengan jelas di sini..." required><?= old('isi_pesan') ?></textarea>
+        <div class="fl-field">
+            <textarea name="isi_pesan" id="isi_pesan" rows="6"
+                placeholder="contoh: Mohon unggah ulang scan KK yang lebih jelas..." required><?= old('isi_pesan') ?></textarea>
+            <label for="isi_pesan">Isi Pesan <span class="text-red-500">*</span></label>
         </div>
 
         <div class="pt-4 border-t border-gray-100 dark:border-gray-800 flex justify-end gap-2.5">

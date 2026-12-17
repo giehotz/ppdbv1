@@ -42,6 +42,7 @@
     <!-- TailAdmin CSS & Tailwind CSS -->
     <link rel="stylesheet" href="<?= base_url('assets/tailadmin/css/tailadmin.css') ?>">
     <link rel="stylesheet" href="<?= base_url('css/app.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('css/floating-label.css') ?>">
 
     <!-- TailAdmin Bundle JS (Alpine.js, Flatpickr, etc.) -->
     <script defer src="<?= base_url('assets/tailadmin/js/tailadmin.js') ?>"></script>
@@ -151,7 +152,7 @@
                 <form action="<?= base_url('impersonate/stop') ?>" method="POST" class="m-0 p-0 shrink-0">
                     <?= csrf_field() ?>
                     <button type="submit" class="w-full sm:w-auto bg-white/20 hover:bg-white/30 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors border border-white/30 flex items-center justify-center gap-1.5">
-                        <span class="material-symbols-outlined text-[16px]">logout</span> Kembali ke Akun Asli
+                        <span class="material-symbols-outlined text-[16px]">logout</span> Kembali ke Akun Admin
                     </button>
                 </form>
             </div>

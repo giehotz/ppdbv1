@@ -5,12 +5,12 @@ Calon Siswa
 <?= $this->endSection() ?>
 
 <?= $this->section('page_title') ?>
-<div class="flex items-center gap-3 flex-wrap">
+<div class="flex items-center gap-2.5 flex-wrap">
     <span>Calon Siswa</span>
     <?php if (!empty($activeTh)): ?>
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white shadow-sm ring-2 ring-emerald-500/20 dark:bg-emerald-500 dark:text-gray-950">
-            <i class="fas fa-calendar-check text-xs"></i>
-            <span>TP: <?= esc($activeTh) ?> ★ (Aktif)</span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-600/20 dark:bg-emerald-500/10 dark:text-emerald-400 dark:ring-emerald-500/20">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+            <span>TP: <?= esc($activeTh) ?> (Aktif)</span>
         </span>
     <?php endif; ?>
 </div>
@@ -25,172 +25,192 @@ Calon Siswa
     </script>
 <?php endif; ?>
 
-<div class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-theme-xs dark:border-gray-800 dark:bg-white/[0.03]">
-    <!-- Header Section -->
-    <div class="border-b border-gray-100 px-5 py-4 dark:border-gray-800 md:px-6">
-        <div class="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-4">
-            <div>
-                <div class="flex items-center gap-2.5 flex-wrap">
-                    <h3 class="text-sm font-bold text-gray-800 dark:text-white">Daftar Calon Siswa</h3>
-                </div>
-                <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Kelola data pendaftaran, kelengkapan berkas, verifikasi, dan pembiayaan siswa.</p>
-                <div class="flex flex-wrap items-center gap-2.5 w-full xl:w-auto">
+<div class="rounded-2xl border border-gray-200/80 bg-white shadow-theme-xs dark:border-gray-800 dark:bg-white/[0.03]">
+    <!-- Top Header: Title + Primary Actions -->
+    <div class="border-b border-gray-100 px-4 py-4 sm:px-6 dark:border-gray-800">
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div class="min-w-0">
+                <h3 class="text-base font-bold tracking-tight text-gray-900 dark:text-white">Daftar Calon Siswa</h3>
+                <p class="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
+                    Kelola data pendaftaran, kelengkapan berkas, verifikasi, dan pembiayaan siswa.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
                 <button type="button"
-                   onclick="confirmResetThrottle('<?= base_url('admin/siswa/reset-throttle') ?>')"
-                   class="inline-flex items-center justify-center gap-1.5 h-9 rounded-lg border border-amber-200 bg-amber-50 px-3 text-xs font-semibold text-amber-700 hover:bg-amber-100 dark:border-amber-900/50 dark:bg-amber-950/40 dark:text-amber-300 transition-colors shadow-theme-xs shrink-0"
-                   title="Reset batas waktu 15 menit login jika ada akun/IP terkunci">
-                    <i class="fas fa-unlock-alt text-xs"></i>
-                    <span>Reset Batas Waktu Login</span>
+                    onclick="confirmResetThrottle('<?= base_url('admin/siswa/reset-throttle') ?>')"
+                    class="inline-flex flex-1 sm:flex-none items-center justify-center gap-1.5 h-9 rounded-xl border border-amber-200 bg-amber-50/80 px-3 text-xs font-semibold text-amber-700 hover:bg-amber-100 dark:border-amber-900/50 dark:bg-amber-950/40 dark:text-amber-300 transition-colors"
+                    title="Reset batas waktu 15 menit login jika ada akun/IP terkunci">
+                    <i class="fas fa-unlock-alt text-[11px]"></i>
+                    <span>Reset Login</span>
                 </button>
 
                 <a href="<?= base_url('admin/siswa/export-excel') ?>?th_pelajaran=<?= urlencode($selectedTh ?? '') ?>&tab=<?= urlencode($currentTab ?? 'all') ?>"
-                   class="inline-flex items-center justify-center gap-2 h-9 rounded-lg bg-emerald-600 px-4 text-xs font-semibold text-white shadow-theme-xs transition-all hover:bg-emerald-700 shrink-0">
-                    <i class="fas fa-file-excel"></i> Export Excel
+                   class="inline-flex flex-1 sm:flex-none items-center justify-center gap-1.5 h-9 rounded-xl bg-emerald-600 px-3.5 text-xs font-semibold text-white shadow-theme-xs transition-all hover:bg-emerald-700">
+                    <i class="fas fa-file-excel text-xs"></i>
+                    <span>Export Excel</span>
                 </a>
-
-                <form action="<?= base_url('admin/siswa') ?>" method="get" class="inline-flex items-center gap-2 shrink-0">
-                    <input type="hidden" name="sort" value="<?= esc($sort ?? 'ASC') ?>">
-                    <input type="hidden" name="tab" value="<?= esc($currentTab ?? 'all') ?>">
-                    
-                    <!-- Filter Tahun Pelajaran -->
-                    <select name="th_pelajaran" onchange="this.form.submit()"
-                            class="h-9 rounded-lg border border-gray-200 bg-white px-3 text-xs font-semibold text-gray-700 shadow-theme-xs focus:border-brand-500 focus:outline-none dark:border-gray-800 dark:bg-gray-900 dark:text-gray-200 cursor-pointer shrink-0">
-                        <?php foreach (($tahunList ?? []) as $t): ?>
-                            <option value="<?= esc($t['tahun_pelajaran']) ?>" <?= ($selectedTh === $t['tahun_pelajaran']) ? 'selected' : '' ?>>
-                                TP: <?= esc($t['tahun_pelajaran']) ?> <?= ($t['status'] === 'Aktif') ? '★ (Aktif)' : '' ?>
-                            </option>
-                        <?php endforeach; ?>
-                        <option value="all" <?= ($selectedTh === 'all') ? 'selected' : '' ?>>Semua Tahun Pelajaran</option>
-                    </select>
-
-                    <!-- Integrated Search Bar -->
-                    <div class="inline-flex items-center h-9 rounded-lg border border-gray-200 bg-gray-50/50 shadow-theme-xs dark:border-gray-800 dark:bg-gray-900/50 overflow-hidden focus-within:border-brand-500 shrink-0">
-                        <div class="pl-3 text-gray-400 pointer-events-none">
-                            <i class="fas fa-search text-xs"></i>
-                        </div>
-                        <input type="text"
-                            name="search"
-                            value="<?= esc($search ?? '') ?>"
-                            placeholder="Cari No. Daftar, NISN, Nama..."
-                            class="h-full w-40 sm:w-56 bg-transparent py-1.5 px-2.5 text-xs text-gray-800 placeholder:text-gray-400 border-none outline-none focus:outline-none focus:ring-0 dark:text-gray-100 dark:placeholder:text-gray-500">
-                        <?php if (!empty($search)) : ?>
-                            <a href="<?= base_url('admin/siswa') ?>?th_pelajaran=<?= urlencode($selectedTh ?? '') ?>&tab=<?= urlencode($currentTab ?? 'all') ?>"
-                               class="flex items-center justify-center h-full px-2 text-gray-400 hover:text-red-500 transition-colors"
-                               title="Reset Pencarian">
-                                <i class="fas fa-times text-xs"></i>
-                            </a>
-                        <?php endif; ?>
-                        <button type="submit"
-                                class="inline-flex items-center justify-center h-full bg-gray-900 px-3.5 text-xs font-semibold text-white transition-colors hover:bg-gray-800 dark:bg-gray-700 dark:hover:bg-gray-600 shrink-0">
-                            Cari
-                        </button>
-                    </div>
-                </form>
             </div>
-            </div>
-
-            
         </div>
 
+        <!-- Archive Notice -->
         <?php if (!empty($selectedTh) && $selectedTh !== $activeTh && $selectedTh !== 'all'): ?>
-            <div class="mt-3 px-3 py-2 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-lg flex items-center justify-between text-xs text-amber-800 dark:text-amber-300">
-                <div class="flex items-center gap-1.5">
-                    <span class="material-symbols-outlined text-sm">inventory_2</span>
+            <div class="mt-3.5 px-3.5 py-2.5 bg-amber-50 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/60 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-amber-800 dark:text-amber-300">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-base shrink-0">inventory_2</span>
                     <span>Anda sedang melihat <strong>Arsip Riwayat TP <?= esc($selectedTh) ?></strong> (bukan tahun pelajaran aktif).</span>
                 </div>
-                <a href="<?= base_url('admin/siswa') ?>" class="font-bold underline hover:text-amber-900">Kembali ke TP Aktif (<?= esc($activeTh) ?>)</a>
+                <a href="<?= base_url('admin/siswa') ?>" class="font-bold underline hover:text-amber-900 shrink-0">
+                    Kembali ke TP Aktif (<?= esc($activeTh) ?>)
+                </a>
             </div>
         <?php endif; ?>
     </div>
 
-    <!-- Status Filter Tabs / Pills -->
-    <div class="border-b border-gray-100 px-5 py-3 dark:border-gray-800 bg-gray-50/40 dark:bg-gray-800/20 flex flex-wrap items-center gap-2">
-        <span class="text-xs font-semibold text-gray-500 dark:text-gray-400 mr-1 flex items-center gap-1.5">
-            <i class="fas fa-filter text-[10px]"></i> Status:
-        </span>
-        
-        <?php
-        $baseFilterUrl = base_url('admin/siswa') . '?th_pelajaran=' . urlencode($selectedTh ?? '') . '&search=' . urlencode($search ?? '') . '&sort=' . esc($sort ?? 'ASC');
-        $tabs = [
-            'all' => [
-                'label' => 'Semua',
-                'count' => $statusCounts['all'] ?? 0,
-                'badgeClass' => 'bg-gray-200 text-gray-700 dark:bg-gray-700 dark:text-gray-200',
-                'activeClass' => 'bg-gray-900 text-white dark:bg-white dark:text-gray-900 shadow-sm',
-            ],
-            'menunggu' => [
-                'label' => 'Menunggu Verifikasi',
-                'count' => $statusCounts['menunggu'] ?? 0,
-                'badgeClass' => 'bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200',
-                'activeClass' => 'bg-amber-500 text-white shadow-sm',
-            ],
-            'incomplete' => [
-                'label' => 'Biodata Belum Lengkap',
-                'count' => $statusCounts['incomplete'] ?? 0,
-                'badgeClass' => 'bg-rose-100 text-rose-800 dark:bg-rose-900/60 dark:text-rose-200',
-                'activeClass' => 'bg-rose-500 text-white shadow-sm',
-            ],
-            'terverifikasi' => [
-                'label' => 'Terverifikasi',
-                'count' => $statusCounts['terverifikasi'] ?? 0,
-                'badgeClass' => 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200',
-                'activeClass' => 'bg-emerald-600 text-white shadow-sm',
-            ],
-            'ditolak' => [
-                'label' => 'Ditolak',
-                'count' => $statusCounts['ditolak'] ?? 0,
-                'badgeClass' => 'bg-red-100 text-red-800 dark:bg-red-900/60 dark:text-red-200',
-                'activeClass' => 'bg-red-600 text-white shadow-sm',
-            ],
-        ];
-        ?>
+    <!-- Toolbar: Status Pills + Year Filter + Search -->
+    <div class="border-b border-gray-100 px-4 py-3.5 sm:px-6 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-900/20 space-y-3">
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+            <!-- Status Filter Tabs -->
+            <div class="flex flex-wrap items-center gap-1.5">
+                <?php
+                $baseFilterUrl = base_url('admin/siswa') . '?th_pelajaran=' . urlencode($selectedTh ?? '') . '&search=' . urlencode($search ?? '') . '&sort=' . esc($sort ?? 'ASC');
+                $tabs = [
+                    'all' => [
+                        'label' => 'Semua',
+                        'count' => $statusCounts['all'] ?? 0,
+                        'badgeClass' => 'bg-gray-200/80 text-gray-700 dark:bg-gray-700 dark:text-gray-200',
+                        'activeClass' => 'bg-gray-900 text-white dark:bg-white dark:text-gray-900 shadow-xs',
+                    ],
+                    'menunggu' => [
+                        'label' => 'Menunggu',
+                        'count' => $statusCounts['menunggu'] ?? 0,
+                        'badgeClass' => 'bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200',
+                        'activeClass' => 'bg-amber-500 text-white shadow-xs',
+                    ],
+                    'incomplete' => [
+                        'label' => 'Belum Lengkap',
+                        'count' => $statusCounts['incomplete'] ?? 0,
+                        'badgeClass' => 'bg-rose-100 text-rose-800 dark:bg-rose-900/60 dark:text-rose-200',
+                        'activeClass' => 'bg-rose-500 text-white shadow-xs',
+                    ],
+                    'terverifikasi' => [
+                        'label' => 'Terverifikasi',
+                        'count' => $statusCounts['terverifikasi'] ?? 0,
+                        'badgeClass' => 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200',
+                        'activeClass' => 'bg-emerald-600 text-white shadow-xs',
+                    ],
+                    'ditolak' => [
+                        'label' => 'Ditolak',
+                        'count' => $statusCounts['ditolak'] ?? 0,
+                        'badgeClass' => 'bg-red-100 text-red-800 dark:bg-red-900/60 dark:text-red-200',
+                        'activeClass' => 'bg-red-600 text-white shadow-xs',
+                    ],
+                ];
+                ?>
 
-        <?php foreach ($tabs as $k => $t): ?>
-            <?php $isActive = (($currentTab ?? 'all') === $k); ?>
-            <a href="<?= $baseFilterUrl ?>&tab=<?= $k ?>"
-               class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-all <?= $isActive ? $t['activeClass'] : 'bg-white dark:bg-gray-800/80 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700/40' ?>">
-                <span><?= $t['label'] ?></span>
-                <span class="px-1.5 py-0.2 rounded-full text-[10px] font-bold <?= $isActive ? 'bg-white/25 text-inherit' : $t['badgeClass'] ?>">
-                    <?= number_format($t['count']) ?>
-                </span>
-            </a>
-        <?php endforeach; ?>
+                <?php foreach ($tabs as $k => $t): ?>
+                    <?php $isActive = (($currentTab ?? 'all') === $k); ?>
+                    <a href="<?= $baseFilterUrl ?>&tab=<?= $k ?>"
+                       class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all <?= $isActive ? $t['activeClass'] : 'bg-white dark:bg-gray-800/80 text-gray-600 dark:text-gray-300 border border-gray-200/80 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600' ?>">
+                        <span><?= $t['label'] ?></span>
+                        <span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold leading-none tabular-nums <?= $isActive ? 'bg-white/25 text-inherit' : $t['badgeClass'] ?>">
+                            <?= number_format($t['count']) ?>
+                        </span>
+                    </a>
+                <?php endforeach; ?>
+            </div>
+
+            <!-- Filter Tahun & Search Form -->
+            <form action="<?= base_url('admin/siswa') ?>" method="get" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full xl:w-auto">
+                <input type="hidden" name="sort" value="<?= esc($sort ?? 'ASC') ?>">
+                <input type="hidden" name="tab" value="<?= esc($currentTab ?? 'all') ?>">
+
+                <select name="th_pelajaran" onchange="this.form.submit()"
+                        aria-label="Filter Tahun Pelajaran"
+                        class="h-9 rounded-xl border border-gray-200 bg-white px-3 text-xs font-semibold text-gray-700 shadow-theme-xs focus:border-brand-500 focus:outline-none dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 cursor-pointer">
+                    <?php foreach (($tahunList ?? []) as $t): ?>
+                        <option value="<?= esc($t['tahun_pelajaran']) ?>" <?= ($selectedTh === $t['tahun_pelajaran']) ? 'selected' : '' ?>>
+                            TP: <?= esc($t['tahun_pelajaran']) ?> <?= ($t['status'] === 'Aktif') ? '★' : '' ?>
+                        </option>
+                    <?php endforeach; ?>
+                    <option value="all" <?= ($selectedTh === 'all') ? 'selected' : '' ?>>Semua TP</option>
+                </select>
+
+                <div class="flex flex-1 sm:w-64 items-center h-9 rounded-xl border border-gray-200 bg-white shadow-theme-xs dark:border-gray-700 dark:bg-gray-900 overflow-hidden focus-within:border-brand-500 focus-within:ring-2 focus-within:ring-brand-500/15 transition-all">
+                    <div class="pl-3 text-gray-400 pointer-events-none">
+                        <i class="fas fa-search text-xs"></i>
+                    </div>
+                    <input type="text"
+                        name="search"
+                        value="<?= esc($search ?? '') ?>"
+                        placeholder="Cari No. Daftar, NISN, Nama..."
+                        class="h-full w-full min-w-0 bg-transparent py-1.5 px-2.5 text-xs text-gray-800 placeholder:text-gray-400 border-none outline-none focus:ring-0 dark:text-gray-100 dark:placeholder:text-gray-500">
+                    <?php if (!empty($search)) : ?>
+                        <a href="<?= base_url('admin/siswa') ?>?th_pelajaran=<?= urlencode($selectedTh ?? '') ?>&tab=<?= urlencode($currentTab ?? 'all') ?>"
+                           class="flex items-center justify-center h-full px-2 text-gray-400 hover:text-red-500 transition-colors"
+                           title="Reset Pencarian">
+                            <i class="fas fa-times text-xs"></i>
+                        </a>
+                    <?php endif; ?>
+                    <button type="submit"
+                            class="inline-flex items-center justify-center h-full bg-gray-900 px-3.5 text-xs font-semibold text-white transition-colors hover:bg-gray-800 dark:bg-gray-700 dark:hover:bg-gray-600 shrink-0">
+                        Cari
+                    </button>
+                </div>
+            </form>
+        </div>
     </div>
 
-    <!-- Table Section -->
-    <div tabindex="0" role="region" aria-labelledby="siswa-table-caption" class="overflow-x-auto overflow-y-auto max-h-[70vh] focus-visible:outline-2 focus-visible:outline-brand-500">
-        <table class="w-full min-w-[920px] text-left border-separate border-spacing-0">
+    <!-- Mobile & Tablet Utility Bar (Select All & Sort) -->
+    <?php if (!empty($siswa)) : ?>
+        <div class="flex lg:hidden items-center justify-between px-4 py-2.5 bg-gray-50/80 dark:bg-gray-800/30 border-b border-gray-100 dark:border-gray-800 text-xs">
+            <label class="inline-flex items-center gap-2 font-semibold text-gray-600 dark:text-gray-300 cursor-pointer">
+                <input type="checkbox" id="selectAllCheckboxMobile" onchange="toggleSelectAll(this)"
+                       class="h-4 w-4 rounded border-gray-300 text-brand-600 focus:ring-brand-500 cursor-pointer">
+                <span>Pilih Semua</span>
+            </label>
+
+            <a href="<?= base_url('admin/siswa') ?>?search=<?= esc($search ?? '') ?>&sort=<?= ($sort ?? 'ASC') == 'ASC' ? 'DESC' : 'ASC' ?>&th_pelajaran=<?= urlencode($selectedTh ?? '') ?>&tab=<?= urlencode($currentTab ?? 'all') ?>"
+               class="inline-flex items-center gap-1.5 font-semibold text-gray-600 dark:text-gray-300 hover:text-brand-600">
+                <span>Tgl Daftar</span>
+                <i class="fas <?= ($sort ?? 'ASC') == 'ASC' ? 'fa-sort-amount-up' : 'fa-sort-amount-down' ?> text-brand-500"></i>
+            </a>
+        </div>
+    <?php endif; ?>
+
+    <!-- Adaptive Table (Card Grid on < lg, Fit-to-Screen Table on >= lg) -->
+    <div role="region" aria-labelledby="siswa-table-caption" class="w-full">
+        <table class="block lg:table w-full text-left border-collapse">
             <caption id="siswa-table-caption" class="sr-only">Daftar Calon Peserta Didik PPDB</caption>
-            <thead class="sticky top-0 z-10 bg-gray-50/95 dark:bg-gray-900/95 backdrop-blur-sm">
-                <tr class="border-b border-gray-200 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:border-gray-800 dark:text-gray-400">
-                    <th scope="col" class="py-3 px-3.5 text-center w-10 border-b border-gray-200 dark:border-gray-800">
+
+            <thead class="hidden lg:table-header-group bg-gray-50/90 dark:bg-gray-900/60 border-b border-gray-200/80 dark:border-gray-800">
+                <tr class="text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                    <th scope="col" class="py-3 pl-5 pr-2 text-center w-10">
                         <input type="checkbox" id="selectAllCheckbox" onchange="toggleSelectAll(this)"
                                aria-label="Pilih semua siswa di halaman ini"
                                class="h-4 w-4 rounded border-gray-300 text-brand-600 focus:ring-brand-500 cursor-pointer"
                                title="Pilih Semua di Halaman Ini">
                     </th>
-                    <th scope="col" class="py-3 px-3.5 font-semibold border-b border-gray-200 dark:border-gray-800">Nama Siswa</th>
-                    <th scope="col" class="py-3 px-3 font-semibold border-b border-gray-200 dark:border-gray-800">No. Telepon</th>
-                    <th scope="col" class="py-3 px-3 font-semibold border-b border-gray-200 dark:border-gray-800">Asal Sekolah</th>
-                    <th scope="col" class="py-3 px-3 font-semibold border-b border-gray-200 dark:border-gray-800 text-right">Tagihan</th>
-                    <th scope="col" class="py-3 px-2.5 font-semibold border-b border-gray-200 dark:border-gray-800 text-center w-14">Item</th>
-                    <th scope="col" aria-sort="<?= ($sort ?? 'ASC') == 'ASC' ? 'ascending' : 'descending' ?>" class="py-3 px-3 font-semibold border-b border-gray-200 dark:border-gray-800">
+                    <th scope="col" class="py-3 px-3">Calon Siswa</th>
+                    <th scope="col" class="py-3 px-3">Asal Sekolah & Kontak</th>
+                    <th scope="col" class="py-3 px-3 text-right">Tagihan</th>
+                    <th scope="col" aria-sort="<?= ($sort ?? 'ASC') == 'ASC' ? 'ascending' : 'descending' ?>" class="py-3 px-3">
                         <a href="<?= base_url('admin/siswa') ?>?search=<?= esc($search ?? '') ?>&sort=<?= ($sort ?? 'ASC') == 'ASC' ? 'DESC' : 'ASC' ?>&th_pelajaran=<?= urlencode($selectedTh ?? '') ?>&tab=<?= urlencode($currentTab ?? 'all') ?>"
-                           class="inline-flex items-center gap-1.5 hover:text-brand-600 dark:hover:text-brand-400 transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-brand-500 rounded"
-                           title="Urutkan Tanggal Daftar">
-                            <span>Tanggal Daftar</span>
-                            <?php if(($sort ?? 'ASC') == 'ASC'): ?>
-                                <i class="fas fa-sort-up text-brand-500 mt-1" aria-hidden="true"></i>
+                           class="inline-flex items-center gap-1.5 hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
+                           title="Urutkan berdasarkan Tanggal Daftar">
+                            <span>Status & Tgl Daftar</span>
+                            <?php if (($sort ?? 'ASC') == 'ASC'): ?>
+                                <i class="fas fa-sort-up text-brand-500 mt-0.5" aria-hidden="true"></i>
                             <?php else: ?>
-                                <i class="fas fa-sort-down text-brand-500 mb-1" aria-hidden="true"></i>
+                                <i class="fas fa-sort-down text-brand-500 mb-0.5" aria-hidden="true"></i>
                             <?php endif; ?>
                         </a>
                     </th>
-                    <th scope="col" class="py-3 px-3 font-semibold border-b border-gray-200 dark:border-gray-800">Status</th>
-                    <th scope="col" class="py-3 px-4 font-semibold border-b border-gray-200 dark:border-gray-800 text-right">Aksi</th>
+                    <th scope="col" class="py-3 pl-3 pr-5 text-right">Aksi</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-gray-100 text-xs sm:text-[13px] dark:divide-gray-800/60">
+
+            <tbody class="block lg:table-row-group divide-y divide-gray-100 dark:divide-gray-800/70 text-xs sm:text-[13px]">
                 <?php if (!empty($siswa)) : ?>
                     <?php foreach ($siswa as $s) : ?>
                         <?php
@@ -204,25 +224,33 @@ Calon Siswa
                         } else {
                             $displayHp = '-';
                         }
-
-                        // Origin / School or City
                         $originText = !empty($s['nama_sekolah']) ? $s['nama_sekolah'] : (!empty($s['kab']) ? $s['kab'] : '-');
+                        $tglDaftar  = !empty($s['tgl_siswa']) ? date('d M Y', strtotime($s['tgl_siswa'])) : '-';
                         ?>
-                        <tr class="bg-white dark:bg-transparent hover:bg-gray-50/80 dark:hover:bg-white/[0.03] transition-colors" id="row-<?= $s['id_siswa'] ?>">
-                            <!-- Checkbox -->
-                            <td class="py-3.5 px-3.5 text-center w-10">
-                                <input type="checkbox" class="siswa-checkbox h-4 w-4 rounded border-gray-300 text-brand-600 focus:ring-brand-500 cursor-pointer"
+
+                        <tr id="row-<?= $s['id_siswa'] ?>"
+                            class="grid grid-cols-2 gap-x-3 gap-y-2.5 p-4 lg:table-row lg:p-0 bg-white dark:bg-transparent hover:bg-gray-50/80 dark:hover:bg-white/[0.02] transition-colors">
+
+                            <!-- 1. Checkbox (Mobile: Top-Left | Desktop: Col 1) -->
+                            <td class="order-1 col-span-1 flex items-center gap-2 lg:table-cell lg:py-3.5 lg:pl-5 lg:pr-2 lg:text-center lg:align-middle">
+                                <input type="checkbox"
+                                       class="siswa-checkbox h-4 w-4 rounded border-gray-300 text-brand-600 focus:ring-brand-500 cursor-pointer"
                                        value="<?= $s['id_siswa'] ?>"
                                        data-name="<?= esc($s['nama_lengkap']) ?>"
                                        aria-label="Pilih <?= esc($s['nama_lengkap']) ?>"
                                        onchange="updateBulkBar()">
+                                <span class="lg:hidden text-[11px] font-mono text-gray-500 dark:text-gray-400">
+                                    <?= esc($s['no_pendaftaran']) ?>
+                                </span>
                             </td>
 
-                            <!-- User (Avatar + Name) -->
-                            <td class="py-3.5 px-3.5 whitespace-nowrap">
-                                <div class="flex items-center gap-3">
+                            <!-- 2. Siswa (Mobile: Full Row | Desktop: Col 2) -->
+                            <td class="order-3 col-span-2 lg:table-cell lg:py-3.5 lg:px-3 lg:align-middle min-w-0">
+                                <div class="flex items-center gap-3 min-w-0">
                                     <?php if (!empty($s['foto_url'])): ?>
-                                        <img src="<?= $s['foto_url'] ?>" alt="" class="h-9 w-9 rounded-full object-cover border border-gray-200 dark:border-gray-700 shrink-0" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                                        <img src="<?= $s['foto_url'] ?>" alt=""
+                                             class="h-9 w-9 rounded-full object-cover border border-gray-200 dark:border-gray-700 shrink-0"
+                                             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
                                         <div class="hidden h-9 w-9 rounded-full bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300 border border-brand-200/60 dark:border-brand-700/50 flex items-center justify-center text-xs shrink-0 font-bold">
                                             <?= mb_substr($s['nama_lengkap'], 0, 1) ?>
                                         </div>
@@ -231,88 +259,99 @@ Calon Siswa
                                             <?= mb_substr($s['nama_lengkap'], 0, 1) ?>
                                         </div>
                                     <?php endif; ?>
-                                    <div class="min-w-0">
-                                        <button type="button" onclick="openQuickDetail('<?= $s['id_siswa'] ?>')" class="font-semibold text-gray-900 dark:text-gray-100 hover:text-brand-600 dark:hover:text-brand-400 transition-colors truncate block text-left focus-visible:outline-2 focus-visible:outline-brand-500 rounded" title="Klik untuk Quick Detail">
+
+                                    <div class="min-w-0 flex-1">
+                                        <button type="button"
+                                                onclick="openQuickDetail('<?= $s['id_siswa'] ?>')"
+                                                class="font-semibold text-gray-900 dark:text-gray-100 hover:text-brand-600 dark:hover:text-brand-400 transition-colors truncate block max-w-full lg:max-w-[180px] xl:max-w-[230px] text-left focus-visible:outline-2 focus-visible:outline-brand-500 rounded"
+                                                title="<?= esc($s['nama_lengkap']) ?> — Klik untuk Quick Detail">
                                             <?= esc($s['nama_lengkap']) ?>
                                         </button>
-                                        <span class="text-[11px] text-gray-500 dark:text-gray-400 font-mono block">
+                                        <span class="hidden lg:block text-[11px] text-gray-500 dark:text-gray-400 font-mono truncate">
                                             <?= esc($s['no_pendaftaran']) ?>
                                         </span>
                                     </div>
                                 </div>
                             </td>
 
-                            <!-- Phone Number -->
-                            <td class="py-3.5 px-3 whitespace-nowrap font-normal tabular-nums text-gray-600 dark:text-gray-300">
-                                <?= esc($displayHp) ?>
+                            <!-- 3. Asal Sekolah & Kontak (Mobile: Left Info Box | Desktop: Col 3) -->
+                            <td class="order-4 col-span-1 rounded-xl bg-gray-50/80 dark:bg-gray-800/40 p-2.5 lg:bg-transparent lg:dark:bg-transparent lg:rounded-none lg:p-0 lg:table-cell lg:py-3.5 lg:px-3 lg:align-middle min-w-0">
+                                <span class="lg:hidden block text-[10px] font-semibold uppercase tracking-wider text-gray-400 mb-1">Sekolah & Kontak</span>
+                                <div class="min-w-0">
+                                    <span class="text-gray-800 dark:text-gray-200 font-medium truncate block max-w-full lg:max-w-[160px] xl:max-w-[220px]"
+                                          title="<?= esc($originText) ?>">
+                                        <?= esc($originText) ?>
+                                    </span>
+                                    <span class="mt-0.5 flex items-center gap-1 text-[11px] text-gray-500 dark:text-gray-400 tabular-nums truncate">
+                                        <i class="fas fa-phone-alt text-[9px] text-gray-400 shrink-0" aria-hidden="true"></i>
+                                        <span><?= esc($displayHp) ?></span>
+                                    </span>
+                                </div>
                             </td>
 
-                            <!-- Origin School -->
-                            <td class="py-3.5 px-3 whitespace-nowrap">
-                                <span class="text-gray-800 dark:text-gray-200 font-medium truncate max-w-[160px] block" title="<?= esc($originText) ?>"><?= esc($originText) ?></span>
-                            </td>
-
-                            <!-- Amount / Tagihan -->
-                            <td class="py-3.5 px-3 whitespace-nowrap text-right tabular-nums">
-                                <span class="font-semibold text-gray-900 dark:text-gray-100">
+                            <!-- 4. Tagihan & Jumlah Item (Mobile: Right Info Box | Desktop: Col 4) -->
+                            <td class="order-5 col-span-1 rounded-xl bg-gray-50/80 dark:bg-gray-800/40 p-2.5 lg:bg-transparent lg:dark:bg-transparent lg:rounded-none lg:p-0 lg:table-cell lg:py-3.5 lg:px-3 lg:text-right lg:align-middle whitespace-nowrap tabular-nums">
+                                <span class="lg:hidden block text-[10px] font-semibold uppercase tracking-wider text-gray-400 mb-1">Tagihan</span>
+                                <div class="font-semibold text-gray-900 dark:text-gray-100">
                                     Rp <?= number_format($s['total_tagihan'] ?? 0, 0, ',', '.') ?>
+                                </div>
+                                <div class="mt-0.5 text-[11px] text-gray-500 dark:text-gray-400">
+                                    <?= (int)($s['jml_tagihan'] ?? 0) ?> item tagihan
+                                </div>
+                            </td>
+
+                            <!-- 5. Status & Tanggal Daftar (Mobile: Top-Right | Desktop: Col 5) -->
+                            <td class="order-2 col-span-1 flex items-center justify-end lg:table-cell lg:py-3.5 lg:px-3 lg:align-middle whitespace-nowrap">
+                                <div class="flex flex-col items-end lg:items-start">
+                                    <?php if ($s['status_verifikasi'] == 'Terverifikasi') : ?>
+                                        <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-600/20 dark:bg-emerald-500/10 dark:text-emerald-400 dark:ring-emerald-500/20">
+                                            <i class="far fa-circle-check text-[11px]" aria-hidden="true"></i> Terverifikasi
+                                        </span>
+                                    <?php elseif ($s['status_verifikasi'] == 'Ditolak') : ?>
+                                        <span class="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2.5 py-0.5 text-[11px] font-semibold text-rose-700 ring-1 ring-inset ring-rose-600/20 dark:bg-rose-500/10 dark:text-rose-400 dark:ring-rose-500/20">
+                                            <i class="far fa-circle-xmark text-[11px]" aria-hidden="true"></i> Ditolak
+                                        </span>
+                                    <?php else : ?>
+                                        <span class="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-700 ring-1 ring-inset ring-amber-600/20 dark:bg-amber-500/10 dark:text-amber-400 dark:ring-amber-500/20">
+                                            <i class="far fa-clock text-[11px]" aria-hidden="true"></i> Menunggu
+                                        </span>
+                                    <?php endif; ?>
+
+                                    <span class="hidden lg:block mt-1 text-[11px] text-gray-500 dark:text-gray-400 tabular-nums">
+                                        <?= esc($tglDaftar) ?>
+                                    </span>
+                                </div>
+                            </td>
+
+                            <!-- 6. Aksi (Mobile: Bottom Bar with Date + Buttons | Desktop: Col 6) -->
+                            <td class="order-6 col-span-2 pt-2 border-t border-gray-100 dark:border-gray-800/70 flex items-center justify-between lg:border-0 lg:pt-3.5 lg:table-cell lg:py-3.5 lg:pl-3 lg:pr-5 lg:text-right lg:align-middle whitespace-nowrap">
+                                <!-- Mobile Date Indicator -->
+                                <span class="lg:hidden inline-flex items-center gap-1.5 text-[11px] text-gray-500 dark:text-gray-400 tabular-nums">
+                                    <i class="far fa-calendar-alt text-[10px]" aria-hidden="true"></i>
+                                    <span><?= esc($tglDaftar) ?></span>
                                 </span>
-                            </td>
 
-                            <!-- Count / Item -->
-                            <td class="py-3.5 px-2.5 whitespace-nowrap text-center tabular-nums w-14">
-                                <span class="inline-flex items-center justify-center min-w-[24px] h-6 px-1.5 rounded-md bg-gray-100 dark:bg-gray-800 font-semibold text-gray-700 dark:text-gray-300 text-xs">
-                                    <?= (int)($s['jml_tagihan'] ?? 0) ?>
-                                </span>
-                            </td>
-
-                            <!-- Date -->
-                            <td class="py-3.5 px-3 whitespace-nowrap tabular-nums text-gray-600 dark:text-gray-400">
-                                <?= !empty($s['tgl_siswa']) ? date('d M Y', strtotime($s['tgl_siswa'])) : '-' ?>
-                            </td>
-
-                            <!-- Status Pill Badge -->
-                            <td class="py-3.5 px-3 whitespace-nowrap">
-                                <?php if ($s['status_verifikasi'] == 'Terverifikasi') : ?>
-                                    <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 border border-emerald-200/70 dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/20">
-                                        <i class="far fa-circle-check text-xs" aria-hidden="true"></i> Terverifikasi
-                                    </span>
-                                <?php elseif ($s['status_verifikasi'] == 'Ditolak') : ?>
-                                    <span class="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-700 border border-rose-200/70 dark:bg-rose-500/10 dark:text-rose-400 dark:border-rose-500/20">
-                                        <i class="far fa-circle-xmark text-xs" aria-hidden="true"></i> Ditolak
-                                    </span>
-                                <?php else : ?>
-                                    <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700 border border-amber-200/70 dark:bg-amber-500/10 dark:text-amber-400 dark:border-amber-500/20">
-                                        <i class="far fa-clock text-xs" aria-hidden="true"></i> Menunggu
-                                    </span>
-                                <?php endif; ?>
-                            </td>
-
-                            <!-- Action Buttons: [ Tagihan ] [ ... ] -->
-                            <td class="py-3.5 px-4 whitespace-nowrap text-right">
                                 <div class="inline-flex items-center gap-1.5 justify-end">
-                                    <!-- Tagihan Button -->
                                     <a href="<?= base_url('admin/pembiayaan/siswa/' . $s['id_siswa']) ?>"
-                                       class="inline-flex items-center gap-1.5 min-h-[34px] px-2.5 py-1 rounded-lg border border-gray-200 bg-white text-xs font-semibold text-gray-700 hover:bg-gray-50 hover:border-gray-300 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700 shadow-xs transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-brand-500"
+                                       class="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-gray-200 bg-white text-xs font-semibold text-gray-700 hover:bg-gray-50 hover:border-gray-300 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700 shadow-2xs transition-colors"
                                        title="Lihat Tagihan / Pembiayaan">
                                         <i class="fas fa-file-invoice text-[11px] text-gray-500 dark:text-gray-400" aria-hidden="true"></i>
                                         <span>Tagihan</span>
                                     </a>
 
-                                    <!-- More Actions Dropdown (Titik Tiga) -->
                                     <div class="relative inline-block text-left">
                                         <button type="button"
                                             onclick="toggleActionMenu(event, 'actionMenu-<?= $s['id_siswa'] ?>')"
                                             aria-label="Pilihan aksi lainnya untuk <?= esc($s['nama_lengkap']) ?>"
                                             aria-haspopup="menu"
-                                            class="inline-flex items-center justify-center h-[34px] w-[34px] rounded-lg border border-transparent text-gray-500 hover:text-gray-800 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-200 transition-colors focus-visible:outline-2 focus-visible:outline-brand-500"
+                                            class="inline-flex items-center justify-center h-8 w-8 rounded-lg border border-gray-200/80 lg:border-transparent text-gray-500 hover:text-gray-800 hover:bg-gray-100 dark:border-gray-700 lg:dark:border-transparent dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-200 transition-colors"
                                             title="Pilihan Aksi Lainnya">
                                             <i class="fas fa-ellipsis text-xs" aria-hidden="true"></i>
                                         </button>
 
-                                        <!-- Dropdown Menu Content -->
+                                        <!-- Dropdown Menu -->
                                         <div id="actionMenu-<?= $s['id_siswa'] ?>"
-                                             class="student-action-menu hidden absolute right-0 mt-1.5 w-52 rounded-xl border border-gray-100 bg-white p-1.5 shadow-xl dark:border-gray-800 dark:bg-gray-900 z-50 text-left divide-y divide-gray-100 dark:divide-gray-800">
+                                             class="student-action-menu hidden absolute right-0 mt-1.5 w-52 rounded-xl border border-gray-200/80 bg-white p-1.5 shadow-xl dark:border-gray-800 dark:bg-gray-900 z-50 text-left divide-y divide-gray-100 dark:divide-gray-800">
                                             <div class="py-1">
                                                 <button type="button"
                                                     onclick="openQuickDetail('<?= $s['id_siswa'] ?>')"
@@ -352,7 +391,8 @@ Calon Siswa
                                             </div>
 
                                             <div class="py-1">
-                                                <form action="<?= base_url('impersonate/start/' . $s['id_siswa']) ?>" method="POST" class="m-0 p-0" onsubmit="const r = prompt('Masukkan alasan impersonate siswa:'); if (!r || !r.trim()) return false; this.querySelector('[name=alasan]').value = r.trim();">
+                                                <form action="<?= base_url('impersonate/start/' . $s['id_siswa']) ?>" method="POST" class="m-0 p-0"
+                                                      onsubmit="const r = prompt('Masukkan alasan impersonate siswa:'); if (!r || !r.trim()) return false; this.querySelector('[name=alasan]').value = r.trim();">
                                                     <?= csrf_field() ?>
                                                     <input type="hidden" name="alasan" value="">
                                                     <button type="submit"
@@ -384,15 +424,14 @@ Calon Siswa
                         </tr>
                     <?php endforeach; ?>
                 <?php else : ?>
-                    <!-- Empty State -->
-                    <tr>
-                        <td colspan="9" class="py-12 px-6 text-center">
+                    <tr class="block lg:table-row">
+                        <td colspan="6" class="block lg:table-cell py-14 px-6 text-center">
                             <div class="flex flex-col items-center justify-center text-gray-400 dark:text-gray-500">
                                 <?php if (!empty($search)) : ?>
                                     <i class="fas fa-search-minus text-4xl mb-3 text-gray-300 dark:text-gray-700"></i>
                                     <p class="text-sm font-semibold text-gray-700 dark:text-gray-300">Pencarian Tidak Ditemukan</p>
                                     <p class="text-xs mt-0.5">Tidak ada siswa dengan kata kunci "<strong><?= esc($search) ?></strong>".</p>
-                                    <a href="<?= base_url('admin/siswa') ?>" class="mt-3 text-xs font-semibold text-brand-500 hover:underline">Clear Pencarian</a>
+                                    <a href="<?= base_url('admin/siswa') ?>" class="mt-3 text-xs font-semibold text-brand-500 hover:underline">Reset Pencarian</a>
                                 <?php else : ?>
                                     <i class="fas fa-inbox text-4xl mb-3 text-gray-300 dark:text-gray-700"></i>
                                     <p class="text-sm font-semibold text-gray-700 dark:text-gray-300">Belum Ada Data</p>
@@ -408,7 +447,7 @@ Calon Siswa
 
     <!-- Pagination -->
     <?php if (!empty($siswa)) : ?>
-        <div class="border-t border-gray-100 px-5 py-3.5 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/30 flex flex-col sm:flex-row justify-between items-center gap-3">
+        <div class="rounded-b-2xl border-t border-gray-100 px-4 py-3.5 sm:px-6 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/30 flex flex-col sm:flex-row justify-between items-center gap-3">
             <span class="text-xs text-gray-500 dark:text-gray-400">Menampilkan data calon peserta didik.</span>
             <div class="pagination-wrapper">
                 <?= $pager->links() ?>
@@ -417,45 +456,42 @@ Calon Siswa
     <?php endif; ?>
 </div>
 
-<!-- Floating Bulk Action Bar -->
-<div id="bulkActionBar" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 hidden transition-all duration-300 transform translate-y-10 opacity-0">
-    <div class="flex items-center gap-3 bg-gray-900/95 dark:bg-gray-800/95 backdrop-blur-md text-white px-5 py-3 rounded-2xl shadow-2xl border border-gray-700/50">
-        <div class="flex items-center gap-2 pr-3 border-r border-gray-700">
-            <span class="flex h-6 w-6 items-center justify-center rounded-full bg-brand-500 text-xs font-bold text-white" id="selectedCountBadge">0</span>
-            <span class="text-xs font-semibold text-gray-200 whitespace-nowrap">Siswa Terpilih</span>
+<!-- Responsive Floating Bulk Action Bar -->
+<div id="bulkActionBar" class="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 hidden w-[calc(100%-1.5rem)] sm:w-auto max-w-xl transition-all duration-300 transform translate-y-10 opacity-0">
+    <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 bg-gray-900/95 dark:bg-gray-800/95 backdrop-blur-md text-white px-4 py-2.5 sm:px-5 sm:py-3 rounded-2xl shadow-2xl border border-gray-700/60">
+        <div class="flex items-center gap-2 sm:pr-3 sm:border-r sm:border-gray-700">
+            <span class="flex h-6 min-w-[24px] px-1.5 items-center justify-center rounded-full bg-brand-500 text-xs font-bold text-white tabular-nums" id="selectedCountBadge">0</span>
+            <span class="text-xs font-semibold text-gray-200 whitespace-nowrap">Terpilih</span>
         </div>
 
-        <div class="flex items-center gap-2">
-            <!-- Verifikasi Massal -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
             <button type="button" onclick="openBulkVerifyModal()"
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-theme-xs transition-colors">
-                <i class="fas fa-check-double text-xs"></i>
-                <span>Verifikasi Massal</span>
+                    class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-colors">
+                <i class="fas fa-check-double text-[11px]"></i>
+                <span>Verifikasi</span>
             </button>
 
-            <!-- Cetak Kartu Massal -->
             <button type="button" onclick="executeBulkPrintCards()"
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold shadow-theme-xs transition-colors">
-                <i class="fas fa-id-card text-xs"></i>
-                <span>Cetak Kartu</span>
+                    class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold transition-colors">
+                <i class="fas fa-id-card text-[11px]"></i>
+                <span>Kartu</span>
             </button>
 
-            <!-- Hapus Massal -->
             <button type="button" onclick="openBulkDeleteModal()"
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-semibold shadow-theme-xs transition-colors">
-                <i class="fas fa-trash-alt text-xs"></i>
-                <span>Hapus Terpilih</span>
+                    class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-semibold transition-colors">
+                <i class="fas fa-trash-alt text-[11px]"></i>
+                <span>Hapus</span>
             </button>
 
-            <!-- Deselect All -->
             <button type="button" onclick="clearSelection()"
-                    class="p-1.5 rounded-xl text-gray-400 hover:text-white hover:bg-gray-800 transition-colors ml-1"
+                    class="p-1.5 rounded-xl text-gray-400 hover:text-white hover:bg-gray-800 transition-colors"
                     title="Batalkan Pilihan">
                 <i class="fas fa-times text-sm"></i>
             </button>
         </div>
     </div>
 </div>
+
 
 <!-- WhatsApp Modal -->
 <div id="whatsappModal" class="fixed inset-0 z-99999 hidden">
@@ -1535,16 +1571,36 @@ Calon Siswa
     function toggleActionMenu(e, menuId) {
         e.stopPropagation();
         const menu = document.getElementById(menuId);
-        if (!menu) return;
+        const btn = e.currentTarget;
+        if (!menu || !btn) return;
         const isHidden = menu.classList.contains('hidden');
 
         // Close all other student action menus
         document.querySelectorAll('.student-action-menu').forEach(m => m.classList.add('hidden'));
 
         if (isHidden) {
+            menu.style.position = 'fixed';
+            menu.style.right = 'auto';
+            menu.style.marginTop = '0';
             menu.classList.remove('hidden');
+
+            const btnRect = btn.getBoundingClientRect();
+            const menuH = menu.offsetHeight;
+            const menuW = menu.offsetWidth;
+            const spaceBelow = window.innerHeight - btnRect.bottom - 12;
+            const top = (spaceBelow < menuH && btnRect.top - menuH - 12 >= 12)
+                ? (btnRect.top - menuH - 6)
+                : Math.min(btnRect.bottom + 6, Math.max(12, window.innerHeight - menuH - 12));
+            const left = Math.max(12, Math.min(btnRect.right - menuW, window.innerWidth - menuW - 12));
+
+            menu.style.top = top + 'px';
+            menu.style.left = left + 'px';
         }
     }
+
+    window.addEventListener('scroll', function() {
+        document.querySelectorAll('.student-action-menu').forEach(m => m.classList.add('hidden'));
+    }, true);
 
     document.addEventListener('click', function(e) {
         if (!e.target.closest('.student-action-menu') && !e.target.closest('button[onclick^="toggleActionMenu"]')) {

@@ -33,14 +33,27 @@ if (!function_exists('generate_qr_base64')) {
 
         $ecc = $eccMap[strtoupper($eccLevel)] ?? ErrorCorrectionLevel::Medium;
 
-        $result = Builder::create()
-            ->data($data)
-            ->encoding(new Encoding('UTF-8'))
-            ->errorCorrectionLevel($ecc)
-            ->size($size)
-            ->margin($margin)
-            ->roundBlockSizeMode(RoundBlockSizeMode::Margin)
-            ->build();
+        // shortcut: suppress PHP 8.4 implicit-nullable E_DEPRECATED in endroid/qr-code v5; remove after upgrading to v6
+        $prevHandler = null;
+        $prevHandler = set_error_handler(static function (int $severity, string $message, string $file, int $line) use (&$prevHandler): bool {
+            if ($severity === E_DEPRECATED || $severity === E_USER_DEPRECATED) {
+                return true;
+            }
+            return $prevHandler ? (bool) $prevHandler($severity, $message, $file, $line) : false;
+        });
+
+        try {
+            $result = Builder::create()
+                ->data($data)
+                ->encoding(new Encoding('UTF-8'))
+                ->errorCorrectionLevel($ecc)
+                ->size($size)
+                ->margin($margin)
+                ->roundBlockSizeMode(RoundBlockSizeMode::Margin)
+                ->build();
+        } finally {
+            restore_error_handler();
+        }
 
         return $result->getDataUri();
     }

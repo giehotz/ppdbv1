@@ -20,67 +20,53 @@
 
         <div class="space-y-4">
             <!-- Alamat Jalan / RT / RW -->
-            <div>
-                <label class="mb-2 block text-xs font-bold text-gray-700 dark:text-gray-300">
-                    Alamat Jalan / RT / RW / Dusun / No. Rumah <span class="text-red-500">*</span>
-                </label>
-                <textarea name="alamat_siswa" rows="2" class="form-input-control border border-gray-300 dark:border-gray-600" placeholder="Contoh: Jl. Merdeka No. 45, RT 02 / RW 05, Dusun Sukamaju"><?= esc($siswa['alamat_siswa'] ?? '') ?></textarea>
+            <div class="fl-field">
+                <textarea id="al_alamat_siswa" name="alamat_siswa" rows="2" placeholder="contoh: Jl. Merdeka No. 45, RT 02 / RW 05"><?= esc($siswa['alamat_siswa'] ?? '') ?></textarea>
+                <label for="al_alamat_siswa">Alamat Jalan / RT / RW / Dusun <span class="text-red-500">*</span></label>
             </div>
 
             <!-- Cascading Region Grid -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 <!-- Provinsi -->
-                <div>
-                    <label class="mb-2 block text-xs font-bold text-gray-700 dark:text-gray-300">
-                        Provinsi <span class="text-red-500">*</span>
-                    </label>
-                    <select id="provinsi" name="prov" class="form-input-control border border-gray-300 dark:border-gray-600 cursor-pointer">
+                <div class="fl-field fl-field--no-icon">
+                    <select id="provinsi" name="prov" class="cursor-pointer">
                         <option value="">-- Memuat Provinsi --</option>
                     </select>
+                    <label for="provinsi">Provinsi <span class="text-red-500">*</span></label>
                     <input type="hidden" id="provinsi_id" value="">
                 </div>
 
                 <!-- Kabupaten / Kota -->
-                <div>
-                    <label class="mb-2 block text-xs font-bold text-gray-700 dark:text-gray-300">
-                        Kabupaten / Kota <span class="text-red-500">*</span>
-                    </label>
-                    <select id="kabupaten" name="kab" class="form-input-control border border-gray-300 dark:border-gray-600 cursor-pointer disabled:opacity-60" disabled>
+                <div class="fl-field fl-field--no-icon">
+                    <select id="kabupaten" name="kab" class="cursor-pointer" disabled>
                         <option value="">-- Pilih Provinsi Dahulu --</option>
                     </select>
+                    <label for="kabupaten">Kabupaten / Kota <span class="text-red-500">*</span></label>
                     <input type="hidden" id="kabupaten_id" value="">
                 </div>
 
                 <!-- Kecamatan -->
-                <div>
-                    <label class="mb-2 block text-xs font-bold text-gray-700 dark:text-gray-300">
-                        Kecamatan <span class="text-red-500">*</span>
-                    </label>
-                    <select id="kecamatan" name="kec" class="form-input-control border border-gray-300 dark:border-gray-600 cursor-pointer disabled:opacity-60" disabled>
+                <div class="fl-field fl-field--no-icon">
+                    <select id="kecamatan" name="kec" class="cursor-pointer" disabled>
                         <option value="">-- Pilih Kab/Kota Dahulu --</option>
                     </select>
+                    <label for="kecamatan">Kecamatan <span class="text-red-500">*</span></label>
                     <input type="hidden" id="kecamatan_id" value="">
                 </div>
 
                 <!-- Desa / Kelurahan -->
-                <div>
-                    <label class="mb-2 block text-xs font-bold text-gray-700 dark:text-gray-300">
-                        Desa / Kelurahan <span class="text-red-500">*</span>
-                    </label>
-                    <select id="kelurahan" name="desa" class="form-input-control border border-gray-300 dark:border-gray-600 cursor-pointer disabled:opacity-60" disabled>
+                <div class="fl-field fl-field--no-icon">
+                    <select id="kelurahan" name="desa" class="cursor-pointer" disabled>
                         <option value="">-- Pilih Kecamatan Dahulu --</option>
                     </select>
+                    <label for="kelurahan">Desa / Kelurahan <span class="text-red-500">*</span></label>
                 </div>
 
                 <!-- Kode Pos -->
-                <div>
-                    <label class="mb-2 block text-xs font-bold text-gray-700 dark:text-gray-300">
-                        Kode Pos
-                    </label>
-                    <div class="input-icon-wrapper">
-                        <span class="input-icon material-symbols-outlined">markunread_mailbox</span>
-                        <input type="text" name="kode_pos" value="<?= esc($siswa['kode_pos'] ?? '', 'attr') ?>" class="form-input-control border border-gray-300 dark:border-gray-600 font-mono" placeholder="5 digit kode pos">
-                    </div>
+                <div class="fl-field">
+                    <input type="text" id="al_kode_pos" name="kode_pos" value="<?= esc($siswa['kode_pos'] ?? '', 'attr') ?>" class="font-mono" placeholder="contoh: 35379">
+                    <label for="al_kode_pos">Kode Pos</label>
+                    <span class="material-symbols-outlined fl-icon">markunread_mailbox</span>
                 </div>
             </div>
         </div>
@@ -95,51 +81,39 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
             <!-- Jenis Tinggal -->
-            <div>
-                <label class="mb-2 block text-xs font-bold text-gray-700 dark:text-gray-300">
-                    Jenis Tempat Tinggal
-                </label>
-                <div class="input-icon-wrapper">
-                    <span class="input-icon material-symbols-outlined">apartment</span>
-                    <select name="jenis_tinggal" class="form-input-control border border-gray-300 dark:border-gray-600 cursor-pointer">
-                        <option value="">-- Pilih Jenis Tinggal --</option>
-                        <option value="Bersama Orang Tua" <?= ($siswa['jenis_tinggal'] ?? '') == 'Bersama Orang Tua' ? 'selected' : '' ?>>Bersama Orang Tua</option>
-                        <option value="Bersama Wali" <?= ($siswa['jenis_tinggal'] ?? '') == 'Bersama Wali' ? 'selected' : '' ?>>Bersama Wali</option>
-                        <option value="Kost" <?= ($siswa['jenis_tinggal'] ?? '') == 'Kost' ? 'selected' : '' ?>>Kost</option>
-                        <option value="Asrama" <?= ($siswa['jenis_tinggal'] ?? '') == 'Asrama' ? 'selected' : '' ?>>Asrama / Pesantren</option>
-                        <option value="Panti Asuhan" <?= ($siswa['jenis_tinggal'] ?? '') == 'Panti Asuhan' ? 'selected' : '' ?>>Panti Asuhan</option>
-                    </select>
-                </div>
+            <div class="fl-field">
+                <select id="al_jenis_tinggal" name="jenis_tinggal" class="cursor-pointer">
+                    <option value="">-- Pilih Jenis Tinggal --</option>
+                    <option value="Bersama Orang Tua" <?= ($siswa['jenis_tinggal'] ?? '') == 'Bersama Orang Tua' ? 'selected' : '' ?>>Bersama Orang Tua</option>
+                    <option value="Bersama Wali" <?= ($siswa['jenis_tinggal'] ?? '') == 'Bersama Wali' ? 'selected' : '' ?>>Bersama Wali</option>
+                    <option value="Kost" <?= ($siswa['jenis_tinggal'] ?? '') == 'Kost' ? 'selected' : '' ?>>Kost</option>
+                    <option value="Asrama" <?= ($siswa['jenis_tinggal'] ?? '') == 'Asrama' ? 'selected' : '' ?>>Asrama / Pesantren</option>
+                    <option value="Panti Asuhan" <?= ($siswa['jenis_tinggal'] ?? '') == 'Panti Asuhan' ? 'selected' : '' ?>>Panti Asuhan</option>
+                </select>
+                <label for="al_jenis_tinggal">Jenis Tempat Tinggal</label>
+                <span class="material-symbols-outlined fl-icon">apartment</span>
             </div>
 
             <!-- Jarak Rumah ke Sekolah -->
-            <div>
-                <label class="mb-2 block text-xs font-bold text-gray-700 dark:text-gray-300">
-                    Jarak ke Sekolah (km)
-                </label>
-                <div class="input-icon-wrapper">
-                    <span class="input-icon material-symbols-outlined">straighten</span>
-                    <input type="number" name="jarak" value="<?= esc($siswa['jarak'] ?? '', 'attr') ?>" step="0.1" min="0" class="form-input-control border border-gray-300 dark:border-gray-600" placeholder="Contoh: 2.5">
-                </div>
+            <div class="fl-field">
+                <input type="number" id="al_jarak" name="jarak" value="<?= esc($siswa['jarak'] ?? '', 'attr') ?>" step="0.1" min="0" placeholder="contoh: 2.5">
+                <label for="al_jarak">Jarak ke Sekolah (km)</label>
+                <span class="material-symbols-outlined fl-icon">straighten</span>
             </div>
 
             <!-- Moda Transportasi -->
-            <div>
-                <label class="mb-2 block text-xs font-bold text-gray-700 dark:text-gray-300">
-                    Moda Transportasi Utama
-                </label>
-                <div class="input-icon-wrapper">
-                    <span class="input-icon material-symbols-outlined">directions_bike</span>
-                    <select name="trans" class="form-input-control border border-gray-300 dark:border-gray-600 cursor-pointer">
-                        <option value="">-- Pilih Transportasi --</option>
-                        <option value="Jalan Kaki" <?= ($siswa['trans'] ?? '') == 'Jalan Kaki' ? 'selected' : '' ?>>Jalan Kaki</option>
-                        <option value="Sepeda" <?= ($siswa['trans'] ?? '') == 'Sepeda' ? 'selected' : '' ?>>Sepeda</option>
-                        <option value="Motor" <?= ($siswa['trans'] ?? '') == 'Motor' ? 'selected' : '' ?>>Sepeda Motor</option>
-                        <option value="Mobil" <?= ($siswa['trans'] ?? '') == 'Mobil' ? 'selected' : '' ?>>Mobil Pribadi</option>
-                        <option value="Angkutan Umum" <?= ($siswa['trans'] ?? '') == 'Angkutan Umum' ? 'selected' : '' ?>>Angkutan Umum</option>
-                        <option value="Lainnya" <?= ($siswa['trans'] ?? '') == 'Lainnya' ? 'selected' : '' ?>>Lainnya</option>
-                    </select>
-                </div>
+            <div class="fl-field">
+                <select id="al_trans" name="trans" class="cursor-pointer">
+                    <option value="">-- Pilih Transportasi --</option>
+                    <option value="Jalan Kaki" <?= ($siswa['trans'] ?? '') == 'Jalan Kaki' ? 'selected' : '' ?>>Jalan Kaki</option>
+                    <option value="Sepeda" <?= ($siswa['trans'] ?? '') == 'Sepeda' ? 'selected' : '' ?>>Sepeda</option>
+                    <option value="Motor" <?= ($siswa['trans'] ?? '') == 'Motor' ? 'selected' : '' ?>>Sepeda Motor</option>
+                    <option value="Mobil" <?= ($siswa['trans'] ?? '') == 'Mobil' ? 'selected' : '' ?>>Mobil Pribadi</option>
+                    <option value="Angkutan Umum" <?= ($siswa['trans'] ?? '') == 'Angkutan Umum' ? 'selected' : '' ?>>Angkutan Umum</option>
+                    <option value="Lainnya" <?= ($siswa['trans'] ?? '') == 'Lainnya' ? 'selected' : '' ?>>Lainnya</option>
+                </select>
+                <label for="al_trans">Moda Transportasi Utama</label>
+                <span class="material-symbols-outlined fl-icon">directions_bike</span>
             </div>
         </div>
     </div>

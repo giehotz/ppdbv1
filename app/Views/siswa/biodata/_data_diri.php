@@ -45,101 +45,72 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
             <!-- NISN (Readonly) -->
             <div>
-                <label class="mb-2 flex items-center justify-between text-xs font-bold text-gray-700 dark:text-gray-300">
-                    <span>NISN <span class="text-red-500">*</span></span>
-                    <span class="inline-flex items-center gap-0.5 text-[10px] font-semibold text-gray-400 dark:text-gray-500">
-                        <span class="material-symbols-outlined text-xs">lock</span> Terkunci Otomatis
-                    </span>
-                </label>
-                <div class="input-icon-wrapper">
-                    <span class="input-icon material-symbols-outlined">tag</span>
-                    <input type="text" name="nisn" value="<?= esc($siswa['nisn'] ?? '', 'attr') ?>" class="form-input-control border border-gray-300 dark:border-gray-600 font-mono font-bold text-gray-500 dark:text-gray-400 bg-gray-50 dark:bg-gray-800/80 cursor-not-allowed" readonly>
+                <div class="fl-field">
+                    <input type="text" id="dd_nisn" name="nisn" value="<?= esc($siswa['nisn'] ?? '', 'attr') ?>" class="font-mono font-bold" placeholder=" " readonly>
+                    <label for="dd_nisn">NISN <span class="text-red-500">*</span></label>
+                    <span class="material-symbols-outlined fl-icon">tag</span>
                 </div>
+                <p class="mt-1 inline-flex items-center gap-0.5 text-[10px] font-semibold text-gray-400 dark:text-gray-500">
+                    <span class="material-symbols-outlined text-xs">lock</span> Terkunci Otomatis
+                </p>
             </div>
 
             <!-- NIK -->
-            <div>
-                <label class="mb-2 block text-xs font-bold text-gray-700 dark:text-gray-300">
-                    NIK (Nomor Induk Kependudukan) <span class="text-red-500">*</span>
-                </label>
-                <div class="input-icon-wrapper">
-                    <span class="input-icon material-symbols-outlined">credit_card</span>
-                    <input type="text" name="nik" value="<?= esc($siswa['nik'] ?? '', 'attr') ?>" maxlength="16" class="form-input-control border border-gray-300 dark:border-gray-600 font-mono" placeholder="16 digit NIK sesuai KK">
-                </div>
+            <div class="fl-field">
+                <input type="text" id="dd_nik" name="nik" value="<?= esc($siswa['nik'] ?? '', 'attr') ?>" maxlength="16" class="font-mono" placeholder="contoh: 1806010101010001">
+                <label for="dd_nik">NIK (16 Digit) <span class="text-red-500">*</span></label>
+                <span class="material-symbols-outlined fl-icon">credit_card</span>
             </div>
 
             <!-- Nama Lengkap Siswa -->
-            <div class="md:col-span-2">
-                <label class="mb-2 block text-xs font-bold text-gray-700 dark:text-gray-300">
-                    Nama Lengkap Siswa <span class="text-red-500">*</span>
-                </label>
-                <div class="input-icon-wrapper">
-                    <span class="input-icon material-symbols-outlined">person</span>
-                    <input type="text" name="nama_lengkap" value="<?= esc($siswa['nama_lengkap'] ?? '', 'attr') ?>" class="form-input-control border border-gray-300 dark:border-gray-600 font-medium" placeholder="Nama lengkap sesuai akta kelahiran / ijazah">
-                </div>
+            <div class="md:col-span-2 fl-field">
+                <input type="text" id="dd_nama_lengkap" name="nama_lengkap" value="<?= esc($siswa['nama_lengkap'] ?? '', 'attr') ?>" class="font-medium" placeholder="contoh: Budi Santoso">
+                <label for="dd_nama_lengkap">Nama Lengkap Siswa <span class="text-red-500">*</span></label>
+                <span class="material-symbols-outlined fl-icon">person</span>
             </div>
 
             <!-- Jenis Kelamin -->
-            <div>
-                <label class="mb-2 block text-xs font-bold text-gray-700 dark:text-gray-300">
-                    Jenis Kelamin <span class="text-red-500">*</span>
-                </label>
-                <div class="input-icon-wrapper">
-                    <span class="input-icon material-symbols-outlined">wc</span>
-                    <select name="jk" class="form-input-control border border-gray-300 dark:border-gray-600 cursor-pointer">
-                        <option value="">-- Pilih Jenis Kelamin --</option>
-                        <option value="L" <?= ($siswa['jk'] ?? '') == 'L' ? 'selected' : '' ?>>Laki-laki</option>
-                        <option value="P" <?= ($siswa['jk'] ?? '') == 'P' ? 'selected' : '' ?>>Perempuan</option>
-                    </select>
-                </div>
+            <div class="fl-field">
+                <select id="dd_jk" name="jk" class="cursor-pointer">
+                    <option value="">-- Pilih Jenis Kelamin --</option>
+                    <option value="L" <?= ($siswa['jk'] ?? '') == 'L' ? 'selected' : '' ?>>Laki-laki</option>
+                    <option value="P" <?= ($siswa['jk'] ?? '') == 'P' ? 'selected' : '' ?>>Perempuan</option>
+                </select>
+                <label for="dd_jk">Jenis Kelamin <span class="text-red-500">*</span></label>
+                <span class="material-symbols-outlined fl-icon">wc</span>
             </div>
 
             <!-- Agama -->
-            <div>
-                <label class="mb-2 block text-xs font-bold text-gray-700 dark:text-gray-300">
-                    Agama <span class="text-red-500">*</span>
-                </label>
-                <div class="input-icon-wrapper">
-                    <span class="input-icon material-symbols-outlined">menu_book</span>
-                    <select name="agama" class="form-input-control border border-gray-300 dark:border-gray-600 cursor-pointer">
-                        <option value="">-- Pilih Agama --</option>
-                        <option value="Islam" <?= ($siswa['agama'] ?? '') == 'Islam' ? 'selected' : '' ?>>Islam</option>
-                        <option value="Kristen" <?= ($siswa['agama'] ?? '') == 'Kristen' ? 'selected' : '' ?>>Kristen</option>
-                        <option value="Katolik" <?= ($siswa['agama'] ?? '') == 'Katolik' ? 'selected' : '' ?>>Katolik</option>
-                        <option value="Hindu" <?= ($siswa['agama'] ?? '') == 'Hindu' ? 'selected' : '' ?>>Hindu</option>
-                        <option value="Buddha" <?= ($siswa['agama'] ?? '') == 'Buddha' ? 'selected' : '' ?>>Buddha</option>
-                        <option value="Konghucu" <?= ($siswa['agama'] ?? '') == 'Konghucu' ? 'selected' : '' ?>>Konghucu</option>
-                    </select>
-                </div>
+            <div class="fl-field">
+                <select id="dd_agama" name="agama" class="cursor-pointer">
+                    <option value="">-- Pilih Agama --</option>
+                    <option value="Islam" <?= ($siswa['agama'] ?? '') == 'Islam' ? 'selected' : '' ?>>Islam</option>
+                    <option value="Kristen" <?= ($siswa['agama'] ?? '') == 'Kristen' ? 'selected' : '' ?>>Kristen</option>
+                    <option value="Katolik" <?= ($siswa['agama'] ?? '') == 'Katolik' ? 'selected' : '' ?>>Katolik</option>
+                    <option value="Hindu" <?= ($siswa['agama'] ?? '') == 'Hindu' ? 'selected' : '' ?>>Hindu</option>
+                    <option value="Buddha" <?= ($siswa['agama'] ?? '') == 'Buddha' ? 'selected' : '' ?>>Buddha</option>
+                    <option value="Konghucu" <?= ($siswa['agama'] ?? '') == 'Konghucu' ? 'selected' : '' ?>>Konghucu</option>
+                </select>
+                <label for="dd_agama">Agama <span class="text-red-500">*</span></label>
+                <span class="material-symbols-outlined fl-icon">menu_book</span>
             </div>
 
             <!-- Tempat Lahir -->
-            <div>
-                <label class="mb-2 block text-xs font-bold text-gray-700 dark:text-gray-300">
-                    Tempat Lahir <span class="text-red-500">*</span>
-                </label>
-                <div class="input-icon-wrapper">
-                    <span class="input-icon material-symbols-outlined">location_city</span>
-                    <input type="text" name="tempat_lahir" value="<?= esc($siswa['tempat_lahir'] ?? '', 'attr') ?>" class="form-input-control border border-gray-300 dark:border-gray-600" placeholder="Kota / Kabupaten Kelahiran">
-                </div>
+            <div class="fl-field">
+                <input type="text" id="dd_tempat_lahir" name="tempat_lahir" value="<?= esc($siswa['tempat_lahir'] ?? '', 'attr') ?>" placeholder="contoh: Tanggamus">
+                <label for="dd_tempat_lahir">Tempat Lahir <span class="text-red-500">*</span></label>
+                <span class="material-symbols-outlined fl-icon">location_city</span>
             </div>
 
             <!-- Tanggal Lahir -->
-            <div>
-                <label class="mb-2 block text-xs font-bold text-gray-700 dark:text-gray-300">
-                    Tanggal Lahir <span class="text-red-500">*</span>
-                </label>
-                <div class="relative">
-                    <input type="text" 
-                           name="tgl_lahir" 
-                           id="tgl_lahir" 
-                           value="<?= (!empty($siswa['tgl_lahir']) && $siswa['tgl_lahir'] !== '0000-00-00') ? esc($siswa['tgl_lahir'], 'attr') : '' ?>" 
-                           placeholder="Pilih tanggal lahir" 
-                           class="datepicker-siswa form-input-control border border-gray-300 dark:border-gray-600 pr-11 cursor-pointer">
-                    <span class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500">
-                        <span class="material-symbols-outlined text-lg">calendar_month</span>
-                    </span>
-                </div>
+            <div class="fl-field fl-field--no-icon fl-field--pw">
+                <input type="text" name="tgl_lahir" id="tgl_lahir"
+                       value="<?= (!empty($siswa['tgl_lahir']) && $siswa['tgl_lahir'] !== '0000-00-00') ? esc($siswa['tgl_lahir'], 'attr') : '' ?>"
+                       placeholder="contoh: 2010-05-17" class="datepicker-siswa cursor-pointer">
+                <label for="tgl_lahir">Tanggal Lahir <span class="text-red-500">*</span></label>
+                <span class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500">
+                    <span class="material-symbols-outlined text-lg">calendar_month</span>
+                </span>
             </div>
         </div>
     </div>
@@ -153,26 +124,17 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
             <!-- No. HP / WhatsApp Siswa -->
-            <div>
-                <label class="mb-2 flex items-center justify-between text-xs font-bold text-gray-700 dark:text-gray-300">
-                    <span>No. HP / WhatsApp Siswa</span>
-                    <span class="text-[10px] text-gray-400 dark:text-gray-500 font-normal">Aktif WhatsApp</span>
-                </label>
-                <div class="input-icon-wrapper">
-                    <span class="input-icon material-symbols-outlined">chat</span>
-                    <input type="text" name="no_hp_siswa" value="<?= esc($siswa['no_hp_siswa'] ?? '', 'attr') ?>" class="form-input-control border border-gray-300 dark:border-gray-600 font-mono" placeholder="08xxxxxxxxxx">
-                </div>
+            <div class="fl-field">
+                <input type="text" id="dd_no_hp_siswa" name="no_hp_siswa" value="<?= esc($siswa['no_hp_siswa'] ?? '', 'attr') ?>" class="font-mono" placeholder="contoh: 081234567890">
+                <label for="dd_no_hp_siswa">No. HP / WhatsApp Siswa</label>
+                <span class="material-symbols-outlined fl-icon">chat</span>
             </div>
 
             <!-- Email Siswa / Ortu -->
-            <div>
-                <label class="mb-2 block text-xs font-bold text-gray-700 dark:text-gray-300">
-                    Email Siswa / Orang Tua
-                </label>
-                <div class="input-icon-wrapper">
-                    <span class="input-icon material-symbols-outlined">mail</span>
-                    <input type="email" name="email" value="<?= esc($siswa['email'] ?? '', 'attr') ?>" class="form-input-control border border-gray-300 dark:border-gray-600" placeholder="nama@email.com">
-                </div>
+            <div class="fl-field">
+                <input type="email" id="dd_email" name="email" value="<?= esc($siswa['email'] ?? '', 'attr') ?>" placeholder="contoh: nama@email.com">
+                <label for="dd_email">Email Siswa / Orang Tua</label>
+                <span class="material-symbols-outlined fl-icon">mail</span>
             </div>
         </div>
     </div>
@@ -186,32 +148,26 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
             <!-- Status dalam Keluarga -->
-            <div>
-                <label class="mb-2 block text-xs font-bold text-gray-700 dark:text-gray-300">
-                    Status dalam Keluarga
-                </label>
-                <select name="status_keluarga" class="form-input-control border border-gray-300 dark:border-gray-600 cursor-pointer">
+            <div class="fl-field fl-field--no-icon">
+                <select id="dd_status_keluarga" name="status_keluarga" class="cursor-pointer">
                     <option value="">-- Pilih Status --</option>
                     <option value="Anak Kandung" <?= ($siswa['status_keluarga'] ?? '') == 'Anak Kandung' ? 'selected' : '' ?>>Anak Kandung</option>
                     <option value="Anak Tiri" <?= ($siswa['status_keluarga'] ?? '') == 'Anak Tiri' ? 'selected' : '' ?>>Anak Tiri</option>
                     <option value="Anak Angkat" <?= ($siswa['status_keluarga'] ?? '') == 'Anak Angkat' ? 'selected' : '' ?>>Anak Angkat</option>
                 </select>
+                <label for="dd_status_keluarga">Status dalam Keluarga</label>
             </div>
 
             <!-- Anak Ke- -->
-            <div>
-                <label class="mb-2 block text-xs font-bold text-gray-700 dark:text-gray-300">
-                    Anak Ke-
-                </label>
-                <input type="number" name="anak_ke" value="<?= esc($siswa['anak_ke'] ?? '', 'attr') ?>" min="1" class="form-input-control border border-gray-300 dark:border-gray-600" placeholder="Contoh: 1">
+            <div class="fl-field fl-field--no-icon">
+                <input type="number" id="dd_anak_ke" name="anak_ke" value="<?= esc($siswa['anak_ke'] ?? '', 'attr') ?>" min="1" placeholder="contoh: 1">
+                <label for="dd_anak_ke">Anak Ke-</label>
             </div>
 
             <!-- Jumlah Saudara -->
-            <div>
-                <label class="mb-2 block text-xs font-bold text-gray-700 dark:text-gray-300">
-                    Jumlah Saudara Kandung
-                </label>
-                <input type="number" name="jml_saudara" value="<?= esc($siswa['jml_saudara'] ?? '', 'attr') ?>" min="0" class="form-input-control border border-gray-300 dark:border-gray-600" placeholder="Contoh: 2">
+            <div class="fl-field fl-field--no-icon">
+                <input type="number" id="dd_jml_saudara" name="jml_saudara" value="<?= esc($siswa['jml_saudara'] ?? '', 'attr') ?>" min="0" placeholder="contoh: 2">
+                <label for="dd_jml_saudara">Jumlah Saudara Kandung</label>
             </div>
         </div>
     </div>
@@ -225,49 +181,37 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
             <!-- Hobi -->
-            <div>
-                <label class="mb-2 block text-xs font-bold text-gray-700 dark:text-gray-300">
-                    Hobi / Minat
-                </label>
-                <div class="input-icon-wrapper">
-                    <span class="input-icon material-symbols-outlined">sports_soccer</span>
-                    <input type="text" name="hobi" value="<?= esc($siswa['hobi'] ?? '', 'attr') ?>" class="form-input-control border border-gray-300 dark:border-gray-600" placeholder="Membaca, Olahraga, Menggambar, dll.">
-                </div>
+            <div class="fl-field">
+                <input type="text" id="dd_hobi" name="hobi" value="<?= esc($siswa['hobi'] ?? '', 'attr') ?>" placeholder="contoh: Membaca, Olahraga">
+                <label for="dd_hobi">Hobi / Minat</label>
+                <span class="material-symbols-outlined fl-icon">sports_soccer</span>
             </div>
 
             <!-- Cita-cita -->
-            <div>
-                <label class="mb-2 block text-xs font-bold text-gray-700 dark:text-gray-300">
-                    Cita-cita
-                </label>
-                <div class="input-icon-wrapper">
-                    <span class="input-icon material-symbols-outlined">rocket_launch</span>
-                    <input type="text" name="cita" value="<?= esc($siswa['cita'] ?? '', 'attr') ?>" class="form-input-control border border-gray-300 dark:border-gray-600" placeholder="Dokter, Guru, Insinyur, dll.">
-                </div>
+            <div class="fl-field">
+                <input type="text" id="dd_cita" name="cita" value="<?= esc($siswa['cita'] ?? '', 'attr') ?>" placeholder="contoh: Dokter, Guru">
+                <label for="dd_cita">Cita-cita</label>
+                <span class="material-symbols-outlined fl-icon">rocket_launch</span>
             </div>
 
             <!-- Pernah PAUD? -->
-            <div>
-                <label class="mb-2 block text-xs font-bold text-gray-700 dark:text-gray-300">
-                    Pernah PAUD?
-                </label>
-                <select name="paud" class="form-input-control border border-gray-300 dark:border-gray-600 cursor-pointer">
+            <div class="fl-field fl-field--no-icon">
+                <select id="dd_paud" name="paud" class="cursor-pointer">
                     <option value="">-- Pilih --</option>
                     <option value="Ya" <?= ($siswa['paud'] ?? '') == 'Ya' ? 'selected' : '' ?>>Ya, Pernah</option>
                     <option value="Tidak" <?= ($siswa['paud'] ?? '') == 'Tidak' ? 'selected' : '' ?>>Tidak</option>
                 </select>
+                <label for="dd_paud">Pernah PAUD?</label>
             </div>
 
             <!-- Pernah TK / RA? -->
-            <div>
-                <label class="mb-2 block text-xs font-bold text-gray-700 dark:text-gray-300">
-                    Pernah TK / RA?
-                </label>
-                <select name="tk" class="form-input-control border border-gray-300 dark:border-gray-600 cursor-pointer">
+            <div class="fl-field fl-field--no-icon">
+                <select id="dd_tk" name="tk" class="cursor-pointer">
                     <option value="">-- Pilih --</option>
                     <option value="Ya" <?= ($siswa['tk'] ?? '') == 'Ya' ? 'selected' : '' ?>>Ya, Pernah</option>
                     <option value="Tidak" <?= ($siswa['tk'] ?? '') == 'Tidak' ? 'selected' : '' ?>>Tidak</option>
                 </select>
+                <label for="dd_tk">Pernah TK / RA?</label>
             </div>
         </div>
     </div>

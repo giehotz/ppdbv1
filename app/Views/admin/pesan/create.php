@@ -81,22 +81,16 @@ Tulis Pesan Baru
                     </select>
                 </div>
 
-                <div>
-                    <label for="subjek" class="mb-2 block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300">
-                        Subjek Pesan <span class="text-red-500">*</span>
-                    </label>
+                <div class="fl-field fl-field--no-icon">
                     <input type="text" name="subjek" id="subjek" value="<?= old('subjek') ?>" required
-                           placeholder="Contoh: Permintaan Perbaikan Berkas KK / Foto"
-                           class="w-full rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-sm text-gray-900 dark:text-white px-4 py-2.5 shadow-theme-xs focus:border-brand-300 focus:ring-brand-500 outline-none">
+                           placeholder="contoh: Perbaikan Berkas KK / Foto">
+                    <label for="subjek">Subjek Pesan <span class="text-red-500">*</span></label>
                 </div>
 
-                <div>
-                    <label for="isi_pesan" class="mb-2 block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300">
-                        Isi Pesan <span class="text-red-500">*</span>
-                    </label>
+                <div class="fl-field">
                     <textarea name="isi_pesan" id="isi_pesan" rows="6" required
-                              placeholder="Tuliskan isi pesan secara jelas untuk siswa..."
-                              class="w-full rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-sm text-gray-900 dark:text-white px-4 py-2.5 shadow-theme-xs focus:border-brand-300 focus:ring-brand-500 outline-none leading-relaxed"><?= old('isi_pesan') ?></textarea>
+                              placeholder="contoh: Tuliskan instruksi atau konfirmasi untuk siswa..."><?= old('isi_pesan') ?></textarea>
+                    <label for="isi_pesan">Isi Pesan <span class="text-red-500">*</span></label>
                 </div>
             </div>
 

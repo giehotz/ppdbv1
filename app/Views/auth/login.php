@@ -46,33 +46,25 @@
             <?= csrf_field() ?>
 
             <!-- Username / NISN -->
-            <div>
-                <label class="block text-gray-700 dark:text-gray-300 text-xs font-bold uppercase tracking-wider mb-2" for="username">
-                    Username / NISN / Email
-                </label>
-                <div class="relative">
-                    <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-lg pointer-events-none">person</span>
-                    <input class="w-full pl-11 pr-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-gray-50/60 dark:bg-gray-800/60 text-gray-900 dark:text-white text-sm focus:outline-none focus:border-brand-300 focus:ring-4 focus:ring-brand-500/10 transition-all placeholder:text-gray-400 shadow-theme-xs"
-                           id="username" name="username" type="text" placeholder="Masukkan ID atau NISN Anda" required autocomplete="username" autofocus>
-                </div>
+            <div class="fl-field">
+                <input id="username" name="username" type="text" placeholder="contoh: 0071234567 atau email" required autocomplete="username" autofocus>
+                <label for="username">Username / NISN / Email</label>
+                <span class="material-symbols-outlined fl-icon">person</span>
             </div>
 
             <!-- Password -->
             <div>
-                <div class="flex items-center justify-between mb-2">
-                    <label class="block text-gray-700 dark:text-gray-300 text-xs font-bold uppercase tracking-wider" for="password">
-                        Password
-                    </label>
-                    <button type="button" onclick="openForgotModal()" class="text-xs text-red-500 hover:text-red-600 dark:text-red-400 font-semibold transition-colors">
-                        Lupa Password?
+                <div class="fl-field fl-field--pw">
+                    <input id="password" name="password" type="password" placeholder="masukkan password akun" required autocomplete="current-password">
+                    <label for="password">Password</label>
+                    <span class="material-symbols-outlined fl-icon">lock</span>
+                    <button type="button" onclick="togglePassword('password', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 p-1 flex items-center justify-center transition-colors focus:outline-none z-10" title="Lihat Password">
+                        <span class="material-symbols-outlined text-lg">visibility_off</span>
                     </button>
                 </div>
-                <div class="relative">
-                    <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-lg pointer-events-none">lock</span>
-                    <input class="w-full pl-11 pr-12 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-gray-50/60 dark:bg-gray-800/60 text-gray-900 dark:text-white text-sm focus:outline-none focus:border-brand-300 focus:ring-4 focus:ring-brand-500/10 transition-all placeholder:text-gray-400 shadow-theme-xs"
-                           id="password" name="password" type="password" placeholder="••••••••••••" required autocomplete="current-password">
-                    <button type="button" onclick="togglePassword('password', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 p-1 flex items-center justify-center transition-colors focus:outline-none" title="Lihat Password">
-                        <span class="material-symbols-outlined text-lg">visibility_off</span>
+                <div class="flex justify-end mt-1.5">
+                    <button type="button" onclick="openForgotModal()" class="text-xs text-red-500 hover:text-red-600 dark:text-red-400 font-semibold transition-colors">
+                        Lupa Password?
                     </button>
                 </div>
             </div>
@@ -127,17 +119,17 @@
                         </p>
 
                         <div class="space-y-4">
-                            <div>
-                                <label class="block text-gray-700 dark:text-gray-300 text-xs font-bold uppercase tracking-wider mb-1.5" for="fw-nama">Nama Lengkap</label>
-                                <input type="text" id="fw-nama" name="nama" class="w-full px-4 py-2.5 bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white text-sm focus:outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 transition-all placeholder:text-gray-400" placeholder="Sesuai akta / KK" required>
+                            <div class="fl-field fl-field--no-icon">
+                                <input type="text" id="fw-nama" name="nama" placeholder="contoh: Budi Santoso" required>
+                                <label for="fw-nama">Nama Lengkap</label>
                             </div>
-                            <div>
-                                <label class="block text-gray-700 dark:text-gray-300 text-xs font-bold uppercase tracking-wider mb-1.5" for="fw-nik">NIK (16 Digit Angka)</label>
-                                <input type="text" id="fw-nik" name="nik" class="w-full px-4 py-2.5 bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white text-sm focus:outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 transition-all placeholder:text-gray-400 font-mono" placeholder="Contoh: 1806xxxxxxxxxxxx" maxlength="16" pattern="[0-9]{16}" title="NIK harus berupa 16 digit angka" required>
+                            <div class="fl-field fl-field--no-icon">
+                                <input type="text" id="fw-nik" name="nik" class="font-mono" placeholder="contoh: 1806010101010001" maxlength="16" pattern="[0-9]{16}" title="NIK harus berupa 16 digit angka" required>
+                                <label for="fw-nik">NIK (16 Digit Angka)</label>
                             </div>
-                            <div>
-                                <label class="block text-gray-700 dark:text-gray-300 text-xs font-bold uppercase tracking-wider mb-1.5" for="fw-no-hp">Nomor HP Terdaftar (Siswa / Orang Tua)</label>
-                                <input type="text" id="fw-no-hp" name="no_hp" class="w-full px-4 py-2.5 bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white text-sm focus:outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 transition-all placeholder:text-gray-400 font-mono" placeholder="Contoh: 0812xxxxxxxx" required>
+                            <div class="fl-field fl-field--no-icon">
+                                <input type="text" id="fw-no-hp" name="no_hp" class="font-mono" placeholder="contoh: 081234567890" required>
+                                <label for="fw-no-hp">Nomor HP Terdaftar</label>
                             </div>
                         </div>
                     </div>

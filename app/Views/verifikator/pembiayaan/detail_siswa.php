@@ -10,8 +10,71 @@ Pembiayaan - <?= esc($siswa['nama_lengkap']) ?>
 
 <?= $this->section('content') ?>
 
-<!-- Back Navigation & Action Bar -->
-<div class="mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+<?php
+$sisaTagihan = max(0, $totalTagihan - $totalLunas);
+$persenLunas = $totalTagihan > 0 ? min(100, (int) round(($totalLunas / $totalTagihan) * 100)) : 0;
+?>
+
+<style>
+.pembiayaan-table-region:focus {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+.pembiayaan-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+@media (max-width: 767px) {
+    .pembiayaan-table thead {
+        display: none;
+    }
+    .pembiayaan-table tbody,
+    .pembiayaan-table tr,
+    .pembiayaan-table td {
+        display: block;
+        width: 100%;
+    }
+    .pembiayaan-table tr {
+        margin-bottom: 0.75rem;
+        border: 1px solid rgb(229 231 235);
+        border-radius: 1rem;
+        padding: 0.875rem 1rem;
+        background: #ffffff;
+    }
+    .dark .pembiayaan-table tr {
+        border-color: rgb(55 65 81);
+        background: rgba(255, 255, 255, 0.03);
+    }
+    .pembiayaan-table td {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.375rem 0;
+        border: 0 !important;
+        text-align: right;
+    }
+    .pembiayaan-table td::before {
+        content: attr(data-label);
+        font-size: 0.6875rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: rgb(107 114 128);
+        text-align: left;
+        flex-shrink: 0;
+    }
+    .pembiayaan-table td.td-stack-mobile {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: left;
+    }
+}
+</style>
+
+<!-- Back Navigation & Quick Action Bar -->
+<div class="mb-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
     <a href="<?= base_url('verifikator/pembiayaan') ?>"
        class="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-xs font-semibold text-gray-700 shadow-theme-xs hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700 transition active:scale-[0.97]">
         <span class="material-symbols-outlined text-base">arrow_back</span>
@@ -22,98 +85,110 @@ Pembiayaan - <?= esc($siswa['nama_lengkap']) ?>
         <a href="<?= base_url('verifikator/pembiayaan/siswa/' . $siswa['id_siswa'] . '/kuitansi') ?>" target="_blank"
            class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-5 py-2.5 text-xs font-bold text-white shadow-theme-xs transition active:scale-[0.97]">
             <span class="material-symbols-outlined text-base">print</span>
-            <span>Cetak Kuitansi Resmi PDF</span>
+            <span>Cetak Kuitansi Resmi</span>
         </a>
     <?php endif; ?>
 </div>
 
-<!-- Info Siswa Card -->
-<div class="mb-6 rounded-2xl border border-gray-200 bg-white p-6 shadow-theme-xs dark:border-gray-800 dark:bg-white/[0.03]">
-    <div class="border-b border-gray-100 dark:border-gray-800 pb-4 mb-5 flex items-center justify-between">
-        <div>
-            <h3 class="text-base font-bold text-gray-900 dark:text-white flex items-center gap-2">
-                <span class="material-symbols-outlined text-blue-600">badge</span>
-                Identitas Calon Peserta Didik
-            </h3>
-            <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Informasi data pendaftaran siswa yang bersangkutan</p>
+<!-- Compact Student Identity & Payment Progress Banner -->
+<div class="mb-6 rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 shadow-theme-xs dark:border-gray-800 dark:bg-white/[0.03]">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-gray-100 dark:border-gray-800">
+        <div class="flex items-start sm:items-center gap-4 min-w-0">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400 border border-blue-100 dark:border-blue-500/20">
+                <span class="material-symbols-outlined text-2xl">badge</span>
+            </div>
+            <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                    <h2 class="text-lg font-bold text-gray-900 dark:text-white truncate"><?= esc($siswa['nama_lengkap']) ?></h2>
+                    <span class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold border <?= $statusLunas ? 'bg-emerald-50 text-emerald-700 border-emerald-200/70 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/20' : 'bg-amber-50 text-amber-700 border-amber-200/70 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/20' ?>">
+                        <span class="material-symbols-outlined text-xs"><?= $statusLunas ? 'verified' : 'pending' ?></span>
+                        <?= $statusLunas ? 'LUNAS' : 'Belum Lunas' ?>
+                    </span>
+                </div>
+                <div class="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-500 dark:text-gray-400">
+                    <span class="inline-flex items-center gap-1 font-mono font-semibold text-blue-600 dark:text-blue-400">
+                        <span class="material-symbols-outlined text-sm">confirmation_number</span>
+                        <?= esc($siswa['no_pendaftaran']) ?>
+                    </span>
+                    <span class="inline-flex items-center gap-1 font-mono">
+                        <span class="material-symbols-outlined text-sm text-gray-400">fingerprint</span>
+                        NISN: <?= esc($siswa['nisn'] ?? '-') ?>
+                    </span>
+                    <span class="inline-flex items-center gap-1">
+                        <?php if (($siswa['jk'] ?? '') === 'L'): ?>
+                            <span class="material-symbols-outlined text-blue-500 text-sm">male</span> Laki-laki
+                        <?php elseif (($siswa['jk'] ?? '') === 'P'): ?>
+                            <span class="material-symbols-outlined text-pink-500 text-sm">female</span> Perempuan
+                        <?php else: ?>
+                            <?= esc($siswa['jk'] ?? '-') ?>
+                        <?php endif; ?>
+                    </span>
+                </div>
+            </div>
         </div>
-        <span class="inline-flex items-center gap-1 rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-600 dark:bg-blue-500/15 dark:text-blue-400 border border-blue-200/50 dark:border-blue-500/20">
-            <?= esc($siswa['no_pendaftaran']) ?>
-        </span>
+
+        <!-- Progress Bar Ringkas -->
+        <div class="w-full lg:w-80 shrink-0 rounded-xl bg-gray-50 dark:bg-gray-800/40 border border-gray-200/70 dark:border-gray-700/70 p-3.5">
+            <div class="flex items-center justify-between text-xs mb-1.5">
+                <span class="font-semibold text-gray-600 dark:text-gray-300">Progress Pelunasan</span>
+                <span class="font-bold font-mono tabular-nums <?= $statusLunas ? 'text-emerald-600 dark:text-emerald-400' : 'text-blue-600 dark:text-blue-400' ?>">
+                    <?= $persenLunas ?>%
+                </span>
+            </div>
+            <div class="h-2.5 w-full overflow-hidden rounded-full bg-gray-200 dark:bg-gray-700" role="progressbar" aria-valuenow="<?= $persenLunas ?>" aria-valuemin="0" aria-valuemax="100" aria-label="Progress pelunasan tagihan">
+                <div class="h-full rounded-full transition-all duration-300 <?= $statusLunas ? 'bg-emerald-500' : 'bg-blue-600' ?>" style="width: <?= $persenLunas ?>%"></div>
+            </div>
+            <p class="mt-1.5 text-[11px] text-gray-500 dark:text-gray-400 font-mono tabular-nums">
+                <?= format_rupiah($totalLunas) ?> dari <?= format_rupiah($totalTagihan) ?>
+            </p>
+        </div>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="bg-gray-50 dark:bg-gray-800/40 p-4 rounded-xl border border-gray-200/70 dark:border-gray-700">
-            <span class="block text-[11px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-1">No. Pendaftaran</span>
-            <p class="text-sm font-bold font-mono text-gray-900 dark:text-white"><?= esc($siswa['no_pendaftaran']) ?></p>
+    <!-- 3 Summary Metric Cards -->
+    <div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="rounded-xl border border-gray-200/80 bg-gray-50/70 p-4 dark:border-gray-700/70 dark:bg-gray-800/40">
+            <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Total Tagihan</span>
+                <span class="material-symbols-outlined text-gray-400 text-lg">account_balance</span>
+            </div>
+            <h4 class="mt-2 text-lg font-bold font-mono tabular-nums text-gray-900 dark:text-white"><?= format_rupiah($totalTagihan) ?></h4>
         </div>
-        <div class="bg-gray-50 dark:bg-gray-800/40 p-4 rounded-xl border border-gray-200/70 dark:border-gray-700">
-            <span class="block text-[11px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-1">Nama Lengkap</span>
-            <p class="text-sm font-bold text-gray-900 dark:text-white"><?= esc($siswa['nama_lengkap']) ?></p>
+
+        <div class="rounded-xl border border-emerald-200/70 bg-emerald-50/50 p-4 dark:border-emerald-500/20 dark:bg-emerald-500/10">
+            <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider">Sudah Dibayar</span>
+                <span class="material-symbols-outlined text-emerald-500 text-lg">payments</span>
+            </div>
+            <h4 class="mt-2 text-lg font-bold font-mono tabular-nums text-emerald-700 dark:text-emerald-300"><?= format_rupiah($totalLunas) ?></h4>
         </div>
-        <div class="bg-gray-50 dark:bg-gray-800/40 p-4 rounded-xl border border-gray-200/70 dark:border-gray-700">
-            <span class="block text-[11px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-1">NISN</span>
-            <p class="text-sm font-bold font-mono text-gray-900 dark:text-white"><?= esc($siswa['nisn'] ?? '-') ?></p>
-        </div>
-        <div class="bg-gray-50 dark:bg-gray-800/40 p-4 rounded-xl border border-gray-200/70 dark:border-gray-700">
-            <span class="block text-[11px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-1">Jenis Kelamin</span>
-            <p class="text-sm font-bold text-gray-900 dark:text-white flex items-center gap-1">
-                <?php if (($siswa['jk'] ?? '') === 'L'): ?>
-                    <span class="material-symbols-outlined text-blue-500 text-base">male</span> Laki-laki
-                <?php elseif (($siswa['jk'] ?? '') === 'P'): ?>
-                    <span class="material-symbols-outlined text-pink-500 text-base">female</span> Perempuan
-                <?php else: ?>
-                    <?= esc($siswa['jk'] ?? '-') ?>
-                <?php endif; ?>
-            </p>
+
+        <div class="rounded-xl border p-4 <?= $sisaTagihan === 0 && $totalTagihan > 0 ? 'border-emerald-200/70 bg-emerald-50/40 dark:border-emerald-500/20 dark:bg-emerald-500/10' : 'border-amber-200/70 bg-amber-50/50 dark:border-amber-500/20 dark:bg-amber-500/10' ?>">
+            <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold uppercase tracking-wider <?= $sisaTagihan === 0 && $totalTagihan > 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-amber-700 dark:text-amber-400' ?>">Sisa Tagihan</span>
+                <span class="material-symbols-outlined text-lg <?= $sisaTagihan === 0 && $totalTagihan > 0 ? 'text-emerald-500' : 'text-amber-500' ?>">
+                    <?= $sisaTagihan === 0 && $totalTagihan > 0 ? 'task_alt' : 'hourglass_bottom' ?>
+                </span>
+            </div>
+            <h4 class="mt-2 text-lg font-bold font-mono tabular-nums <?= $sisaTagihan === 0 && $totalTagihan > 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-amber-700 dark:text-amber-300' ?>">
+                <?= format_rupiah($sisaTagihan) ?>
+            </h4>
         </div>
     </div>
 </div>
 
-<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
 
-    <!-- Kolom Kiri: Ringkasan, Tagihan Siswa & Riwayat Transaksi -->
+    <!-- Kolom Kiri: Daftar Tagihan & Riwayat Transaksi (Adaptive Responsive Tables) -->
     <div class="lg:col-span-2 space-y-6">
 
-        <!-- 3 Summary Metric Cards -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <!-- Total Tagihan -->
-            <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-theme-xs dark:border-gray-800 dark:bg-white/[0.03]">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider">Total Tagihan</span>
-                    <span class="material-symbols-outlined text-gray-400 text-xl">account_balance</span>
-                </div>
-                <h4 class="mt-3 text-xl font-bold font-mono text-gray-900 dark:text-white"><?= format_rupiah($totalTagihan) ?></h4>
-            </div>
-
-            <!-- Sudah Dibayar -->
-            <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-theme-xs dark:border-gray-800 dark:bg-white/[0.03]">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider">Sudah Dibayar</span>
-                    <span class="material-symbols-outlined text-emerald-500 text-xl">payments</span>
-                </div>
-                <h4 class="mt-3 text-xl font-bold font-mono text-emerald-600 dark:text-emerald-400"><?= format_rupiah($totalLunas) ?></h4>
-            </div>
-
-            <!-- Status Kelunasan -->
-            <div class="rounded-2xl border p-5 shadow-theme-xs <?= $statusLunas ? 'border-emerald-200 bg-emerald-50/50 dark:border-emerald-500/20 dark:bg-emerald-500/10' : 'border-amber-200 bg-amber-50/50 dark:border-amber-500/20 dark:bg-amber-500/10' ?>">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold uppercase tracking-wider <?= $statusLunas ? 'text-emerald-700 dark:text-emerald-400' : 'text-amber-700 dark:text-amber-400' ?>">Status</span>
-                    <span class="material-symbols-outlined text-xl <?= $statusLunas ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400' ?>">
-                        <?= $statusLunas ? 'verified' : 'pending' ?>
-                    </span>
-                </div>
-                <h4 class="mt-3 text-xl font-bold <?= $statusLunas ? 'text-emerald-700 dark:text-emerald-300' : 'text-amber-700 dark:text-amber-300' ?>">
-                    <?= $statusLunas ? 'LUNAS' : 'Belum Lunas' ?>
-                </h4>
-            </div>
-        </div>
-
         <!-- Daftar Tagihan Siswa Card -->
-        <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-theme-xs dark:border-gray-800 dark:bg-white/[0.03]">
-            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-gray-100 dark:border-gray-800">
+        <div class="rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 shadow-theme-xs dark:border-gray-800 dark:bg-white/[0.03]">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-gray-100 dark:border-gray-800">
                 <div>
-                    <h3 class="text-base font-bold text-gray-900 dark:text-white">Daftar Tagihan Pembiayaan Siswa</h3>
+                    <h3 id="heading-tagihan" class="text-base font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                        <span class="material-symbols-outlined text-blue-600">receipt_long</span>
+                        Daftar Tagihan Pembiayaan Siswa
+                    </h3>
                     <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Rincian item kewajiban biaya yang dibebankan kepada siswa</p>
                 </div>
                 <span class="inline-flex items-center gap-1 rounded-full bg-gray-100 dark:bg-gray-800 px-3 py-1 text-xs font-bold text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700">
@@ -127,53 +202,74 @@ Pembiayaan - <?= esc($siswa['nama_lengkap']) ?>
                     Belum ada item tagihan yang ditetapkan. Silakan tambahkan item di panel samping.
                 </div>
             <?php else: ?>
-                <div class="space-y-3">
-                    <?php foreach ($tagihan as $t): ?>
-                        <div class="flex items-center justify-between p-4 rounded-2xl border transition-all <?= $t['status_bayar'] === 'lunas' ? 'border-emerald-500/50 bg-emerald-50/40 dark:border-emerald-500/20 dark:bg-emerald-500/10' : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900' ?>">
-                            <div class="flex items-center gap-3.5 min-w-0">
-                                <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl <?= $t['status_bayar'] === 'lunas' ? 'bg-emerald-100 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400' : 'bg-gray-100 text-gray-500 dark:bg-gray-800 dark:text-gray-400' ?>">
-                                    <span class="material-symbols-outlined text-lg"><?= $t['status_bayar'] === 'lunas' ? 'check_circle' : 'hourglass_top' ?></span>
-                                </div>
-                                <div class="min-w-0">
-                                    <p class="font-bold text-sm text-gray-900 dark:text-white truncate"><?= esc($t['nama_item']) ?></p>
-                                    <p class="text-xs font-mono font-semibold text-gray-500 dark:text-gray-400 mt-0.5"><?= format_rupiah($t['harga_satuan']) ?></p>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-3 shrink-0">
-                                <?php if ($t['status_bayar'] === 'lunas'): ?>
-                                    <span class="inline-flex items-center gap-1 rounded-full bg-emerald-100 dark:bg-emerald-500/20 px-3 py-1 text-xs font-bold text-emerald-800 dark:text-emerald-300">
-                                        <span class="material-symbols-outlined text-xs">check</span> Lunas
-                                    </span>
-                                <?php else: ?>
-                                    <span class="inline-flex items-center rounded-full bg-amber-50 dark:bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-700 dark:text-amber-400 border border-amber-200/60 dark:border-amber-500/20">
-                                        Belum Lunas
-                                    </span>
-                                    <form action="<?= base_url('verifikator/pembiayaan/siswa/' . $siswa['id_siswa'] . '/tagihan/hapus') ?>" method="post" class="inline" onsubmit="return confirm('Apakah Anda yakin ingin menghapus tagihan ini?')">
-                                        <?= csrf_field() ?>
-                                        <input type="hidden" name="id_tagihan" value="<?= $t['id_tagihan'] ?>">
-                                        <button type="submit" class="flex h-7 w-7 items-center justify-center rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-500/15 transition" title="Hapus Tagihan">
-                                            <span class="material-symbols-outlined text-base">delete</span>
-                                        </button>
-                                    </form>
-                                <?php endif; ?>
-                            </div>
-                        </div>
-                    <?php endforeach; ?>
+                <div class="pembiayaan-table-region overflow-x-auto max-h-[28rem] rounded-xl border border-gray-100 dark:border-gray-800" tabindex="0" role="region" aria-labelledby="heading-tagihan">
+                    <table class="pembiayaan-table w-full text-left border-collapse">
+                        <caption class="sr-only">Daftar item tagihan pembiayaan untuk <?= esc($siswa['nama_lengkap']) ?></caption>
+                        <thead class="bg-gray-50 dark:bg-gray-900/95 border-b border-gray-200 dark:border-gray-700">
+                            <tr class="text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                                <th scope="col" class="py-3 px-4">Item Pembiayaan</th>
+                                <th scope="col" class="py-3 px-4 text-right">Nominal</th>
+                                <th scope="col" class="py-3 px-4 text-center">Status</th>
+                                <th scope="col" class="py-3 px-4 text-right">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100 dark:divide-gray-800 text-sm">
+                            <?php foreach ($tagihan as $t): ?>
+                                <tr class="transition hover:bg-gray-50/70 dark:hover:bg-white/[0.02] <?= $t['status_bayar'] === 'lunas' ? 'bg-emerald-50/25 dark:bg-emerald-500/[0.04]' : '' ?>">
+                                    <td data-label="Item" class="py-3.5 px-4 font-semibold text-gray-900 dark:text-white">
+                                        <div class="flex items-center justify-end md:justify-start gap-2.5">
+                                            <span class="hidden md:flex h-8 w-8 shrink-0 items-center justify-center rounded-lg <?= $t['status_bayar'] === 'lunas' ? 'bg-emerald-100 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400' : 'bg-gray-100 text-gray-500 dark:bg-gray-800 dark:text-gray-400' ?>">
+                                                <span class="material-symbols-outlined text-base"><?= $t['status_bayar'] === 'lunas' ? 'check_circle' : 'hourglass_top' ?></span>
+                                            </span>
+                                            <span><?= esc($t['nama_item']) ?></span>
+                                        </div>
+                                    </td>
+                                    <td data-label="Nominal" class="py-3.5 px-4 md:text-right font-mono tabular-nums font-bold text-gray-800 dark:text-gray-200">
+                                        <?= format_rupiah($t['harga_satuan']) ?>
+                                    </td>
+                                    <td data-label="Status" class="py-3.5 px-4 md:text-center">
+                                        <?php if ($t['status_bayar'] === 'lunas'): ?>
+                                            <span class="inline-flex items-center gap-1 rounded-full bg-emerald-100 dark:bg-emerald-500/20 px-2.5 py-0.5 text-xs font-bold text-emerald-800 dark:text-emerald-300">
+                                                <span class="material-symbols-outlined text-xs">check</span> Lunas
+                                            </span>
+                                        <?php else: ?>
+                                            <span class="inline-flex items-center rounded-full bg-amber-50 dark:bg-amber-500/15 px-2.5 py-0.5 text-xs font-semibold text-amber-700 dark:text-amber-400 border border-amber-200/60 dark:border-amber-500/20">
+                                                Belum Lunas
+                                            </span>
+                                        <?php endif; ?>
+                                    </td>
+                                    <td data-label="Aksi" class="py-3.5 px-4 md:text-right">
+                                        <?php if ($t['status_bayar'] !== 'lunas'): ?>
+                                            <form action="<?= base_url('verifikator/pembiayaan/siswa/' . $siswa['id_siswa'] . '/tagihan/hapus') ?>" method="post" class="inline" onsubmit="return confirm('Apakah Anda yakin ingin menghapus tagihan ini?')">
+                                                <?= csrf_field() ?>
+                                                <input type="hidden" name="id_tagihan" value="<?= $t['id_tagihan'] ?>">
+                                                <button type="submit" class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-500/15 transition" title="Hapus Tagihan" aria-label="Hapus tagihan <?= esc($t['nama_item']) ?>">
+                                                    <span class="material-symbols-outlined text-base">delete</span>
+                                                </button>
+                                            </form>
+                                        <?php else: ?>
+                                            <span class="text-xs text-gray-400 dark:text-gray-600">—</span>
+                                        <?php endif; ?>
+                                    </td>
+                                </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
                 </div>
             <?php endif; ?>
         </div>
 
         <!-- Riwayat Pembayaran Card -->
-        <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-theme-xs dark:border-gray-800 dark:bg-white/[0.03]">
-            <div class="border-b border-gray-100 dark:border-gray-800 pb-4 mb-4 flex items-center justify-between">
+        <div class="rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 shadow-theme-xs dark:border-gray-800 dark:bg-white/[0.03]">
+            <div class="border-b border-gray-100 dark:border-gray-800 pb-4 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                    <h3 class="text-base font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                    <h3 id="heading-riwayat" class="text-base font-bold text-gray-900 dark:text-white flex items-center gap-2">
                         <span class="material-symbols-outlined text-blue-600">history</span>
                         Riwayat Transaksi Pembayaran
                     </h3>
                     <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Log seluruh pembayaran yang sah dan tercatat di sistem</p>
                 </div>
-                <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400 font-mono">
+                <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400 font-mono tabular-nums">
                     Total: <?= format_rupiah($totalLunas) ?>
                 </span>
             </div>
@@ -184,94 +280,96 @@ Pembiayaan - <?= esc($siswa['nama_lengkap']) ?>
                     Belum ada transaksi pembayaran yang dicatat.
                 </div>
             <?php else: ?>
-                <div class="space-y-4">
-                    <?php $no = 1; foreach ($riwayatBayar as $bayar): 
-                        $bukti = !empty($bayar['bukti_pembayaran']) ? json_decode($bayar['bukti_pembayaran'], true) : [];
-                    ?>
-                        <div class="rounded-2xl border border-gray-200 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-800/30 p-4 transition hover:bg-gray-50 dark:hover:bg-gray-800/50">
-                            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-2">
-                                <div class="flex items-center gap-3">
-                                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-xs font-bold text-white font-mono">
-                                        <?= $no++ ?>
-                                    </span>
-                                    <div>
-                                        <p class="text-sm font-bold font-mono text-emerald-600 dark:text-emerald-400">
-                                            <?= format_rupiah($bayar['jumlah']) ?>
+                <div class="pembiayaan-table-region overflow-x-auto max-h-[34rem] rounded-xl border border-gray-100 dark:border-gray-800" tabindex="0" role="region" aria-labelledby="heading-riwayat">
+                    <table class="pembiayaan-table w-full text-left border-collapse">
+                        <caption class="sr-only">Riwayat transaksi pembayaran untuk <?= esc($siswa['nama_lengkap']) ?></caption>
+                        <thead class="bg-gray-50 dark:bg-gray-900/95 border-b border-gray-200 dark:border-gray-700">
+                            <tr class="text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                                <th scope="col" class="py-3 px-4">#</th>
+                                <th scope="col" class="py-3 px-4">Tanggal &amp; Metode</th>
+                                <th scope="col" class="py-3 px-4 text-right">Nominal</th>
+                                <th scope="col" class="py-3 px-4">Bukti &amp; Catatan</th>
+                                <th scope="col" class="py-3 px-4 text-right">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100 dark:divide-gray-800 text-sm">
+                            <?php $no = 1; foreach ($riwayatBayar as $bayar):
+                                $bukti = !empty($bayar['bukti_pembayaran']) ? json_decode($bayar['bukti_pembayaran'], true) : [];
+                            ?>
+                                <tr class="align-top transition hover:bg-gray-50/70 dark:hover:bg-white/[0.02]">
+                                    <td data-label="No" class="py-3.5 px-4 font-mono text-xs font-bold text-gray-500 dark:text-gray-400">
+                                        <span class="inline-flex h-6 w-6 items-center justify-center rounded-md bg-blue-600 text-[11px] font-bold text-white"><?= $no++ ?></span>
+                                    </td>
+                                    <td data-label="Tanggal & Metode" class="py-3.5 px-4">
+                                        <p class="font-semibold text-gray-900 dark:text-white text-xs">
+                                            <?= date('d/m/Y', strtotime($bayar['tanggal'])) ?> &bull; <?= esc($bayar['metode'] ?? 'Tunai') ?>
                                         </p>
-                                        <p class="text-xs text-gray-500 dark:text-gray-400">
-                                            <?= date('d/m/Y', strtotime($bayar['tanggal'])) ?> &bull; Metode: <b class="text-gray-700 dark:text-gray-300"><?= esc($bayar['metode'] ?? 'Tunai') ?></b>
-                                            <?php if (!empty($bayar['diverifikasi_oleh'])): ?>
-                                                &bull; Oleh: <span class="text-gray-600 dark:text-gray-400"><?= esc($bayar['diverifikasi_oleh']) ?></span>
-                                            <?php endif; ?>
-                                        </p>
-                                    </div>
-                                </div>
-                                <div class="flex items-center gap-2 self-end sm:self-center">
-                                    <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400 border border-emerald-200/50 dark:border-emerald-500/20">
-                                        <span class="material-symbols-outlined text-xs">verified</span> Tercatat
-                                    </span>
-                                    <form action="<?= base_url('verifikator/pembiayaan/siswa/' . $siswa['id_siswa'] . '/pembayaran/hapus') ?>" method="post" class="inline" onsubmit="return confirm('PERINGATAN: Membatalkan transaksi ini akan menghapus catatan pembayaran dan mengembalikan status tagihan terkait menjadi BELUM LUNAS. Lanjutkan?')">
-                                        <?= csrf_field() ?>
-                                        <input type="hidden" name="id_pembayaran" value="<?= $bayar['id_pembayaran'] ?>">
-                                        <button type="submit" class="inline-flex items-center gap-1 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 dark:bg-red-500/15 dark:text-red-400 dark:hover:bg-red-500/25 px-2.5 py-1 text-xs font-semibold transition active:scale-[0.97]" title="Batalkan / Hapus Transaksi Ini">
-                                            <span class="material-symbols-outlined text-xs">delete</span>
-                                            <span>Batalkan</span>
-                                        </button>
-                                    </form>
-                                </div>
-                            </div>
+                                        <?php if (!empty($bayar['diverifikasi_oleh'])): ?>
+                                            <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5">Oleh: <?= esc($bayar['diverifikasi_oleh']) ?></p>
+                                        <?php endif; ?>
+                                    </td>
+                                    <td data-label="Nominal" class="py-3.5 px-4 md:text-right font-mono tabular-nums font-bold text-emerald-600 dark:text-emerald-400">
+                                        <?= format_rupiah($bayar['jumlah']) ?>
+                                    </td>
+                                    <td data-label="Bukti & Catatan" class="py-3.5 px-4 td-stack-mobile">
+                                        <?php if (!empty($bayar['keterangan'])): ?>
+                                            <p class="text-xs text-gray-600 dark:text-gray-300 italic mb-2">"<?= esc($bayar['keterangan']) ?>"</p>
+                                        <?php endif; ?>
 
-                            <?php if (!empty($bayar['keterangan'])): ?>
-                                <p class="text-xs text-gray-600 dark:text-gray-400 ml-10 mt-1 italic">
-                                    "<?= esc($bayar['keterangan']) ?>"
-                                </p>
-                            <?php endif; ?>
-
-                            <!-- Bukti Pembayaran Images -->
-                            <div class="ml-10 mt-3 pt-3 border-t border-gray-200/60 dark:border-gray-700">
-                                <?php if (!empty($bukti)): ?>
-                                    <div class="flex flex-wrap gap-2 mb-2">
-                                        <?php foreach ($bukti as $idx => $file): ?>
-                                            <div class="relative group">
-                                                <a href="<?= base_url('files/bukti-pembayaran/' . $file) ?>" target="_blank" class="block w-16 h-16 rounded-xl overflow-hidden border border-gray-200 dark:border-gray-700 hover:border-blue-500 shadow-theme-xs transition">
-                                                    <img src="<?= base_url('files/bukti-pembayaran/' . $file) ?>" alt="Bukti" class="w-full h-full object-cover">
-                                                </a>
-                                                <form action="<?= base_url('verifikator/pembiayaan/siswa/' . $siswa['id_siswa'] . '/hapus-bukti') ?>" method="post" class="absolute -top-1.5 -right-1.5 hidden group-hover:block" onsubmit="return confirm('Hapus file bukti ini?')">
-                                                    <?= csrf_field() ?>
-                                                    <input type="hidden" name="id_pembayaran" value="<?= $bayar['id_pembayaran'] ?>">
-                                                    <input type="hidden" name="index" value="<?= $idx ?>">
-                                                    <button type="submit" class="bg-red-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs hover:bg-red-700 shadow">
-                                                        <span class="material-symbols-outlined text-xs">close</span>
-                                                    </button>
-                                                </form>
+                                        <?php if (!empty($bukti)): ?>
+                                            <div class="flex flex-wrap gap-2 mb-2">
+                                                <?php foreach ($bukti as $idx => $file): ?>
+                                                    <div class="relative group">
+                                                        <a href="<?= base_url('files/bukti-pembayaran/' . $file) ?>" target="_blank" class="block w-12 h-12 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700 hover:border-blue-500 shadow-theme-xs transition">
+                                                            <img src="<?= base_url('files/bukti-pembayaran/' . $file) ?>" alt="Bukti pembayaran" class="w-full h-full object-cover">
+                                                        </a>
+                                                        <form action="<?= base_url('verifikator/pembiayaan/siswa/' . $siswa['id_siswa'] . '/hapus-bukti') ?>" method="post" class="absolute -top-1.5 -right-1.5 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition" onsubmit="return confirm('Hapus file bukti ini?')">
+                                                            <?= csrf_field() ?>
+                                                            <input type="hidden" name="id_pembayaran" value="<?= $bayar['id_pembayaran'] ?>">
+                                                            <input type="hidden" name="index" value="<?= $idx ?>">
+                                                            <button type="submit" class="bg-red-600 text-white rounded-full w-4 h-4 flex items-center justify-center text-[10px] hover:bg-red-700 shadow" title="Hapus bukti">
+                                                                <span class="material-symbols-outlined text-[11px]">close</span>
+                                                            </button>
+                                                        </form>
+                                                    </div>
+                                                <?php endforeach; ?>
                                             </div>
-                                        <?php endforeach; ?>
-                                    </div>
-                                <?php endif; ?>
+                                        <?php endif; ?>
 
-                                <!-- Upload Bukti Tambahan -->
-                                <form action="<?= base_url('verifikator/pembiayaan/siswa/' . $siswa['id_siswa'] . '/upload-bukti') ?>" method="post" enctype="multipart/form-data" class="inline-flex items-center">
-                                    <?= csrf_field() ?>
-                                    <input type="hidden" name="id_pembayaran" value="<?= $bayar['id_pembayaran'] ?>">
-                                    <label class="inline-flex items-center gap-1.5 text-xs text-blue-600 dark:text-blue-400 hover:underline cursor-pointer font-semibold">
-                                        <span class="material-symbols-outlined text-base">add_a_photo</span>
-                                        <span>Unggah Bukti Bayar Tambahan</span>
-                                        <input type="file" name="bukti_pembayaran[]" multiple accept="image/*" class="hidden" onchange="this.form.submit()">
-                                    </label>
-                                </form>
-                            </div>
-                        </div>
-                    <?php endforeach; ?>
+                                        <form action="<?= base_url('verifikator/pembiayaan/siswa/' . $siswa['id_siswa'] . '/upload-bukti') ?>" method="post" enctype="multipart/form-data" class="inline-flex items-center">
+                                            <?= csrf_field() ?>
+                                            <input type="hidden" name="id_pembayaran" value="<?= $bayar['id_pembayaran'] ?>">
+                                            <label class="inline-flex items-center gap-1 text-[11px] text-blue-600 dark:text-blue-400 hover:underline cursor-pointer font-semibold">
+                                                <span class="material-symbols-outlined text-sm">add_a_photo</span>
+                                                <span>Unggah Bukti</span>
+                                                <input type="file" name="bukti_pembayaran[]" multiple accept="image/*" class="hidden" onchange="this.form.submit()">
+                                            </label>
+                                        </form>
+                                    </td>
+                                    <td data-label="Aksi" class="py-3.5 px-4 md:text-right">
+                                        <form action="<?= base_url('verifikator/pembiayaan/siswa/' . $siswa['id_siswa'] . '/pembayaran/hapus') ?>" method="post" class="inline" onsubmit="return confirm('PERINGATAN: Membatalkan transaksi ini akan menghapus catatan pembayaran dan mengembalikan status tagihan terkait menjadi BELUM LUNAS. Lanjutkan?')">
+                                            <?= csrf_field() ?>
+                                            <input type="hidden" name="id_pembayaran" value="<?= $bayar['id_pembayaran'] ?>">
+                                            <button type="submit" class="inline-flex items-center gap-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 dark:bg-red-500/15 dark:text-red-400 dark:hover:bg-red-500/25 px-2.5 py-1.5 text-xs font-semibold transition active:scale-[0.97]" title="Batalkan / Hapus Transaksi Ini">
+                                                <span class="material-symbols-outlined text-xs">delete</span>
+                                                <span>Batalkan</span>
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
                 </div>
             <?php endif; ?>
         </div>
     </div>
 
-    <!-- Kolom Kanan: Tambah Tagihan & Form Catat Pembayaran -->
-    <div class="space-y-6">
+    <!-- Kolom Kanan (Sticky di Desktop): Tambah Tagihan & Form Catat Pembayaran -->
+    <div class="space-y-6 lg:sticky lg:top-6">
 
         <!-- Card Tambah Tagihan -->
-        <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-theme-xs dark:border-gray-800 dark:bg-white/[0.03]">
+        <div class="rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 shadow-theme-xs dark:border-gray-800 dark:bg-white/[0.03]">
             <div class="border-b border-gray-100 dark:border-gray-800 pb-4 mb-5">
                 <h3 class="text-base font-bold text-gray-900 dark:text-white flex items-center gap-2">
                     <span class="material-symbols-outlined text-blue-600">add_task</span>
@@ -298,33 +396,31 @@ Pembiayaan - <?= esc($siswa['nama_lengkap']) ?>
 
                 <form action="<?= base_url('verifikator/pembiayaan/siswa/' . $siswa['id_siswa'] . '/tagihan/tambah') ?>" method="post" class="space-y-4">
                     <?= csrf_field() ?>
-                    <div>
-                        <label class="mb-2 block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300">Pilih Item Pembiayaan</label>
-                        <?php if (empty($items)): ?>
-                            <div class="p-3 rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 text-xs text-gray-500 dark:text-gray-400 italic text-center">
-                                Seluruh item yang tersedia sudah ditambahkan ke tagihan siswa.
-                            </div>
-                        <?php else: ?>
-                            <select name="item_id" required class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-800 shadow-theme-xs focus:border-blue-300 focus:ring-blue-500 dark:border-gray-700 dark:bg-gray-800 dark:text-white outline-none">
+                    <?php if (empty($items)): ?>
+                        <div class="p-3 rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 text-xs text-gray-500 dark:text-gray-400 italic text-center">
+                            Seluruh item yang tersedia sudah ditambahkan ke tagihan siswa.
+                        </div>
+                    <?php else: ?>
+                        <div class="fl-field fl-field--no-icon">
+                            <select name="item_id" id="item_id_select" required>
                                 <option value="">-- Pilih Item Pembiayaan --</option>
                                 <?php foreach ($items as $item): ?>
                                     <option value="<?= $item['id_item'] ?>"><?= esc($item['nama']) ?> - <?= format_rupiah($item['harga']) ?></option>
                                 <?php endforeach; ?>
                             </select>
-                        <?php endif; ?>
-                    </div>
-                    <?php if (!empty($items)): ?>
-                    <button type="submit" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 px-4 py-2.5 text-xs font-bold text-white shadow-theme-xs transition active:scale-[0.97]">
-                        <span class="material-symbols-outlined text-base">add</span>
-                        <span>Tambah ke Tagihan</span>
-                    </button>
+                            <label for="item_id_select">Pilih Item Pembiayaan</label>
+                        </div>
+                        <button type="submit" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 px-4 py-2.5 text-xs font-bold text-white shadow-theme-xs transition active:scale-[0.97]">
+                            <span class="material-symbols-outlined text-base">add</span>
+                            <span>Tambah ke Tagihan</span>
+                        </button>
                     <?php endif; ?>
                 </form>
             </div>
         </div>
 
         <!-- Form Catat Pembayaran Resmi -->
-        <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-theme-xs dark:border-gray-800 dark:bg-white/[0.03]">
+        <div class="rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 shadow-theme-xs dark:border-gray-800 dark:bg-white/[0.03]">
             <div class="border-b border-gray-100 dark:border-gray-800 pb-4 mb-5">
                 <h3 class="text-base font-bold text-gray-900 dark:text-white flex items-center gap-2">
                     <span class="material-symbols-outlined text-emerald-500">payments</span>
@@ -337,7 +433,7 @@ Pembiayaan - <?= esc($siswa['nama_lengkap']) ?>
                 <div class="py-8 text-center text-gray-500 dark:text-gray-400">
                     <span class="material-symbols-outlined text-4xl block mb-2 text-amber-500">assignment_late</span>
                     <p class="text-xs font-bold text-gray-800 dark:text-gray-200 mb-1">Belum Ada Item Tagihan</p>
-                    <p class="text-xs mb-4">Tambahkan item tagihan siswa terlebih dahulu melalui pilihan di atas untuk mencatat pembayaran.</p>
+                    <p class="text-xs">Tambahkan item tagihan siswa terlebih dahulu melalui pilihan di atas untuk mencatat pembayaran.</p>
                 </div>
             <?php elseif (empty($unpaidItems)): ?>
                 <div class="py-8 text-center text-emerald-600 dark:text-emerald-400">
@@ -358,14 +454,14 @@ Pembiayaan - <?= esc($siswa['nama_lengkap']) ?>
                                 <span>Pilih Semua</span>
                             </label>
                         </div>
-                        <div class="space-y-2 max-h-56 overflow-y-auto pr-1">
+                        <div class="space-y-2 max-h-52 overflow-y-auto pr-1">
                             <?php foreach ($unpaidItems as $unpaid): ?>
                                 <label class="flex items-center justify-between p-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50/60 dark:bg-gray-800/40 hover:border-blue-300 cursor-pointer transition select-unpaid-item">
                                     <div class="flex items-center gap-2.5 min-w-0">
                                         <input type="checkbox" value="<?= $unpaid['id_tagihan'] ?>" data-harga="<?= $unpaid['harga_satuan'] ?>" class="h-4 w-4 rounded border-gray-300 text-emerald-600 focus:ring-emerald-500 unpaid-check">
                                         <span class="text-xs font-semibold text-gray-800 dark:text-gray-200 truncate"><?= esc($unpaid['nama_item']) ?></span>
                                     </div>
-                                    <span class="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 shrink-0 ml-2">
+                                    <span class="text-xs font-mono tabular-nums font-bold text-emerald-600 dark:text-emerald-400 shrink-0 ml-2">
                                         <?= format_rupiah($unpaid['harga_satuan']) ?>
                                     </span>
                                 </label>
@@ -375,42 +471,40 @@ Pembiayaan - <?= esc($siswa['nama_lengkap']) ?>
 
                     <!-- Jumlah Bayar -->
                     <div>
-                        <label class="mb-2 block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300">
-                            Jumlah Nominal Pembayaran (Rp) <span class="text-red-500">*</span>
-                        </label>
-                        <input type="number" name="jumlah" id="inputJumlahBayar" required min="1" readonly
-                               class="w-full rounded-xl border border-gray-300 bg-gray-100 dark:bg-gray-800 px-4 py-2.5 text-base font-bold font-mono text-emerald-600 dark:text-emerald-400 shadow-theme-xs outline-none" placeholder="0">
+                        <div class="fl-field fl-field--no-icon">
+                            <input type="number" name="jumlah" id="inputJumlahBayar" required min="1" readonly placeholder="0"
+                                   class="font-bold font-mono tabular-nums text-emerald-600 dark:text-emerald-400 bg-gray-100 dark:bg-gray-800/80">
+                            <label for="inputJumlahBayar">Jumlah Nominal Pembayaran (Rp) *</label>
+                        </div>
                         <p class="mt-1 text-[11px] text-gray-400">Nominal terhitung otomatis dari item yang dipilih di atas.</p>
                     </div>
 
                     <!-- Tanggal Bayar -->
-                    <div>
-                        <label class="mb-2 block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300">Tanggal Transaksi <span class="text-red-500">*</span></label>
-                        <input type="date" name="tanggal" required value="<?= date('Y-m-d') ?>"
-                               class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-800 shadow-theme-xs focus:border-blue-300 focus:ring-blue-500 dark:border-gray-700 dark:bg-gray-800 dark:text-white outline-none">
+                    <div class="fl-field fl-field--no-icon">
+                        <input type="date" name="tanggal" id="inputTanggalBayar" required value="<?= date('Y-m-d') ?>">
+                        <label for="inputTanggalBayar">Tanggal Transaksi *</label>
                     </div>
 
                     <!-- Metode Bayar -->
-                    <div>
-                        <label class="mb-2 block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300">Metode Pembayaran</label>
-                        <select name="metode" class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-800 shadow-theme-xs focus:border-blue-300 focus:ring-blue-500 dark:border-gray-700 dark:bg-gray-800 dark:text-white outline-none">
+                    <div class="fl-field fl-field--no-icon">
+                        <select name="metode" id="selectMetodeBayar">
                             <option value="Tunai">Tunai / Cash (Langsung di Sekolah)</option>
                             <option value="Transfer Bank">Transfer Bank</option>
                             <option value="QRIS">QRIS</option>
                         </select>
+                        <label for="selectMetodeBayar">Metode Pembayaran</label>
                     </div>
 
                     <!-- Keterangan -->
-                    <div>
-                        <label class="mb-2 block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300">Catatan / Keterangan (Opsional)</label>
-                        <textarea name="keterangan" rows="2" placeholder="Catatan transaksi..."
-                                  class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-800 shadow-theme-xs focus:border-blue-300 focus:ring-blue-500 dark:border-gray-700 dark:bg-gray-800 dark:text-white outline-none"></textarea>
+                    <div class="fl-field fl-field--no-icon">
+                        <textarea name="keterangan" id="inputKeteranganBayar" rows="2" placeholder="contoh: Pembayaran tahap 1..."></textarea>
+                        <label for="inputKeteranganBayar">Catatan / Keterangan (Opsional)</label>
                     </div>
 
                     <!-- Upload Bukti -->
                     <div>
-                        <label class="mb-2 block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300">Bukti Pembayaran (Opsional)</label>
-                        <input type="file" name="bukti_pembayaran[]" multiple accept="image/*"
+                        <label for="inputBuktiBayar" class="mb-2 block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300">Bukti Pembayaran (Opsional)</label>
+                        <input type="file" name="bukti_pembayaran[]" id="inputBuktiBayar" multiple accept="image/*"
                                class="w-full text-xs text-gray-500 dark:text-gray-400 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-600 hover:file:bg-blue-100 dark:file:bg-blue-500/15 dark:file:text-blue-400 file:cursor-pointer file:transition-colors">
                     </div>
 

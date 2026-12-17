@@ -16,40 +16,28 @@
         <form action="<?= base_url('siswa/profile/update-password') ?>" method="POST" class="space-y-3">
             <?= csrf_field() ?>
 
-            <div>
-                <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">Password Lama <span class="text-red-500">*</span></label>
-                <div class="relative">
-                    <input type="password" id="password_lama" name="password_lama" required
-                        class="h-10 w-full rounded-xl border border-gray-200 bg-gray-50/50 pr-10 pl-3.5 text-xs text-gray-900 focus:border-emerald-500 focus:bg-white focus:outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100"
-                        placeholder="Password lama">
-                    <button type="button" onclick="togglePassword('password_lama')" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">
-                        <span class="material-symbols-outlined text-base" id="password_lama-icon">visibility</span>
-                    </button>
-                </div>
+            <div class="fl-field fl-field--no-icon fl-field--pw">
+                <input type="password" id="password_lama" name="password_lama" required autocomplete="current-password" placeholder="masukkan password saat ini">
+                <label for="password_lama">Password Lama <span class="text-red-500">*</span></label>
+                <button type="button" onclick="togglePassword('password_lama')" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 z-10">
+                    <span class="material-symbols-outlined text-base" id="password_lama-icon">visibility</span>
+                </button>
             </div>
 
-            <div>
-                <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">Password Baru <span class="text-red-500">*</span></label>
-                <div class="relative">
-                    <input type="password" id="password_baru" name="password_baru" minlength="6" required
-                        class="h-10 w-full rounded-xl border border-gray-200 bg-gray-50/50 pr-10 pl-3.5 text-xs text-gray-900 focus:border-emerald-500 focus:bg-white focus:outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100"
-                        placeholder="Minimal 6 karakter">
-                    <button type="button" onclick="togglePassword('password_baru')" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">
-                        <span class="material-symbols-outlined text-base" id="password_baru-icon">visibility</span>
-                    </button>
-                </div>
+            <div class="fl-field fl-field--no-icon fl-field--pw">
+                <input type="password" id="password_baru" name="password_baru" minlength="6" required autocomplete="new-password" placeholder="minimal 6 karakter">
+                <label for="password_baru">Password Baru <span class="text-red-500">*</span></label>
+                <button type="button" onclick="togglePassword('password_baru')" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 z-10">
+                    <span class="material-symbols-outlined text-base" id="password_baru-icon">visibility</span>
+                </button>
             </div>
 
-            <div>
-                <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">Ulangi Password <span class="text-red-500">*</span></label>
-                <div class="relative">
-                    <input type="password" id="konfirmasi_password" name="konfirmasi_password" minlength="6" required
-                        class="h-10 w-full rounded-xl border border-gray-200 bg-gray-50/50 pr-10 pl-3.5 text-xs text-gray-900 focus:border-emerald-500 focus:bg-white focus:outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100"
-                        placeholder="Ketik ulang password baru">
-                    <button type="button" onclick="togglePassword('konfirmasi_password')" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">
-                        <span class="material-symbols-outlined text-base" id="konfirmasi_password-icon">visibility</span>
-                    </button>
-                </div>
+            <div class="fl-field fl-field--no-icon fl-field--pw">
+                <input type="password" id="konfirmasi_password" name="konfirmasi_password" minlength="6" required autocomplete="new-password" placeholder="ketik ulang password baru">
+                <label for="konfirmasi_password">Ulangi Password <span class="text-red-500">*</span></label>
+                <button type="button" onclick="togglePassword('konfirmasi_password')" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 z-10">
+                    <span class="material-symbols-outlined text-base" id="konfirmasi_password-icon">visibility</span>
+                </button>
             </div>
 
             <div class="pt-3 flex gap-2">

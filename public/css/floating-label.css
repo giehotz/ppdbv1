@@ -1,0 +1,187 @@
+/* Floating Label + Placeholder (.fl-field)
+ * - State A (kosong, blur): label 15px di tengah, placeholder opacity 0
+ * - State B (fokus, kosong): label naik 11.5px oranye #f97316, border 2.2px #f97316, placeholder opacity 1
+ * - State C/D (terisi/autofill): label tetap naik (:not(:placeholder-shown) / :-webkit-autofill); oranye hanya saat :focus
+ * - State E (dikosongkan + blur): label turun kembali ke tengah */
+.fl-field {
+    position: relative;
+}
+
+.fl-field .fl-icon {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9ca3af;
+    font-size: 18px;
+    pointer-events: none;
+    z-index: 2;
+    transition: color 0.15s ease-out;
+}
+
+.fl-field input,
+.fl-field select,
+.fl-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1.5px solid #d1d5db;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #111827;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.15s ease-out, border-width 0.15s ease-out;
+}
+
+.fl-field input,
+.fl-field select {
+    height: 56px;
+    padding: 22px 12px 8px 42px !important;
+}
+
+.fl-field textarea {
+    min-height: 96px;
+    padding: 24px 12px 10px 12px !important;
+    resize: vertical;
+}
+
+.fl-field--no-icon input,
+.fl-field--no-icon select {
+    padding-left: 12px !important;
+}
+
+.fl-field--pw input {
+    padding-right: 44px !important;
+}
+
+.fl-field input::placeholder,
+.fl-field textarea::placeholder {
+    color: #9ca3af;
+    opacity: 0;
+    transition: opacity 0.15s ease-out;
+}
+
+.fl-field input:focus::placeholder,
+.fl-field textarea:focus::placeholder {
+    opacity: 1;
+}
+
+.fl-field input:focus,
+.fl-field select:focus,
+.fl-field textarea:focus {
+    border-color: #f97316;
+    border-width: 2.2px;
+}
+
+.fl-field label {
+    position: absolute;
+    left: 42px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 15px;
+    color: #6b7280;
+    background-color: transparent;
+    padding: 0;
+    pointer-events: none;
+    z-index: 2;
+    line-height: 1;
+    transition:
+        top 0.24s cubic-bezier(0, 0, 0.2, 1),
+        left 0.24s cubic-bezier(0, 0, 0.2, 1),
+        transform 0.24s cubic-bezier(0, 0, 0.2, 1),
+        font-size 0.24s cubic-bezier(0, 0, 0.2, 1),
+        color 0.24s cubic-bezier(0, 0, 0.2, 1),
+        background-color 0.24s cubic-bezier(0, 0, 0.2, 1);
+}
+
+.fl-field--no-icon label,
+.fl-field textarea ~ label {
+    left: 12px;
+}
+
+.fl-field textarea ~ label {
+    top: 22px;
+}
+
+.fl-field input:focus ~ label,
+.fl-field input:not(:placeholder-shown) ~ label,
+.fl-field input:-webkit-autofill ~ label,
+.fl-field input[type="date"] ~ label,
+.fl-field select ~ label,
+.fl-field textarea:focus ~ label,
+.fl-field textarea:not(:placeholder-shown) ~ label {
+    top: 0;
+    left: 10px;
+    transform: translateY(-50%);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 0 4px;
+    background-color: #ffffff;
+}
+
+.fl-field input:focus ~ label,
+.fl-field select:focus ~ label,
+.fl-field textarea:focus ~ label {
+    color: #f97316;
+}
+
+.fl-field input:focus ~ .fl-icon,
+.fl-field select:focus ~ .fl-icon {
+    color: #f97316;
+}
+
+.fl-field input[readonly],
+.fl-field input:disabled,
+.fl-field select:disabled,
+.fl-field textarea:disabled {
+    opacity: 0.72;
+    cursor: not-allowed;
+    background-color: #f9fafb;
+}
+
+.fl-field input:disabled ~ label,
+.fl-field select:disabled ~ label,
+.fl-field textarea:disabled ~ label {
+    opacity: 0.72;
+}
+
+.fl-field.is-error input,
+.fl-field.is-error select,
+.fl-field.is-error textarea {
+    border-color: #ef4444;
+}
+
+.fl-field.is-error label {
+    color: #ef4444;
+}
+
+html.dark .fl-field input,
+html.dark .fl-field select,
+html.dark .fl-field textarea {
+    background-color: #111827;
+    border-color: #374151;
+    color: #f9fafb;
+}
+
+html.dark .fl-field input[readonly],
+html.dark .fl-field input:disabled,
+html.dark .fl-field select:disabled,
+html.dark .fl-field textarea:disabled {
+    background-color: #1f2937;
+}
+
+html.dark .fl-field input:focus,
+html.dark .fl-field select:focus,
+html.dark .fl-field textarea:focus {
+    border-color: #f97316;
+}
+
+html.dark .fl-field input:focus ~ label,
+html.dark .fl-field input:not(:placeholder-shown) ~ label,
+html.dark .fl-field input:-webkit-autofill ~ label,
+html.dark .fl-field input[type="date"] ~ label,
+html.dark .fl-field select ~ label,
+html.dark .fl-field textarea:focus ~ label,
+html.dark .fl-field textarea:not(:placeholder-shown) ~ label {
+    background-color: #111827;
+}

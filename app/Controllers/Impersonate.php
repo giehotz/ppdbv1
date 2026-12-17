@@ -177,7 +177,7 @@ class Impersonate extends BaseController
 
         $session->regenerate(true);
 
-        catat_log('Impersonate Exit', 'Berhenti menyamar dan kembali ke akun asli');
+        catat_log('Impersonate Exit', 'Berhenti menyamar dan kembali ke akun Admin');
 
         // Redirect kembali ke halaman asal (admin/verifikator/pindahan)
         $returnUrl = $session->get('impersonator_return');

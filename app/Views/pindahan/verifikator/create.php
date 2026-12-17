@@ -192,37 +192,32 @@
             <?= csrf_field() ?>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                    <label for="nisn" class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5">NISN (10 Digit) <span class="text-red-500">*</span></label>
+                <div class="fl-field fl-field--no-icon">
                     <input type="text" name="nisn" id="nisn" required value="<?= old('nisn') ?>"
-                        maxlength="10" minlength="10" pattern="[0-9]{10}" inputmode="numeric"
+                        maxlength="10" minlength="10" pattern="[0-9]{10}" inputmode="numeric" autocomplete="off"
                         oninput="this.value = this.value.replace(/[^0-9]/g, '')"
-                        class="w-full h-10 px-3.5 rounded-xl border border-gray-200 bg-gray-50/50 text-xs text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-white focus:border-brand-500 focus:bg-white focus:outline-none font-mono"
-                        placeholder="Contoh: 0071234567">
+                        class="font-mono" placeholder="contoh: 0071234567">
+                    <label for="nisn">NISN (10 Digit) <span class="text-red-500">*</span></label>
                 </div>
 
-                <div>
-                    <label for="nama_lengkap" class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5">Nama Lengkap <span class="text-red-500">*</span></label>
+                <div class="fl-field fl-field--no-icon">
                     <input type="text" name="nama_lengkap" id="nama_lengkap" required value="<?= old('nama_lengkap') ?>"
-                        minlength="3"
-                        class="w-full h-10 px-3.5 rounded-xl border border-gray-200 bg-gray-50/50 text-xs text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-white focus:border-brand-500 focus:bg-white focus:outline-none"
-                        placeholder="Sesuai Akte Kelahiran / KK">
+                        minlength="3" autocomplete="off" placeholder="contoh: Budi Santoso">
+                    <label for="nama_lengkap">Nama Lengkap <span class="text-red-500">*</span></label>
                 </div>
 
-                <div>
-                    <label for="email" class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5">Email Aktif <span class="text-red-500">*</span></label>
+                <div class="fl-field fl-field--no-icon">
                     <input type="email" name="email" id="email" required value="<?= old('email') ?>"
-                        class="w-full h-10 px-3.5 rounded-xl border border-gray-200 bg-gray-50/50 text-xs text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-white focus:border-brand-500 focus:bg-white focus:outline-none"
-                        placeholder="contoh@email.com">
+                        autocomplete="off" placeholder="contoh: budi@email.com">
+                    <label for="email">Email Aktif <span class="text-red-500">*</span></label>
                 </div>
 
-                <div>
-                    <label for="no_hp" class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5">No. WhatsApp / HP <span class="text-red-500">*</span></label>
+                <div class="fl-field fl-field--no-icon">
                     <input type="tel" name="no_hp" id="no_hp" required value="<?= old('no_hp') ?>"
-                        maxlength="16" inputmode="numeric"
+                        maxlength="16" inputmode="numeric" autocomplete="off"
                         oninput="this.value = this.value.replace(/[^0-9]/g, '')"
-                        class="w-full h-10 px-3.5 rounded-xl border border-gray-200 bg-gray-50/50 text-xs text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-white focus:border-brand-500 focus:bg-white focus:outline-none font-mono"
-                        placeholder="Contoh: 081234567890">
+                        class="font-mono" placeholder="contoh: 081234567890">
+                    <label for="no_hp">No. WhatsApp / HP <span class="text-red-500">*</span></label>
                 </div>
 
                 <div>

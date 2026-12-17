@@ -21,10 +21,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
             <!-- Nama Asal Sekolah -->
             <div class="md:col-span-2">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
-                    <label class="block text-xs font-bold text-gray-700 dark:text-gray-300">
-                        Nama Asal Sekolah / Madrasah <span class="text-red-500">*</span>
-                    </label>
+                <div class="flex justify-end mb-2">
                     <!-- Toggle Opsi Wilayah -->
                     <button type="button" id="btnToggleFilterWilayah" class="inline-flex items-center gap-1 text-[11px] font-bold text-brand-600 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300 transition-colors">
                         <span class="material-symbols-outlined text-xs">tune</span>
@@ -34,10 +31,11 @@
 
                 <!-- Input Pencarian Langsung -->
                 <div class="relative">
-                    <div class="input-icon-wrapper relative">
-                        <span class="input-icon material-symbols-outlined" id="iconSearchSekolah">school</span>
-                        <input type="text" id="inputNamaSekolah" name="nama_sekolah" value="<?= esc($siswa['nama_sekolah'] ?? '', 'attr') ?>" autocomplete="off" class="form-input-control border border-gray-300 dark:border-gray-600 pr-10" placeholder="Ketik nama sekolah/madrasah (min. 3 huruf) atau ketik manual...">
-                        <button type="button" id="btnClearSekolah" class="<?= !empty($siswa['nama_sekolah']) ? '' : 'hidden' ?> absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors" title="Bersihkan input">
+                    <div class="fl-field fl-field--pw">
+                        <input type="text" id="inputNamaSekolah" name="nama_sekolah" value="<?= esc($siswa['nama_sekolah'] ?? '', 'attr') ?>" autocomplete="off" placeholder="contoh: SDN 1 Kota Agung (min. 3 huruf)">
+                        <label for="inputNamaSekolah">Nama Asal Sekolah / Madrasah <span class="text-red-500">*</span></label>
+                        <span class="material-symbols-outlined fl-icon" id="iconSearchSekolah">school</span>
+                        <button type="button" id="btnClearSekolah" class="<?= !empty($siswa['nama_sekolah']) ? '' : 'hidden' ?> absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors z-10" title="Bersihkan input">
                             <span class="material-symbols-outlined text-base">cancel</span>
                         </button>
                     </div>
@@ -148,61 +146,47 @@
 
             <!-- NPSN Asal Sekolah -->
             <div>
-                <div class="flex items-center justify-between mb-2">
-                    <label class="block text-xs font-bold text-gray-700 dark:text-gray-300">
-                        NPSN Asal Sekolah
-                    </label>
+                <div class="fl-field">
+                    <input type="text" id="inputNpsnSekolah" name="npsn_sekolah" value="<?= esc($siswa['npsn_sekolah'] ?? '', 'attr') ?>" maxlength="8" class="font-mono" placeholder="contoh: 10805123">
+                    <label for="inputNpsnSekolah">NPSN Asal Sekolah</label>
+                    <span class="material-symbols-outlined fl-icon">numbers</span>
+                </div>
+                <div class="flex justify-end mt-1">
                     <button type="button" id="btnCariNpsn" class="text-[11px] text-brand-600 dark:text-brand-400 hover:underline font-semibold flex items-center gap-0.5">
                         <span class="material-symbols-outlined text-xs">search</span> Cari via NPSN
                     </button>
                 </div>
-                <div class="input-icon-wrapper">
-                    <span class="input-icon material-symbols-outlined">numbers</span>
-                    <input type="text" id="inputNpsnSekolah" name="npsn_sekolah" value="<?= esc($siswa['npsn_sekolah'] ?? '', 'attr') ?>" maxlength="8" class="form-input-control border border-gray-300 dark:border-gray-600 font-mono" placeholder="8 digit NPSN sekolah">
-                </div>
             </div>
 
             <!-- Jenjang Asal Sekolah -->
-            <div>
-                <label class="mb-2 block text-xs font-bold text-gray-700 dark:text-gray-300">
-                    Jenjang Asal Sekolah
-                </label>
-                <div class="input-icon-wrapper">
-                    <span class="input-icon material-symbols-outlined">stairs</span>
-                    <select id="selectJenjangSekolah" name="jenjang_sekolah" class="form-input-control border border-gray-300 dark:border-gray-600 cursor-pointer">
-                        <option value="">-- Pilih Jenjang --</option>
-                        <option value="TK/RA/PAUD" <?= ($siswa['jenjang_sekolah'] ?? '') == 'TK/RA/PAUD' ? 'selected' : '' ?>>TK / RA / PAUD</option>
-                        <option value="SD/MI" <?= ($siswa['jenjang_sekolah'] ?? '') == 'SD/MI' ? 'selected' : '' ?>>SD / MI</option>
-                        <option value="SMP/MTs" <?= ($siswa['jenjang_sekolah'] ?? '') == 'SMP/MTs' ? 'selected' : '' ?>>SMP / MTs</option>
-                        <option value="Lainnya" <?= ($siswa['jenjang_sekolah'] ?? '') == 'Lainnya' ? 'selected' : '' ?>>Lainnya / Tidak Sekolah</option>
-                    </select>
-                </div>
+            <div class="fl-field">
+                <select id="selectJenjangSekolah" name="jenjang_sekolah" class="cursor-pointer">
+                    <option value="">-- Pilih Jenjang --</option>
+                    <option value="TK/RA/PAUD" <?= ($siswa['jenjang_sekolah'] ?? '') == 'TK/RA/PAUD' ? 'selected' : '' ?>>TK / RA / PAUD</option>
+                    <option value="SD/MI" <?= ($siswa['jenjang_sekolah'] ?? '') == 'SD/MI' ? 'selected' : '' ?>>SD / MI</option>
+                    <option value="SMP/MTs" <?= ($siswa['jenjang_sekolah'] ?? '') == 'SMP/MTs' ? 'selected' : '' ?>>SMP / MTs</option>
+                    <option value="Lainnya" <?= ($siswa['jenjang_sekolah'] ?? '') == 'Lainnya' ? 'selected' : '' ?>>Lainnya / Tidak Sekolah</option>
+                </select>
+                <label for="selectJenjangSekolah">Jenjang Asal Sekolah</label>
+                <span class="material-symbols-outlined fl-icon">stairs</span>
             </div>
 
             <!-- Status Asal Sekolah -->
-            <div>
-                <label class="mb-2 block text-xs font-bold text-gray-700 dark:text-gray-300">
-                    Status Asal Sekolah
-                </label>
-                <div class="input-icon-wrapper">
-                    <span class="input-icon material-symbols-outlined">verified</span>
-                    <select id="selectStatusSekolah" name="status_sekolah" class="form-input-control border border-gray-300 dark:border-gray-600 cursor-pointer">
-                        <option value="">-- Pilih Status --</option>
-                        <option value="Negeri" <?= ($siswa['status_sekolah'] ?? '') == 'Negeri' ? 'selected' : '' ?>>Negeri</option>
-                        <option value="Swasta" <?= ($siswa['status_sekolah'] ?? '') == 'Swasta' ? 'selected' : '' ?>>Swasta</option>
-                    </select>
-                </div>
+            <div class="fl-field">
+                <select id="selectStatusSekolah" name="status_sekolah" class="cursor-pointer">
+                    <option value="">-- Pilih Status --</option>
+                    <option value="Negeri" <?= ($siswa['status_sekolah'] ?? '') == 'Negeri' ? 'selected' : '' ?>>Negeri</option>
+                    <option value="Swasta" <?= ($siswa['status_sekolah'] ?? '') == 'Swasta' ? 'selected' : '' ?>>Swasta</option>
+                </select>
+                <label for="selectStatusSekolah">Status Asal Sekolah</label>
+                <span class="material-symbols-outlined fl-icon">verified</span>
             </div>
 
             <!-- Kabupaten / Kota Asal Sekolah -->
-            <div>
-                <label class="mb-2 block text-xs font-bold text-gray-700 dark:text-gray-300">
-                    Kabupaten / Kota Asal Sekolah
-                </label>
-                <div class="input-icon-wrapper">
-                    <span class="input-icon material-symbols-outlined">location_on</span>
-                    <input type="text" id="inputLokasiSekolah" name="lokasi_sekolah" value="<?= esc($siswa['lokasi_sekolah'] ?? '', 'attr') ?>" class="form-input-control border border-gray-300 dark:border-gray-600" placeholder="Kota / Kabupaten sekolah asal">
-                </div>
+            <div class="fl-field">
+                <input type="text" id="inputLokasiSekolah" name="lokasi_sekolah" value="<?= esc($siswa['lokasi_sekolah'] ?? '', 'attr') ?>" placeholder="contoh: Kab. Tanggamus">
+                <label for="inputLokasiSekolah">Kabupaten / Kota Asal Sekolah</label>
+                <span class="material-symbols-outlined fl-icon">location_on</span>
             </div>
         </div>
     </div>
@@ -215,12 +199,10 @@
         </div>
 
         <div>
-            <label class="mb-2 block text-xs font-bold text-gray-700 dark:text-gray-300">
-                Peminatan / Jurusan (Khusus Lanjutan SMP/SMA/SMK)
-            </label>
-            <div class="input-icon-wrapper">
-                <span class="input-icon material-symbols-outlined">category</span>
-                <input type="text" name="komp_ahli" value="<?= esc($siswa['komp_ahli'] ?? '', 'attr') ?>" class="form-input-control border border-gray-300 dark:border-gray-600" placeholder="Contoh: IPA / IPS / TKJ / Rekayasa Perangkat Lunak (Kosongkan jika dasar)">
+            <div class="fl-field">
+                <input type="text" id="as_komp_ahli" name="komp_ahli" value="<?= esc($siswa['komp_ahli'] ?? '', 'attr') ?>" placeholder="contoh: IPA / IPS / TKJ / RPL">
+                <label for="as_komp_ahli">Peminatan / Jurusan (Khusus SMP/SMA/SMK)</label>
+                <span class="material-symbols-outlined fl-icon">category</span>
             </div>
             <p class="text-[11px] text-gray-400 mt-1.5">Kosongkan kolom ini apabila jenjang yang didaftar adalah jenjang dasar (TK/SD).</p>
         </div>

@@ -145,13 +145,13 @@ Item Pembiayaan
         </div>
         <form action="<?= base_url('admin/pembiayaan/store') ?>" method="post" class="p-6 space-y-4">
             <?= csrf_field() ?>
-            <div>
-                <label class="mb-2 block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300">Nama Item <span class="text-red-500">*</span></label>
-                <input type="text" name="nama" required class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-800 shadow-theme-xs focus:border-brand-300 focus:ring-brand-500 dark:border-gray-700 dark:bg-gray-800 dark:text-white outline-none" placeholder="Contoh: Seragam Batik & Olahraga">
+            <div class="fl-field fl-field--no-icon">
+                <input type="text" id="add_nama" name="nama" required placeholder="contoh: Seragam Batik & Olahraga">
+                <label for="add_nama">Nama Item <span class="text-red-500">*</span></label>
             </div>
-            <div>
-                <label class="mb-2 block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300">Harga Satuan (Rp) <span class="text-red-500">*</span></label>
-                <input type="number" name="harga" required min="0" class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-800 shadow-theme-xs focus:border-brand-300 focus:ring-brand-500 dark:border-gray-700 dark:bg-gray-800 dark:text-white outline-none" placeholder="0">
+            <div class="fl-field fl-field--no-icon">
+                <input type="number" id="add_harga" name="harga" required min="0" placeholder="contoh: 250000">
+                <label for="add_harga">Harga Satuan (Rp) <span class="text-red-500">*</span></label>
             </div>
             <div>
                 <label class="mb-2 block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300">Sasaran Gender</label>
@@ -161,9 +161,9 @@ Item Pembiayaan
                     <option value="P">Khusus Perempuan</option>
                 </select>
             </div>
-            <div>
-                <label class="mb-2 block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300">Nomor Urutan</label>
-                <input type="number" name="urutan" value="0" min="0" class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-800 shadow-theme-xs focus:border-brand-300 focus:ring-brand-500 dark:border-gray-700 dark:bg-gray-800 dark:text-white outline-none">
+            <div class="fl-field fl-field--no-icon">
+                <input type="number" id="add_urutan" name="urutan" value="0" min="0" placeholder="contoh: 1">
+                <label for="add_urutan">Nomor Urutan</label>
             </div>
             <div class="flex justify-end gap-2.5 pt-4 border-t border-gray-100 dark:border-gray-800">
                 <button type="button" onclick="document.getElementById('modalTambah').classList.add('hidden')" class="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-5 py-2.5 text-xs font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-50 transition shadow-theme-xs">Batal</button>
@@ -188,13 +188,13 @@ Item Pembiayaan
         <form action="<?= base_url('admin/pembiayaan/update') ?>" method="post" class="p-6 space-y-4">
             <?= csrf_field() ?>
             <input type="hidden" name="id_item" id="edit_id">
-            <div>
-                <label class="mb-2 block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300">Nama Item <span class="text-red-500">*</span></label>
-                <input type="text" name="nama" id="edit_nama" required class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-800 shadow-theme-xs focus:border-brand-300 focus:ring-brand-500 dark:border-gray-700 dark:bg-gray-800 dark:text-white outline-none">
+            <div class="fl-field fl-field--no-icon">
+                <input type="text" name="nama" id="edit_nama" required placeholder="contoh: Seragam Batik & Olahraga">
+                <label for="edit_nama">Nama Item <span class="text-red-500">*</span></label>
             </div>
-            <div>
-                <label class="mb-2 block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300">Harga Satuan (Rp) <span class="text-red-500">*</span></label>
-                <input type="number" name="harga" id="edit_harga" required min="0" class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-800 shadow-theme-xs focus:border-brand-300 focus:ring-brand-500 dark:border-gray-700 dark:bg-gray-800 dark:text-white outline-none">
+            <div class="fl-field fl-field--no-icon">
+                <input type="number" name="harga" id="edit_harga" required min="0" placeholder="contoh: 250000">
+                <label for="edit_harga">Harga Satuan (Rp) <span class="text-red-500">*</span></label>
             </div>
             <div>
                 <label class="mb-2 block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300">Sasaran Gender</label>
@@ -204,9 +204,9 @@ Item Pembiayaan
                     <option value="P">Khusus Perempuan</option>
                 </select>
             </div>
-            <div>
-                <label class="mb-2 block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300">Nomor Urutan</label>
-                <input type="number" name="urutan" id="edit_urutan" min="0" class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-800 shadow-theme-xs focus:border-brand-300 focus:ring-brand-500 dark:border-gray-700 dark:bg-gray-800 dark:text-white outline-none">
+            <div class="fl-field fl-field--no-icon">
+                <input type="number" name="urutan" id="edit_urutan" min="0" placeholder="contoh: 1">
+                <label for="edit_urutan">Nomor Urutan</label>
             </div>
             <div class="flex justify-end gap-2.5 pt-4 border-t border-gray-100 dark:border-gray-800">
                 <button type="button" onclick="document.getElementById('modalEdit').classList.add('hidden')" class="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-5 py-2.5 text-xs font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-50 transition shadow-theme-xs">Batal</button>
