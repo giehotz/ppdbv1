@@ -34,6 +34,11 @@
             --neo-purple: #C084FC;
             --neo-orange: #FF9F1C;
             --neo-bg: #FFFDF5;
+            --neo-enter: 250ms;
+            --neo-exit: 150ms;
+            --neo-stagger: 40ms;
+            --neo-ease-enter: cubic-bezier(0.34, 1.45, 0.64, 1);
+            --neo-ease-exit: cubic-bezier(0.4, 0, 1, 1);
         }
 
         html {
@@ -92,10 +97,60 @@
             box-shadow: 0px 0px 0px 0px #000000;
         }
 
+        .neo-card-hover {
+            transition: transform 220ms var(--neo-ease-enter), box-shadow 220ms var(--neo-ease-enter);
+        }
+
         .neo-card-hover:hover {
-            transform: translate(-3px, -3px);
+            transform: translate(-4px, -4px) rotate(-0.6deg);
             box-shadow: 8px 8px 0px 0px #000000;
         }
+
+        .neo-card-hover:nth-child(even):hover {
+            transform: translate(-4px, -4px) rotate(0.6deg);
+        }
+
+        .neo-card-hover:active {
+            transform: translate(2px, 2px) scale(0.99);
+            box-shadow: 2px 2px 0px 0px #000000;
+        }
+
+        /* Floating Neo Stickers */
+        @keyframes neo-float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .neo-sticker {
+            animation: neo-float 3.8s ease-in-out infinite;
+        }
+        .neo-sticker-delay-1 { animation-delay: 0.9s; }
+        .neo-sticker-delay-2 { animation-delay: 1.8s; }
+
+        /* Scroll Progress Bar & Navbar Scrollspy Active Pills */
+        #scroll-progress-bar {
+            position: absolute;
+            left: 0;
+            bottom: -3px;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #FFE600 0%, #FF6B8B 50%, #00D2FF 100%);
+            transform-origin: left center;
+            transform: scaleX(0);
+            z-index: 60;
+            pointer-events: none;
+        }
+        .nav-pill.is-active {
+            border-color: #000000 !important;
+            box-shadow: 2px 2px 0px 0px #000000;
+            transform: translate(-1px, -1px);
+            color: #000000;
+        }
+        .nav-pill-yellow.is-active { background-color: #FFE600; }
+        .nav-pill-cyan.is-active { background-color: #00D2FF; }
+        .nav-pill-lime.is-active { background-color: #A3E635; }
+        .nav-pill-pink.is-active { background-color: #FF6B8B; }
+        .nav-pill-purple.is-active { background-color: #C084FC; }
+        .nav-pill-orange.is-active { background-color: #FF9F1C; }
 
         /* Retro Dot Grid Background */
         .bg-neo-dots {
@@ -143,10 +198,11 @@
             100% { transform: translateX(-50%); }
         }
 
-        /* Mobile Menu */
+        /* Mobile Menu (Enter 250ms, Exit 150ms, Stagger 40ms) */
         #mobile-menu {
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: max-height var(--neo-exit) var(--neo-ease-exit), opacity var(--neo-exit) var(--neo-ease-exit), transform var(--neo-exit) var(--neo-ease-exit), visibility var(--neo-exit);
             transform-origin: top;
+            transform: translateY(-6px);
             max-height: 0;
             opacity: 0;
             visibility: hidden;
@@ -155,10 +211,120 @@
         }
 
         #mobile-menu.open {
+            transition: max-height var(--neo-enter) var(--neo-ease-enter), opacity var(--neo-enter) var(--neo-ease-enter), transform var(--neo-enter) var(--neo-ease-enter), visibility var(--neo-enter);
+            transform: translateY(0);
             max-height: 600px;
             opacity: 1;
             visibility: visible;
             pointer-events: auto;
+        }
+
+        #mobile-menu a {
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity var(--neo-exit) var(--neo-ease-exit), transform var(--neo-exit) var(--neo-ease-exit), background-color 150ms ease;
+            transition-delay: 0ms;
+        }
+
+        #mobile-menu.open a {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity var(--neo-enter) var(--neo-ease-enter), transform var(--neo-enter) var(--neo-ease-enter), background-color 150ms ease;
+            transition-delay: calc(var(--stagger-i, 0) * var(--neo-stagger));
+        }
+
+        /* Stagger Reveal (Enter 250ms Spring, Stagger 40ms) */
+        .neo-stagger-item,
+        .neo-reveal {
+            opacity: 0;
+            transform: translateY(22px) scale(0.96);
+            transition: opacity var(--neo-enter) ease-out, transform var(--neo-enter) var(--neo-ease-enter);
+            transition-delay: calc(var(--stagger-i, 0) * var(--neo-stagger));
+        }
+
+        .neo-stagger-item.is-visible,
+        .neo-reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .neo-stagger-item.is-settled,
+        .neo-reveal.is-settled {
+            transition-delay: 0ms;
+            transition-duration: 220ms;
+        }
+
+        /* Modal & Lightbox (Enter 250ms, Exit 150ms) */
+        .neo-modal-backdrop {
+            opacity: 0;
+            transition: opacity var(--neo-exit) var(--neo-ease-exit);
+        }
+        .neo-modal-backdrop.is-open {
+            opacity: 1;
+            transition: opacity var(--neo-enter) var(--neo-ease-enter);
+        }
+        .neo-modal-panel {
+            opacity: 0;
+            transform: scale(0.95) translateY(10px);
+            transition: opacity var(--neo-exit) var(--neo-ease-exit), transform var(--neo-exit) var(--neo-ease-exit);
+        }
+        .neo-modal-backdrop.is-open .neo-modal-panel {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            transition: opacity var(--neo-enter) var(--neo-ease-enter), transform var(--neo-enter) var(--neo-ease-enter);
+        }
+
+        /* FAQ Accordion (Enter 250ms, Exit 150ms) */
+        .faq-content {
+            display: block;
+            max-height: 0;
+            opacity: 0;
+            padding-top: 0 !important;
+            padding-bottom: 0 !important;
+            border-top-width: 0 !important;
+            overflow: hidden;
+            transition: max-height var(--neo-exit) var(--neo-ease-exit), opacity var(--neo-exit) var(--neo-ease-exit), padding var(--neo-exit) var(--neo-ease-exit);
+        }
+        .faq-content.is-open {
+            max-height: 520px;
+            opacity: 1;
+            padding-top: 0.75rem !important;
+            padding-bottom: 1.5rem !important;
+            border-top-width: 2px !important;
+            transition: max-height var(--neo-enter) var(--neo-ease-enter), opacity var(--neo-enter) var(--neo-ease-enter), padding var(--neo-enter) var(--neo-ease-enter);
+        }
+
+        /* Back to Top (Enter 250ms, Exit 150ms) */
+        #backToTopBtn {
+            transform: translateY(10px);
+            transition: opacity var(--neo-exit) var(--neo-ease-exit), transform var(--neo-exit) var(--neo-ease-exit), visibility var(--neo-exit), box-shadow 150ms ease;
+        }
+        #backToTopBtn.is-visible {
+            opacity: 1 !important;
+            visibility: visible !important;
+            transform: translateY(0);
+            transition: opacity var(--neo-enter) var(--neo-ease-enter), transform var(--neo-enter) var(--neo-ease-enter), visibility var(--neo-enter), box-shadow 150ms ease;
+        }
+
+        /* Hero Title Neo-Brutalist White + Black Outer Stroke */
+        .neo-hero-title {
+            color: #FFFFFF;
+            paint-order: stroke fill;
+            -webkit-text-stroke: 6px #000000;
+            text-shadow: 4px 4px 0px #000000;
+        }
+        @media (max-width: 639.98px) {
+            .neo-hero-title {
+                -webkit-text-stroke: 3.5px #000000;
+                text-shadow: 2px 2px 0px #000000;
+            }
+        }
+
+        /* Hero background attachment fixed hanya di tablet/desktop agar mobile tidak zoom */
+        @media (min-width: 768px) {
+            #beranda[style*="background-image"] {
+                background-attachment: fixed;
+            }
         }
 
         /* Custom Scrollbar */
@@ -577,8 +743,13 @@
                 transition-duration: 0.01ms !important;
                 scroll-behavior: auto !important;
             }
-            .marquee-content, .marquee-ticker {
+            .marquee-content, .marquee-ticker, .neo-sticker {
                 animation: none !important;
+            }
+            .neo-stagger-item, .neo-reveal, #mobile-menu a {
+                opacity: 1 !important;
+                transform: none !important;
+                transition-delay: 0ms !important;
             }
         }
 
@@ -654,16 +825,16 @@
                 </div>
             </a>
 
-            <!-- Desktop Menu (Pills with Neo Hover) -->
+            <!-- Desktop Menu (Pills with Neo Hover & Scrollspy) -->
             <div class="hidden lg:flex items-center space-x-1 font-bold text-sm">
-                <a href="#beranda" class="px-4 py-2 rounded-lg border-2 border-transparent hover:border-black hover:bg-[#FFE600] hover:shadow-[2px_2px_0px_0px_#000] transition-all">Beranda</a>
-                <a href="#fitur" class="px-4 py-2 rounded-lg border-2 border-transparent hover:border-black hover:bg-[#00D2FF] hover:shadow-[2px_2px_0px_0px_#000] transition-all">Keunggulan</a>
-                <a href="#jadwal" class="px-4 py-2 rounded-lg border-2 border-transparent hover:border-black hover:bg-[#A3E635] hover:shadow-[2px_2px_0px_0px_#000] transition-all">Jadwal</a>
-                <a href="#syarat" class="px-4 py-2 rounded-lg border-2 border-transparent hover:border-black hover:bg-[#FF6B8B] hover:shadow-[2px_2px_0px_0px_#000] transition-all">Syarat</a>
+                <a href="#beranda" class="nav-pill nav-pill-yellow px-4 py-2 rounded-lg border-2 border-transparent hover:border-black hover:bg-[#FFE600] hover:shadow-[2px_2px_0px_0px_#000] transition-all">Beranda</a>
+                <a href="#fitur" class="nav-pill nav-pill-cyan px-4 py-2 rounded-lg border-2 border-transparent hover:border-black hover:bg-[#00D2FF] hover:shadow-[2px_2px_0px_0px_#000] transition-all">Keunggulan</a>
+                <a href="#jadwal" class="nav-pill nav-pill-lime px-4 py-2 rounded-lg border-2 border-transparent hover:border-black hover:bg-[#A3E635] hover:shadow-[2px_2px_0px_0px_#000] transition-all">Jadwal</a>
+                <a href="#syarat" class="nav-pill nav-pill-pink px-4 py-2 rounded-lg border-2 border-transparent hover:border-black hover:bg-[#FF6B8B] hover:shadow-[2px_2px_0px_0px_#000] transition-all">Syarat</a>
                 <?php if (!empty($galeri)): ?>
-                    <a href="#galeri" class="px-4 py-2 rounded-lg border-2 border-transparent hover:border-black hover:bg-[#C084FC] hover:shadow-[2px_2px_0px_0px_#000] transition-all">Galeri</a>
+                    <a href="#galeri" class="nav-pill nav-pill-purple px-4 py-2 rounded-lg border-2 border-transparent hover:border-black hover:bg-[#C084FC] hover:shadow-[2px_2px_0px_0px_#000] transition-all">Galeri</a>
                 <?php endif; ?>
-                <a href="#kontak" class="px-4 py-2 rounded-lg border-2 border-transparent hover:border-black hover:bg-[#FF9F1C] hover:shadow-[2px_2px_0px_0px_#000] transition-all">Kontak</a>
+                <a href="#kontak" class="nav-pill nav-pill-orange px-4 py-2 rounded-lg border-2 border-transparent hover:border-black hover:bg-[#FF9F1C] hover:shadow-[2px_2px_0px_0px_#000] transition-all">Kontak</a>
                 <?php if (isset($content['pendaftar']['is_visible']) && $content['pendaftar']['is_visible'] === '1'): ?>
                     <a href="<?= base_url('pendaftar') ?>" class="px-4 py-2 rounded-lg border-2 border-black bg-white shadow-[2px_2px_0px_0px_#000] hover:bg-[#FFE600] transition-all flex items-center gap-1.5">
                         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -709,30 +880,31 @@
                 </div>
             </div>
         </div>
+        <div id="scroll-progress-bar" aria-hidden="true"></div>
     </nav>
 
     <!-- HERO SECTION -->
     <?php $heroBg = $content['hero']['background_image'] ?? ''; ?>
-    <header id="beranda" class="relative py-10 md:py-24 border-b-[3px] border-black overflow-hidden <?= empty($heroBg) ? 'bg-neo-grid' : '' ?>" <?= !empty($heroBg) ? 'style="background-image: linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.9)), url(\'' . base_url($heroBg) . '\'); background-attachment: fixed; background-size: cover; background-position: center;"' : '' ?>>
+    <header id="beranda" class="relative py-10 md:py-24 border-b-[3px] border-black overflow-hidden <?= empty($heroBg) ? 'bg-neo-grid' : '' ?>" <?= !empty($heroBg) ? 'style="background-image: radial-gradient(circle at 50% 45%, rgba(255,255,255,0.48) 0%, rgba(255,255,255,0.22) 65%, rgba(255,255,255,0.32) 100%), url(\'' . base_url($heroBg) . '\'); background-size: cover; background-position: center;"' : '' ?>>
         <!-- Floating Neo Stickers -->
-        <div class="hidden lg:block absolute top-12 left-10 -rotate-6 z-0">
-            <span class="inline-block px-4 py-2 bg-[#FF6B8B] text-white font-black text-xs uppercase tracking-wider rounded-xl border-2 border-black shadow-[3px_3px_0px_0px_#000]">
+        <div class="neo-sticker hidden lg:block absolute top-12 left-10 z-0">
+            <span class="inline-block -rotate-6 px-4 py-2 bg-[#FF6B8B] text-white font-black text-xs uppercase tracking-wider rounded-xl border-2 border-black shadow-[3px_3px_0px_0px_#000]">
                 ✨ 100% Online & Praktis
             </span>
         </div>
-        <div class="hidden lg:block absolute top-20 right-12 rotate-6 z-0">
-            <span class="inline-block px-4 py-2 bg-[#00D2FF] text-black font-black text-xs uppercase tracking-wider rounded-xl border-2 border-black shadow-[3px_3px_0px_0px_#000]">
+        <div class="neo-sticker neo-sticker-delay-1 hidden lg:block absolute top-20 right-12 z-0">
+            <span class="inline-block rotate-6 px-4 py-2 bg-[#00D2FF] text-black font-black text-xs uppercase tracking-wider rounded-xl border-2 border-black shadow-[3px_3px_0px_0px_#000]">
                 🎓 Kuota Terbatas!
             </span>
         </div>
-        <div class="hidden lg:block absolute bottom-12 left-16 rotate-3 z-0">
-            <span class="inline-block px-4 py-2 bg-[#A3E635] text-black font-black text-xs uppercase tracking-wider rounded-xl border-2 border-black shadow-[3px_3px_0px_0px_#000]">
+        <div class="neo-sticker neo-sticker-delay-2 hidden lg:block absolute bottom-12 left-16 z-0">
+            <span class="inline-block rotate-3 px-4 py-2 bg-[#A3E635] text-black font-black text-xs uppercase tracking-wider rounded-xl border-2 border-black shadow-[3px_3px_0px_0px_#000]">
                 🚀 Akreditasi Unggul
             </span>
         </div>
 
         <div class="container mx-auto px-4 md:px-6 relative z-10">
-            <div class="max-w-4xl mx-auto text-center flex flex-col items-center">
+            <div data-stagger-group class="max-w-4xl mx-auto text-center flex flex-col items-center">
 
                 <!-- Badge Pill -->
                 <div class="badge-pill inline-flex items-center gap-1.5 md:gap-2 px-3 md:px-5 py-1.5 md:py-2 rounded-full bg-[#FFE600] border-2 border-black shadow-[4px_4px_0px_0px_#000] mb-4 md:mb-8 font-black text-[10px] md:text-sm tracking-wider uppercase transform hover:scale-105 transition-transform">
@@ -741,7 +913,7 @@
                 </div>
 
                 <!-- Main Headline -->
-                <h1 class="font-heading font-black text-2xl sm:text-4xl md:text-5xl lg:text-7xl leading-[1.15] tracking-tight text-black mb-4 md:mb-8">
+                <h1 class="neo-hero-title font-heading font-black text-2xl sm:text-4xl md:text-5xl lg:text-7xl leading-[1.15] tracking-tight mb-4 md:mb-8">
                     <?= $content['hero']['headline'] ?? 'Penerimaan Peserta Didik Baru (PPDB)' ?>
                 </h1>
 
@@ -772,20 +944,20 @@
                 </div>
 
                 <!-- Quick Stats Badges -->
-                <div class="hero-stats-grid grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-2.5 md:gap-4 mt-5 sm:mt-8 md:mt-14 w-full max-w-xs sm:max-w-md md:max-w-3xl mx-auto">
-                    <div class="bg-[#BAE6FD] p-2 sm:p-3 md:p-4 rounded-lg md:rounded-xl border-2 border-black shadow-[2px_2px_0px_0px_#000] md:shadow-[3px_3px_0px_0px_#000] text-center">
+                <div data-stagger-group class="hero-stats-grid grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-2.5 md:gap-4 mt-5 sm:mt-8 md:mt-14 w-full max-w-xs sm:max-w-md md:max-w-3xl mx-auto">
+                    <div class="neo-card-hover bg-[#BAE6FD] p-2 sm:p-3 md:p-4 rounded-lg md:rounded-xl border-2 border-black shadow-[2px_2px_0px_0px_#000] md:shadow-[3px_3px_0px_0px_#000] text-center">
                         <div class="font-heading font-black text-base sm:text-xl md:text-3xl text-black leading-tight">A</div>
                         <div class="text-[9px] sm:text-[10px] md:text-xs font-bold text-black uppercase mt-0.5 md:mt-1 tracking-tight">Akreditasi</div>
                     </div>
-                    <div class="bg-[#BBF7D0] p-2 sm:p-3 md:p-4 rounded-lg md:rounded-xl border-2 border-black shadow-[2px_2px_0px_0px_#000] md:shadow-[3px_3px_0px_0px_#000] text-center">
+                    <div class="neo-card-hover bg-[#BBF7D0] p-2 sm:p-3 md:p-4 rounded-lg md:rounded-xl border-2 border-black shadow-[2px_2px_0px_0px_#000] md:shadow-[3px_3px_0px_0px_#000] text-center">
                         <div class="font-heading font-black text-base sm:text-xl md:text-3xl text-black leading-tight">100%</div>
                         <div class="text-[9px] sm:text-[10px] md:text-xs font-bold text-black uppercase mt-0.5 md:mt-1 tracking-tight">Digital & Cepat</div>
                     </div>
-                    <div class="bg-[#FED7AA] p-2 sm:p-3 md:p-4 rounded-lg md:rounded-xl border-2 border-black shadow-[2px_2px_0px_0px_#000] md:shadow-[3px_3px_0px_0px_#000] text-center">
+                    <div class="neo-card-hover bg-[#FED7AA] p-2 sm:p-3 md:p-4 rounded-lg md:rounded-xl border-2 border-black shadow-[2px_2px_0px_0px_#000] md:shadow-[3px_3px_0px_0px_#000] text-center">
                         <div class="font-heading font-black text-base sm:text-xl md:text-3xl text-black leading-tight">Gratis</div>
                         <div class="text-[9px] sm:text-[10px] md:text-xs font-bold text-black uppercase mt-0.5 md:mt-1 tracking-tight">Biaya Formulir</div>
                     </div>
-                    <div class="bg-[#FBCFE8] p-2 sm:p-3 md:p-4 rounded-lg md:rounded-xl border-2 border-black shadow-[2px_2px_0px_0px_#000] md:shadow-[3px_3px_0px_0px_#000] text-center">
+                    <div class="neo-card-hover bg-[#FBCFE8] p-2 sm:p-3 md:p-4 rounded-lg md:rounded-xl border-2 border-black shadow-[2px_2px_0px_0px_#000] md:shadow-[3px_3px_0px_0px_#000] text-center">
                         <div class="font-heading font-black text-base sm:text-xl md:text-3xl text-black leading-tight">24/7</div>
                         <div class="text-[9px] sm:text-[10px] md:text-xs font-bold text-black uppercase mt-0.5 md:mt-1 tracking-tight">Bantuan</div>
                     </div>
@@ -801,7 +973,7 @@
             <div class="container mx-auto px-4 md:px-6">
 
                 <!-- Section Header -->
-                <div class="section-header text-center mb-10 md:mb-16 max-w-2xl mx-auto">
+                <div data-stagger-group class="section-header text-center mb-10 md:mb-16 max-w-2xl mx-auto">
                     <span class="inline-block px-3 md:px-4 py-1 md:py-1.5 bg-[#A3E635] text-black font-black text-[10px] md:text-xs uppercase tracking-widest rounded-lg border-2 border-black shadow-[3px_3px_0px_0px_#000] mb-3 md:mb-4">
                         ✨ KEUNGGULAN KAMI
                     </span>
@@ -813,7 +985,7 @@
                 <?php
                 $pastelColors = ['bg-[#FEF08A]', 'bg-[#BAE6FD]', 'bg-[#BBF7D0]', 'bg-[#FBCFE8]', 'bg-[#DDD6FE]', 'bg-[#FED7AA]'];
                 ?>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
+                <div data-stagger-group class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
                     <?php foreach ($fitur as $idx => $f):
                         $cardBg = $pastelColors[$idx % count($pastelColors)];
                     ?>
@@ -843,7 +1015,7 @@
         <div class="container mx-auto px-4 md:px-6">
 
             <!-- Header -->
-            <div class="section-header text-center mb-10 md:mb-16 max-w-2xl mx-auto">
+            <div data-stagger-group class="section-header text-center mb-10 md:mb-16 max-w-2xl mx-auto">
                 <span class="inline-block px-3 md:px-4 py-1 md:py-1.5 bg-white text-black font-black text-[10px] md:text-xs uppercase tracking-widest rounded-lg border-2 border-black shadow-[3px_3px_0px_0px_#000] mb-3 md:mb-4">
                     📅 TIMELINE RESMI
                 </span>
@@ -854,7 +1026,7 @@
             </div>
 
             <!-- Steps Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8 max-w-6xl mx-auto">
+            <div data-stagger-group class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8 max-w-6xl mx-auto">
 
                 <!-- Step 1 -->
                 <div class="bg-white p-8 rounded-3xl border-[3px] border-black shadow-[6px_6px_0px_0px_#000] neo-card-hover flex flex-col justify-between relative">
@@ -920,7 +1092,7 @@
             <div class="flex flex-col lg:flex-row gap-8 md:gap-12 items-start">
 
                 <!-- Left Column: Title & Info Box -->
-                <div class="w-full lg:w-5/12 lg:sticky top-24 z-10 mb-8 lg:mb-0">
+                <div data-stagger-group class="w-full lg:w-5/12 lg:sticky top-24 z-10 mb-8 lg:mb-0">
                     <span class="inline-block px-3 md:px-4 py-1 md:py-1.5 bg-[#FF6B8B] text-white font-black text-[10px] md:text-xs uppercase tracking-widest rounded-lg border-2 border-black shadow-[3px_3px_0px_0px_#000] mb-3 md:mb-4">
                         📋 DOKUMEN WAJIB
                     </span>
@@ -952,7 +1124,7 @@
 
                 <!-- Right Column: Requirements Checklist -->
                 <div class="w-full lg:w-7/12">
-                    <div class="space-y-4">
+                    <div data-stagger-group class="space-y-4">
                         <?php
                         $defaultSyarat = [
                             'Berusia minimal 6 tahun pada awal tahun pelajaran berjalan.',
@@ -993,7 +1165,7 @@
             <div class="max-w-7xl mx-auto px-4 py-16">
 
                 <!-- Header -->
-                <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-14 gap-4">
+                <div data-stagger-group class="flex flex-col md:flex-row justify-between items-start md:items-end mb-14 gap-4">
                     <div>
                         <span class="inline-block px-4 py-1.5 bg-[#FFE600] text-black font-black text-xs uppercase tracking-widest rounded-lg border-2 border-white shadow-[3px_3px_0px_0px_#FFF] mb-3">
                             📸 DOKUMENTASI KEGIATAN
@@ -1004,10 +1176,10 @@
                 </div>
 
                 <!-- Gallery Polaroid Grid -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div data-stagger-group class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                     <?php foreach ($galeri as $g): ?>
                         <div onclick="openLightbox('<?= base_url($g['gambar']) ?>', '<?= esc(addslashes($g['judul'])) ?>', '<?= esc(addslashes($g['deskripsi'] ?? '')) ?>')"
-                             class="bg-white text-black p-3 pb-5 rounded-2xl border-[3px] border-white shadow-[5px_5px_0px_0px_#FFE600] hover:shadow-[7px_7px_0px_0px_#00D2FF] hover:-translate-y-2 transition-all cursor-pointer group">
+                             class="bg-white text-black p-3 pb-5 rounded-2xl border-[3px] border-white shadow-[5px_5px_0px_0px_#FFE600] hover:shadow-[7px_7px_0px_0px_#00D2FF] hover:-translate-y-2 hover:-rotate-1 even:hover:rotate-1 active:translate-y-0.5 transition-all cursor-pointer group">
                             <div class="aspect-[4/3] flex items-center justify-center rounded-xl overflow-hidden border-2 border-black mb-3 bg-[#FFFDF5] p-2">
                                 <img src="<?= base_url($g['gambar']) ?>" alt="<?= esc($g['judul']) ?>" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300">
                             </div>
@@ -1024,8 +1196,8 @@
     <?php endif; ?>
 
     <!-- LIGHTBOX MODAL -->
-    <div id="lightbox" class="fixed inset-0 z-[9999] hidden bg-black/80 backdrop-blur-sm items-center justify-center p-4" onclick="closeLightbox()">
-        <div class="bg-white p-6 rounded-3xl border-[4px] border-black shadow-[10px_10px_0px_0px_#000] max-w-3xl w-full relative" onclick="event.stopPropagation()">
+    <div id="lightbox" class="neo-modal-backdrop fixed inset-0 z-[9999] hidden bg-black/80 backdrop-blur-sm items-center justify-center p-4" onclick="closeLightbox()">
+        <div class="neo-modal-panel bg-white p-6 rounded-3xl border-[4px] border-black shadow-[10px_10px_0px_0px_#000] max-w-3xl w-full relative" onclick="event.stopPropagation()">
             <button onclick="closeLightbox()" class="absolute -top-4 -right-4 w-10 h-10 bg-[#FF6B8B] text-white rounded-full border-2 border-black shadow-[3px_3px_0px_0px_#000] flex items-center justify-center font-black hover:scale-110 transition-transform">
                 <i class="fas fa-times"></i>
             </button>
@@ -1040,7 +1212,7 @@
     <!-- TESTIMONI SECTION -->
     <?php if (!empty($testimoni)): ?>
         <section id="testimoni" class="py-20 bg-[#BAE6FD] border-b-[3px] border-black relative overflow-hidden bg-neo-dots">
-            <div class="container mx-auto px-4 md:px-6 mb-12 text-center">
+            <div data-stagger-group class="container mx-auto px-4 md:px-6 mb-12 text-center">
                 <span class="inline-block px-4 py-1.5 bg-white text-black font-black text-xs uppercase tracking-widest rounded-lg border-2 border-black shadow-[3px_3px_0px_0px_#000] mb-4">
                     💬 KATA WALI MURID
                 </span>
@@ -1087,7 +1259,7 @@
     <section id="kontak" class="py-20 bg-[#FFFDF5] border-b-[3px] border-black relative">
         <div class="container mx-auto px-4 md:px-6">
 
-            <div class="max-w-6xl mx-auto bg-white rounded-3xl border-[4px] border-black shadow-[8px_8px_0px_0px_#000] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+            <div data-stagger-group class="max-w-6xl mx-auto bg-white rounded-3xl border-[4px] border-black shadow-[8px_8px_0px_0px_#000] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
 
                 <!-- Left: Info Column -->
                 <div class="lg:col-span-6 p-8 md:p-12 bg-[#FFDE59] border-b-[3px] lg:border-b-0 lg:border-r-[3px] border-black flex flex-col justify-between">
@@ -1100,9 +1272,9 @@
                             Hubungi panitia PPDB kami untuk pertanyaan seputar syarat, pembayaran, atau kendala pendaftaran online.
                         </p>
 
-                        <div class="space-y-4">
+                        <div data-stagger-group class="space-y-4">
                             <!-- Alamat -->
-                            <div class="bg-white p-4 rounded-2xl border-2 border-black shadow-[3px_3px_0px_0px_#000] flex items-start gap-3">
+                            <div class="neo-card-hover bg-white p-4 rounded-2xl border-2 border-black shadow-[3px_3px_0px_0px_#000] flex items-start gap-3">
                                 <div class="w-10 h-10 rounded-xl bg-[#00D2FF] border-2 border-black flex items-center justify-center shrink-0">
                                     <i class="fas fa-map-marked-alt text-black"></i>
                                 </div>
@@ -1113,7 +1285,7 @@
                             </div>
 
                             <!-- WhatsApp -->
-                            <div class="bg-white p-4 rounded-2xl border-2 border-black shadow-[3px_3px_0px_0px_#000] flex items-start gap-3">
+                            <div class="neo-card-hover bg-white p-4 rounded-2xl border-2 border-black shadow-[3px_3px_0px_0px_#000] flex items-start gap-3">
                                 <div class="w-10 h-10 rounded-xl bg-[#A3E635] border-2 border-black flex items-center justify-center shrink-0">
                                     <i class="fab fa-whatsapp text-black text-lg"></i>
                                 </div>
@@ -1181,23 +1353,23 @@
         <section id="faq" class="py-12 md:py-20 bg-[#FFFDF5] border-b-[3px] border-black">
             <div class="container mx-auto px-4 md:px-6">
 
-                <div class="section-header text-center mb-8 md:mb-14 max-w-2xl mx-auto">
+                <div data-stagger-group class="section-header text-center mb-8 md:mb-14 max-w-2xl mx-auto">
                     <span class="inline-block px-3 md:px-4 py-1 md:py-1.5 bg-[#C084FC] text-black font-black text-[10px] md:text-xs uppercase tracking-widest rounded-lg border-2 border-black shadow-[3px_3px_0px_0px_#000] mb-3 md:mb-4">
                         ❓ TANYA JAWAB
                     </span>
                     <h2 class="font-heading font-black text-2xl md:text-5xl text-black">Pertanyaan Umum (FAQ)</h2>
                 </div>
 
-                <div class="max-w-3xl mx-auto space-y-4">
+                <div data-stagger-group class="max-w-3xl mx-auto space-y-4">
                     <?php foreach ($faqs as $idx => $faq): ?>
                         <div class="faq-item bg-white rounded-2xl border-[3px] border-black shadow-[4px_4px_0px_0px_#000] overflow-hidden transition-all">
-                            <button class="faq-btn w-full px-6 py-5 text-left flex justify-between items-center font-heading font-black text-base md:text-lg text-black hover:bg-[#FEF08A] transition-colors gap-4">
+                            <button type="button" aria-expanded="false" class="faq-btn w-full px-6 py-5 text-left flex justify-between items-center font-heading font-black text-base md:text-lg text-black hover:bg-[#FEF08A] transition-colors gap-4">
                                 <span><?= esc((string)$faq['pertanyaan']) ?></span>
                                 <div class="w-8 h-8 rounded-lg border-2 border-black bg-[#FFE600] flex items-center justify-center font-black text-sm shrink-0 faq-icon transition-transform">
                                     <i class="fas fa-plus"></i>
                                 </div>
                             </button>
-                            <div class="faq-content hidden px-6 pb-6 pt-2 font-medium text-gray-800 leading-relaxed text-sm md:text-base border-t-2 border-black bg-gray-50">
+                            <div class="faq-content px-6 font-medium text-gray-800 leading-relaxed text-sm md:text-base border-black bg-gray-50" aria-hidden="true">
                                 <?= nl2br(esc((string)$faq['jawaban'])) ?>
                             </div>
                         </div>
@@ -1216,13 +1388,17 @@
                     const icon = item.querySelector('.faq-icon i');
 
                     btn.addEventListener('click', () => {
-                        const isHidden = content.classList.contains('hidden');
-                        if (isHidden) {
-                            content.classList.remove('hidden');
+                        const isClosed = !content.classList.contains('is-open');
+                        if (isClosed) {
+                            content.classList.add('is-open');
+                            content.setAttribute('aria-hidden', 'false');
+                            btn.setAttribute('aria-expanded', 'true');
                             icon.classList.replace('fa-plus', 'fa-minus');
                             btn.classList.add('bg-[#FEF08A]');
                         } else {
-                            content.classList.add('hidden');
+                            content.classList.remove('is-open');
+                            content.setAttribute('aria-hidden', 'true');
+                            btn.setAttribute('aria-expanded', 'false');
                             icon.classList.replace('fa-minus', 'fa-plus');
                             btn.classList.remove('bg-[#FEF08A]');
                         }
@@ -1307,8 +1483,8 @@
 
     <!-- ANNOUNCEMENT POPUP MODAL (Neo-Brutal) -->
     <?php if (!empty($popups)) : ?>
-    <div id="announcement-popup" class="fixed inset-0 z-[9999] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-        <div class="bg-white rounded-3xl border-[4px] border-black shadow-[10px_10px_0px_0px_#000] max-w-lg w-full overflow-hidden">
+    <div id="announcement-popup" class="neo-modal-backdrop fixed inset-0 z-[9999] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="neo-modal-panel bg-white rounded-3xl border-[4px] border-black shadow-[10px_10px_0px_0px_#000] max-w-lg w-full overflow-hidden">
             <div class="p-6 md:p-8">
                 <div class="flex items-center justify-between gap-3 mb-6 pb-4 border-b-2 border-black">
                     <div class="flex items-center gap-3">
@@ -1359,6 +1535,7 @@
             contentContainer.innerHTML = html;
             modal.classList.remove('hidden');
             modal.classList.add('flex');
+            requestAnimationFrame(() => modal.classList.add('is-open'));
             document.body.style.overflow = 'hidden';
 
             let countdown = parseInt(popup.popup_countdown) || 0;
@@ -1386,14 +1563,17 @@
             }
 
             closeBtn.onclick = function() {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-                document.body.style.overflow = 'auto';
-                
-                if (currentPopupIndex + 1 < popups.length) {
-                    currentPopupIndex++;
-                    setTimeout(() => showPopup(currentPopupIndex), 300);
-                }
+                modal.classList.remove('is-open');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                    document.body.style.overflow = 'auto';
+
+                    if (currentPopupIndex + 1 < popups.length) {
+                        currentPopupIndex++;
+                        setTimeout(() => showPopup(currentPopupIndex), 200);
+                    }
+                }, 150);
             };
         }
 
@@ -1403,6 +1583,97 @@
 
     <!-- GLOBAL SCRIPTS -->
     <script>
+        // Stagger reveal (40ms per item, 250ms spring enter), Scroll Progress & Navbar Scrollspy
+        (function() {
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            document.querySelectorAll('#mobile-menu a').forEach((link, idx) => {
+                link.style.setProperty('--stagger-i', idx);
+            });
+
+            const groups = document.querySelectorAll('[data-stagger-group]');
+            groups.forEach(group => {
+                const items = [...group.children];
+                items.forEach((el, idx) => {
+                    el.classList.add('neo-stagger-item');
+                    el.style.setProperty('--stagger-i', idx);
+                    if (reduced || !('IntersectionObserver' in window)) {
+                        el.classList.add('is-visible', 'is-settled');
+                    }
+                });
+            });
+
+            if (!reduced && 'IntersectionObserver' in window && groups.length) {
+                const revealGroup = (group) => {
+                    const items = [...group.children];
+                    items.forEach((el, idx) => {
+                        requestAnimationFrame(() => el.classList.add('is-visible'));
+                        setTimeout(() => el.classList.add('is-settled'), 250 + (idx * 40) + 40);
+                    });
+                };
+
+                const observer = new IntersectionObserver((entries, obs) => {
+                    entries.forEach(entry => {
+                        if (!entry.isIntersecting) return;
+                        revealGroup(entry.target);
+                        obs.unobserve(entry.target);
+                    });
+                }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+
+                groups.forEach(g => observer.observe(g));
+
+                // Trigger hero stagger immediately on initial paint
+                document.querySelectorAll('#beranda [data-stagger-group]').forEach(g => {
+                    revealGroup(g);
+                    observer.unobserve(g);
+                });
+            }
+
+            // Scroll Progress Bar
+            const progressBar = document.getElementById('scroll-progress-bar');
+            let progressTicking = false;
+            const updateProgress = () => {
+                if (progressBar) {
+                    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                    const progress = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+                    progressBar.style.transform = `scaleX(${progress})`;
+                }
+                progressTicking = false;
+            };
+            window.addEventListener('scroll', () => {
+                if (!progressTicking) {
+                    requestAnimationFrame(updateProgress);
+                    progressTicking = true;
+                }
+            }, { passive: true });
+            updateProgress();
+
+            // Navbar Scrollspy Active Pills
+            const navPills = [...document.querySelectorAll('#navbar .nav-pill')];
+            const sectionMap = navPills.map(pill => {
+                const target = document.querySelector(pill.getAttribute('href'));
+                return target ? { pill, target } : null;
+            }).filter(Boolean);
+
+            const setActiveNav = (id) => {
+                sectionMap.forEach(({ pill, target }) => {
+                    pill.classList.toggle('is-active', target.id === id);
+                });
+            };
+
+            if (sectionMap.length && 'IntersectionObserver' in window) {
+                const spyObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            setActiveNav(entry.target.id);
+                        }
+                    });
+                }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+
+                sectionMap.forEach(({ target }) => spyObserver.observe(target));
+                setActiveNav('beranda');
+            }
+        })();
+
         // Mobile Menu Toggle
         const menuBtn = document.getElementById('menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
@@ -1434,12 +1705,18 @@
             });
         });
 
-        // Lightbox Functions
+        // Lightbox Functions (Enter 250ms, Exit 150ms)
+        let lightboxExitTimer = null;
         function openLightbox(imageUrl, title, desc = '') {
             const lightbox = document.getElementById('lightbox');
             const lightboxImg = document.getElementById('lightbox-img');
             const lightboxCaption = document.getElementById('lightbox-caption');
             const lightboxDesc = document.getElementById('lightbox-desc');
+
+            if (lightboxExitTimer) {
+                clearTimeout(lightboxExitTimer);
+                lightboxExitTimer = null;
+            }
 
             lightboxImg.src = imageUrl;
             lightboxCaption.innerText = title;
@@ -1447,29 +1724,33 @@
 
             lightbox.classList.remove('hidden');
             lightbox.classList.add('flex');
+            requestAnimationFrame(() => lightbox.classList.add('is-open'));
             document.body.style.overflow = 'hidden';
         }
 
         function closeLightbox() {
             const lightbox = document.getElementById('lightbox');
-            lightbox.classList.add('hidden');
-            lightbox.classList.remove('flex');
-            document.body.style.overflow = 'auto';
+            if (lightbox.classList.contains('hidden')) return;
+            lightbox.classList.remove('is-open');
+            lightboxExitTimer = setTimeout(() => {
+                lightbox.classList.add('hidden');
+                lightbox.classList.remove('flex');
+                document.body.style.overflow = 'auto';
+                lightboxExitTimer = null;
+            }, 150);
         }
 
         document.addEventListener('keydown', function(event) {
             if (event.key === "Escape") closeLightbox();
         });
 
-        // Back to Top Button
+        // Back to Top Button (Enter 250ms, Exit 150ms)
         const backToTopBtn = document.getElementById('backToTopBtn');
         window.addEventListener('scroll', () => {
             if (window.scrollY > 400) {
-                backToTopBtn.classList.remove('opacity-0', 'invisible');
-                backToTopBtn.classList.add('opacity-100', 'visible');
+                backToTopBtn.classList.add('is-visible');
             } else {
-                backToTopBtn.classList.remove('opacity-100', 'visible');
-                backToTopBtn.classList.add('opacity-0', 'invisible');
+                backToTopBtn.classList.remove('is-visible');
             }
         });
 

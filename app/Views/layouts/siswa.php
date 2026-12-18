@@ -27,10 +27,10 @@
             color: #f3f4f6;
         }
         html:not(.dark) body {
-            background-color: #ecfdf5 !important;
+            background-color: #F4FBF8 !important;
         }
         html:not(.dark) .content-area-siswa {
-            background-color: #ecfdf5 !important;
+            background-color: #F4FBF8 !important;
         }
     </style>
     <title><?= $this->renderSection('title') ?> - Siswa <?= esc($app_alias ?? 'PPDB') ?></title>
@@ -54,7 +54,8 @@
     <script defer src="<?= base_url('assets/tailadmin/js/tailadmin.js') ?>"></script>
 
     <style>
-        body { font-family: 'Outfit', 'Inter', sans-serif; }
+        body { font-family: 'Inter', 'Outfit', sans-serif; }
+        h1, h2, h3, .font-display { font-family: 'Outfit', 'Inter', sans-serif; }
         .material-symbols-outlined {
             font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
         }
@@ -183,10 +184,15 @@
             'web_logo' => $web_logo ?? null,
             'collapsibleGroups' => ['Tahapan PPDB', 'Informasi & Dokumen'],
             'sidebarTheme' => 'emerald',
+            'sidebarUser' => [
+                'nama'      => session()->get('nama_lengkap') ?? 'Calon Siswa',
+                'sub'       => session()->get('no_pendaftaran') ?? 'Portal Siswa',
+                'avatarUrl' => $avatarUrl,
+            ],
         ]) ?>
 
         <!-- Content Area -->
-        <div class="content-area-siswa relative flex flex-col flex-1 overflow-x-hidden overflow-y-auto bg-emerald-50/50 dark:bg-gray-900">
+        <div class="content-area-siswa relative flex flex-col flex-1 overflow-x-hidden overflow-y-auto bg-[#F4FBF8] dark:bg-gray-900">
             
             <!-- Impersonation Banner -->
             <?php if (session()->get('impersonator_id')): ?>
@@ -267,7 +273,7 @@
                     <div id="notification-dropdown" class="hidden absolute right-0 mt-2 w-80 rounded-2xl border border-gray-200 bg-white shadow-xl dark:border-gray-800 dark:bg-gray-900 z-50 overflow-hidden">
                       <div class="px-4 py-3 border-b border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/40 flex items-center justify-between">
                         <h3 class="text-xs font-bold text-gray-900 dark:text-white flex items-center gap-1.5">
-                          <span class="material-symbols-outlined text-sm text-brand-500">campaign</span>
+                          <span class="material-symbols-outlined text-sm text-emerald-600 dark:text-emerald-400">campaign</span>
                           <span>Pengumuman Terbaru</span>
                         </h3>
                       </div>
@@ -278,7 +284,7 @@
                         </div>
                       </div>
                       <div class="p-2.5 border-t border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/40 text-center">
-                        <a href="<?= base_url('siswa/pengumuman') ?>" class="text-xs font-bold text-brand-600 hover:text-brand-700 dark:text-brand-400">
+                        <a href="<?= base_url('siswa/pengumuman') ?>" class="text-xs font-bold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400">
                           Lihat Semua Pengumuman &rarr;
                         </a>
                       </div>
@@ -309,7 +315,7 @@
                       class="flex items-center gap-2.5 rounded-lg p-1.5 transition-colors hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300"
                       @click.prevent="profileOpen = !profileOpen"
                     >
-                      <span class="h-9 w-9 overflow-hidden rounded-full ring-2 ring-brand-500/20 bg-brand-50 dark:bg-brand-500/15 flex items-center justify-center font-bold text-brand-600 dark:text-brand-400 text-xs">
+                      <span class="h-9 w-9 overflow-hidden rounded-full ring-2 ring-emerald-500/25 bg-emerald-50 dark:bg-emerald-500/15 flex items-center justify-center font-bold text-emerald-700 dark:text-emerald-400 text-xs">
                         <?php if ($avatarUrl): ?>
                           <img src="<?= $avatarUrl ?>" alt="Avatar" class="h-full w-full object-cover" />
                         <?php else: ?>

@@ -335,17 +335,25 @@ if (!empty($web['telepon'])) {
     <!-- 4. PROGRES PENDAFTARAN (STEPPER 5 TAHAP) -->
     <section class="lg:col-span-8 lg:col-start-1 rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 shadow-theme-xs dark:border-gray-800 dark:bg-white/[0.03]" aria-label="Progres Pendaftaran">
         <h3 class="text-base font-bold text-gray-900 dark:text-white mb-4">Progres Pendaftaran</h3>
-        <ol class="grid grid-cols-5 gap-1.5 sm:gap-3">
+        <ol class="grid grid-cols-5">
+            <?php $totalSteps5 = count($steps5); ?>
             <?php foreach ($steps5 as $idx => $st): ?>
                 <?php
-                $isDone = $st['state'] === 'done';
-                $isCurr = $st['state'] === 'active';
-                $dotCls = $isDone
+                $isDone   = $st['state'] === 'done';
+                $isCurr   = $st['state'] === 'active';
+                $prevDone = $idx > 0 && (($steps5[$idx - 1]['state'] ?? '') === 'done');
+                $dotCls   = $isDone
                     ? 'bg-emerald-600 text-white'
                     : ($isCurr ? 'bg-emerald-100 text-emerald-800 ring-2 ring-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-300' : 'bg-gray-100 text-gray-500 dark:bg-gray-800 dark:text-gray-400');
                 ?>
-                <li class="flex flex-col items-center text-center min-w-0">
-                    <div class="h-8 w-8 rounded-full flex items-center justify-center text-xs font-bold <?= $dotCls ?>">
+                <li class="relative flex flex-col items-center text-center min-w-0 px-1">
+                    <?php if ($idx > 0): ?>
+                        <span aria-hidden="true" class="pointer-events-none absolute top-4 left-0 right-[calc(50%+16px)] h-0.5 -translate-y-1/2 <?= $prevDone ? 'bg-emerald-500' : 'bg-gray-200 dark:bg-gray-700' ?>"></span>
+                    <?php endif; ?>
+                    <?php if ($idx < $totalSteps5 - 1): ?>
+                        <span aria-hidden="true" class="pointer-events-none absolute top-4 left-[calc(50%+16px)] right-0 h-0.5 -translate-y-1/2 <?= $isDone ? 'bg-emerald-500' : 'bg-gray-200 dark:bg-gray-700' ?>"></span>
+                    <?php endif; ?>
+                    <div class="relative z-10 h-8 w-8 rounded-full flex items-center justify-center text-xs font-bold <?= $dotCls ?>">
                         <?php if ($isDone): ?>
                             <span class="material-symbols-outlined text-base" aria-hidden="true">check</span>
                             <span class="sr-only">Selesai</span>
