@@ -21,7 +21,7 @@
         <div class="space-y-4">
             <!-- Alamat Jalan / RT / RW -->
             <div class="fl-field">
-                <textarea id="al_alamat_siswa" name="alamat_siswa" rows="2" placeholder="contoh: Jl. Merdeka No. 45, RT 02 / RW 05"><?= esc($siswa['alamat_siswa'] ?? '') ?></textarea>
+                <textarea id="al_alamat_siswa" name="alamat_siswa" rows="3" placeholder="contoh: Jl. Merdeka No. 45, RT 02 / RW 05"><?= esc($siswa['alamat_siswa'] ?? '') ?></textarea>
                 <label for="al_alamat_siswa">Alamat Jalan / RT / RW / Dusun <span class="text-red-500">*</span></label>
             </div>
 

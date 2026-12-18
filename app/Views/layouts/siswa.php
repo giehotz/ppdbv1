@@ -48,7 +48,7 @@
     <!-- TailAdmin CSS & Tailwind CSS -->
     <link rel="stylesheet" href="<?= base_url('assets/tailadmin/css/tailadmin.css') ?>">
     <link rel="stylesheet" href="<?= base_url('css/app.css') ?>">
-    <link rel="stylesheet" href="<?= base_url('css/floating-label.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('css/floating-label.css') ?>?v=<?= @filemtime(FCPATH . 'css/floating-label.css') ?>">
 
     <!-- TailAdmin Bundle JS (Alpine.js, Flatpickr, etc.) -->
     <script defer src="<?= base_url('assets/tailadmin/js/tailadmin.js') ?>"></script>

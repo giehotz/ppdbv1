@@ -183,19 +183,19 @@ $tabMeta = [
         transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
-    /* Form input sizing for mobile touch targets */
-    .tab-content select,
-    .tab-content input[type="text"],
-    .tab-content input[type="email"],
-    .tab-content input[type="number"],
-    .tab-content input[type="date"],
-    .tab-content textarea {
+    /* Form input sizing for mobile touch targets (preserve .fl-field height) */
+    .tab-content :not(.fl-field) > select,
+    .tab-content :not(.fl-field) > input[type="text"],
+    .tab-content :not(.fl-field) > input[type="email"],
+    .tab-content :not(.fl-field) > input[type="number"],
+    .tab-content :not(.fl-field) > input[type="date"],
+    .tab-content :not(.fl-field) > textarea {
         font-size: 14px !important;
         height: 44px;
         border-radius: 12px;
         transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
     }
-    .tab-content textarea {
+    .tab-content :not(.fl-field) > textarea {
         height: auto;
         min-height: 76px;
     }
@@ -207,8 +207,8 @@ $tabMeta = [
         box-shadow: 0 0 0 3px rgba(70, 95, 255, 0.1);
     }
 
-    /* Labels – tighter spacing */
-    .tab-content label {
+    /* Labels – tighter spacing (skip floating labels inside .fl-field) */
+    .tab-content :not(.fl-field) > label {
         margin-bottom: 6px;
         letter-spacing: 0.01em;
     }

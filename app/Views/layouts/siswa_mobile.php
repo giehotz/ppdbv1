@@ -15,7 +15,7 @@
     
     <!-- Tailwind CSS (TailAdmin tokens) -->
     <link rel="stylesheet" href="<?= base_url('css/app.css') ?>">
-    <link rel="stylesheet" href="<?= base_url('css/floating-label.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('css/floating-label.css') ?>?v=<?= @filemtime(FCPATH . 'css/floating-label.css') ?>">
 
     <style>
         *, *::before, *::after {

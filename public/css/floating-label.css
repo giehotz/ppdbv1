@@ -33,21 +33,32 @@
     transition: border-color 0.15s ease-out, border-width 0.15s ease-out;
 }
 
-.fl-field input,
-.fl-field select {
-    height: 56px;
+.fl-field input {
+    height: 56px !important;
     padding: 22px 12px 8px 42px !important;
+    line-height: 1.4 !important;
+}
+
+.fl-field select {
+    height: 56px !important;
+    padding: 14px 36px 14px 42px !important;
+    line-height: 1.45 !important;
 }
 
 .fl-field textarea {
-    min-height: 96px;
-    padding: 24px 12px 10px 12px !important;
+    min-height: 112px !important;
+    height: auto !important;
+    padding: 18px 12px 14px 12px !important;
+    line-height: 1.5 !important;
     resize: vertical;
 }
 
-.fl-field--no-icon input,
-.fl-field--no-icon select {
+.fl-field--no-icon input {
     padding-left: 12px !important;
+}
+
+.fl-field--no-icon select {
+    padding: 14px 36px 14px 12px !important;
 }
 
 .fl-field--pw input {
